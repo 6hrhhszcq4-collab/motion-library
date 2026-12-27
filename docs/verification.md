@@ -11,9 +11,9 @@ snapshot. Commands are run from the repository root unless noted.
   other platforms and in CI.
 - `node tools/check.mjs`: static and structural checks (see below).
 
-The Linux/Chromium CI workflow in `.github/workflows/ci.yml` is included for
-contributors; this snapshot was authored on Windows and the workflow itself has
-not been executed on GitHub yet. Please report platform issues.
+The Linux/Chromium GitHub Actions workflow (`.github/workflows/ci.yml`) has also
+run successfully on Ubuntu + Node 22 + Playwright Chromium; see the Actions tab
+of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/actions>).
 
 ## Results at a glance
 
@@ -27,6 +27,7 @@ not been executed on GitHub yet. Please report platform issues.
 | Plugin tools | `motion_search`, `motion_preview`, `motion_get`, `motion_add`; four tools, no runtime dependencies |
 | Prompt injection | Observed in a real DSH session; prints current recipe / category counts dynamically and the lookup workflow |
 | AI image visibility | `motion_preview` and `motion_get` returned real `image` attachment content blocks (posters + storyboards) in a live session |
+| GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Chromium: **success** — `npm run check`, `npm run test:plugin`, `npm run test:smoke` all passed |
 
 ## What was verified in detail
 
@@ -160,5 +161,5 @@ not been executed on GitHub yet. Please report platform issues.
   tools / slots / systemPrompt / attachments surfaces with optional-service
   fallbacks; a future breaking change to those core APIs could still require a
   code update.
-- CI on Linux has not yet been run by the authors; the first public CI run
-  should be watched and cross-platform issues reported.
+- Cross-platform testing beyond Ubuntu Chromium CI and Windows Edge is limited;
+  please report issues on other platforms.

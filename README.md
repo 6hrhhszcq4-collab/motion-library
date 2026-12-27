@@ -4,7 +4,9 @@
 
 一套可扫描、可校验、可复现的网页动效库：原生 HTML + CSS + 少量 JS，运行时零第三方依赖。每个配方都是一个文件夹；可选附带的 DeepSeek Harness 插件让 AI 可以直接搜库、看真实预览图、取代码，并把新写的动效导入库、自动生成 UI 预览。
 
-[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20previews-CC%20BY%204.0-orange.svg)](LICENSE-DOCS.md)
+[![CI](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml/badge.svg)](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20previews-CC%20BY%204.0-orange.svg)](LICENSE-DOCS.md)
+
+**GitHub:** <https://github.com/6hrhhszcq4-collab/motion-library>
 
 <!-- 截图：docs/previews/home-light.png 由本仓库的 index.html 生成。 -->
 
@@ -177,7 +179,7 @@ GitHub Actions 在 Ubuntu + Node 22 + Chromium 上运行 `check`、插件单测�
 - 自动预览为通用启发式：全屏 Canvas、手势或高度定制控件可能只抓到初始/普通点击帧；给 `scenarios` 补人工场景可得到更准确的分镜。
 - 音乐播放器仅视觉模拟，不包含音频。
 - DSH 插件不设版本门禁（不写 `engines.dsh`、无 DSH peerDependencies），最新实测于 DSH `0.4.0-rc.1`；若未来 DSH 改动基础工具/插槽 API，画廊或某些增强功能可能需要适配（工具本身有可选降级）。
-- 预览/截图与完整浏览器测试目前主要在 Windows + Microsoft Edge / Chromium（Playwright 1.66）上验证；CI 配置为 Ubuntu Chromium，欢迎在不同平台反馈。
+- 预览/截图与完整浏览器测试在 Windows + Microsoft Edge / Chromium（Playwright 1.66）上验证；GitHub Actions CI 已在 Ubuntu + Node 22 + Playwright Chromium 上通过。其他平台欢迎反馈。
 
 ## 参与
 

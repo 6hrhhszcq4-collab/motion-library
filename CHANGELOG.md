@@ -2,6 +2,13 @@
 
 ## 2026-12-27 — first public-release snapshot
 
+- Public GitHub repository created at
+  <https://github.com/6hrhhszcq4-collab/motion-library>. First GitHub Actions CI
+  run on Ubuntu + Node 22 + Playwright Chromium passed all steps
+  (`check`, plugin tools unit test, browser smoke test).
+- DSH plugin needs no `engines.dsh` gate: it loads on any DSH version and was
+  verified on `0.4.0-rc.1`.
+
 ### Library
 
 - **35 original recipes** in 8 categories: loading (6), buttons (5), theme (2),
