@@ -1,10 +1,10 @@
 # Motion Library · 动效库
 
-> **A local, AI-readable motion library (v1.2.0): 35 web motion recipes in 8 categories, every one with real screenshots and a keyframe storyboard so an AI can see how it looks and moves — not just read a label. The same search / preview / get / add capabilities are exposed to any Node program through the public API (Node SDK / CLI / HTTP), and an optional DeepSeek Harness plugin brings them into DSH.**
+> **A local, AI-readable motion library (v1.2.1): 35 web motion recipes in 8 categories, every one with real screenshots and a keyframe storyboard so an AI can see how it looks and moves — not just read a label. The same search / preview / get / add capabilities are exposed to any Node program through the public API (Node SDK / CLI / HTTP), and an optional DeepSeek Harness plugin brings them into DSH.**
 
 一套可扫描、可校验、可复现的网页动效库：原生 HTML + CSS + 少量 JS，运行时零第三方依赖。每个配方都是一个文件夹；公开 API（Node SDK / CLI / HTTP）让任意 Node 程序搜索、查看真实预览、取代码并导入新动效；可选的 DeepSeek Harness 插件把同一套能力带进 DSH 的侧栏画廊与 Agent 工具。
 
-[![CI](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml/badge.svg)](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml) [![Version: 1.2.0](https://img.shields.io/badge/version-1.2.0-blue.svg)](CHANGELOG.md) [![API: v1.0.0](https://img.shields.io/badge/API-v1.0.0-2ea44f.svg)](docs/api.md) [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20previews-CC%20BY%204.0-orange.svg)](LICENSE-DOCS.md)
+[![CI](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml/badge.svg)](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml) [![Version: 1.2.1](https://img.shields.io/badge/version-1.2.1-blue.svg)](CHANGELOG.md) [![API: v1.0.0](https://img.shields.io/badge/API-v1.0.0-2ea44f.svg)](docs/api.md) [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20previews-CC%20BY%204.0-orange.svg)](LICENSE-DOCS.md)
 
 **GitHub:** <https://github.com/6hrhhszcq4-collab/motion-library>
 
@@ -88,7 +88,7 @@ node tools/check.mjs             # 静态一致性检查
 
 ### 3. （可选）接入 DeepSeek Harness 插件
 
-`plugin/` 里是 DSH 插件 `dsh-motion-library`（版本 0.3.0，无运行时依赖），与公开 API 共用 `plugin/lib/library.js` 核心。它**不声明 `engines.dsh` 上限，也不声明 `@deepseek-ai/dsh*` peerDependencies**——按 DSH 文档，无这两类声明即可在任意 DSH 版本加载；当前已在 DSH `0.4.0-rc.1` 实测。插件只用基础的 tools / slots / systemPrompt / attachments 接口，并对可选服务做了降级：
+`plugin/` 里是 DSH 插件 `dsh-motion-library`（版本 0.3.1，无运行时依赖），与公开 API 共用 `plugin/lib/library.js` 核心。它**不声明 `engines.dsh` 上限，也不声明 `@deepseek-ai/dsh*` peerDependencies**——按 DSH 文档，无这两类声明即可在任意 DSH 版本加载；当前已在 DSH `0.4.0-rc.1` 实测。插件只用基础的 tools / slots / systemPrompt / attachments 接口，并对可选服务做了降级：
 
 - 左侧新增「动效库」实时画廊（懒加载 iframe、搜索、筛选、复制代码、参数查看）。
 - **开局提示词注入**：告诉每次会话「本机有一个动效库、有哪些工具、先 search → preview → get」。
@@ -133,7 +133,7 @@ const png = motion.readVisualImage(motion.preview({ id: 'pendulum-switch' }).vis
 
 - **HTTP 默认只读**：`POST /api/motions` 只有启动时加 `--api-write` 才启用；服务固定绑定 `127.0.0.1`，CORS 为 `*`、无鉴权，不要把端口暴露到局域网/公网。
 - **写操作慢但完整**：`add`（CLI / HTTP / SDK）会写内容源 → 构建 → 校验 → 自动抓真实 UI 预览 → 再构建校验；核心导入失败回滚，预览失败只警告。
-- 完整端点、错误格式、`add` 字段、回滚语义与安全说明见 **[docs/api.md](docs/api.md)**；机器可读格式见 **[api/openapi.yaml](api/openapi.yaml)**（API 合同 `API_VERSION = '1.0.0'`，与库版本 `1.2.0` 独立）。
+- 完整端点、错误格式、`add` 字段、回滚语义与安全说明见 **[docs/api.md](docs/api.md)**；机器可读格式见 **[api/openapi.yaml](api/openapi.yaml)**（API 合同 `API_VERSION = '1.0.0'`，与库版本 `1.2.1` 独立）。
 
 ## 文件夹就是内容源
 

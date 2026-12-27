@@ -91,6 +91,13 @@ const jsClick = (sel) => async ({ page, id }) => {
     el.click();
   }, { id, sel });
 };
+const setAttr = (sel, attr, value) => async ({ page, id }) => {
+  await page.evaluate(({ id, sel, attr, value }) => {
+    const el = document.querySelector(`#${CSS.escape(id)} ${sel}`);
+    if (!el) throw new Error('setAttr: not found ' + sel);
+    el.setAttribute(attr, value);
+  }, { id, sel, attr, value });
+};
 const waitState = (sel, attr, value, timeout = 6000) => async ({ page, id }) => {
   await page.waitForFunction(({ id, sel, attr, value }) => {
     const el = document.querySelector(`#${CSS.escape(id)} ${sel}`);
@@ -267,9 +274,10 @@ const scenarios = {
     F('均衡器 · 第三拍', '继续律动。', { wait: 280 }),
   ]},
   'music-player': { poster: 1, frames: [
-    F('静息', '黑胶停着，均衡器静止，进度 0:00。', { wait: 0 }),
-    F('播放中', '点播放：黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。', { action: click('[data-ml-player-toggle]'), wait: 520 }),
+    F('静息 · 唱针在外', '还没播放：唱片停着，唱针停在唱片外侧，均衡器静止，进度 0:00。', { wait: 0 }),
+    F('播放中', '点播放：唱针从外侧落到盘面，黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。', { action: click('[data-ml-player-toggle]'), wait: 900 }),
     F('进度前进', '时间与进度条继续推进。', { wait: 900 }),
+    F('切到下一首', '点「下一首」：歌名、歌手、时长和唱片中心标签一起换成第二首「雾中慢车」，进度归零后继续播放。', { action: click('[data-ml-player-next]'), wait: 600 }),
     F('喜欢这首歌', '点爱心：填色回弹，喜欢计数 +1。', { action: click('.ml-like'), wait: 450 }),
   ]},
   'music-playpause': { poster: 1, frames: [
@@ -278,9 +286,9 @@ const scenarios = {
     F('再切回播放', '再点一下回到播放。', { action: click('[data-ml-player-toggle]'), wait: 480 }),
   ]},
   'music-vinyl': { poster: 1, frames: [
-    F('黑胶 · 第一拍', '唱片在转，唱臂落在盘面。', { wait: 0 }),
-    F('黑胶 · 第二拍', '唱片标签与高光转过一个角度。', { wait: 420 }),
-    F('黑胶 · 第三拍', '继续匀速旋转。', { wait: 420 }),
+    F('静息 · 唱针在外', '不播放时：唱片停住，唱针停在唱片外侧。', { action: setAttr('.ml-vinyl', 'data-ml-playing', 'false'), wait: 900 }),
+    F('播放 · 唱针落到盘面', '播放时：唱针从外侧摆到盘面上，唱片开始旋转。', { action: setAttr('.ml-vinyl', 'data-ml-playing', 'true'), wait: 900 }),
+    F('继续匀速旋转', '唱片标签与高光继续转过一个角度。', { wait: 420 }),
   ]},
 
   /* ------------------------------ 奇想 ------------------------------ */

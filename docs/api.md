@@ -1,6 +1,6 @@
 # 公开 API：Node SDK / CLI / HTTP
 
-> **API 合同 `1.0.0`** · 动效库 `1.2.0` · DSH 插件 `0.3.0` · Node.js 22+（当前在 Node 26 上验证）
+> **API 合同 `1.0.0`** · 动效库 `1.2.1` · DSH 插件 `0.3.1` · Node.js 22+（当前在 Node 26 上验证）
 >
 > 机器可读 schema：[api/openapi.yaml](../api/openapi.yaml) ｜ 项目主页：[README.md](../README.md) ｜ 变更记录：[CHANGELOG.md](../CHANGELOG.md)
 
@@ -148,6 +148,7 @@ const result = motion.search({ query: '摆锤', category: '奇想', limit: 5 });
 - 排序：命中 `id` / `name` 越精确分越高，其后是 `tags`、`bestFor`、`summary`；同分按 id 字母序。
 - 返回的 `items` 每项固定包含：`id`、`name`、`category`、`categoryLabel`、`en`、`summary`、`tags`（最多 8 项）、`bestFor`（最多 3 项）、`size`、`needsJs`、`hasVisual`。
 - 未命中时仍是 `ok: true`，`total: 0`、`items: []`，不是错误。
+- 例：`query: "按钮"` 会命中所有在 id / 名称 / 摘要 / 分类 / 标签 / 适用场景里出现「按钮」的配方，可能跨分类（按钮分类的配方，加上其它提到「按钮」的配方）；想只搜按钮分类用 `{ query: "按钮", category: "按钮" }`。这是关键词子串匹配（不区分大小写），不是语义 / 向量检索。
 
 ### get
 
@@ -261,7 +262,7 @@ curl http://127.0.0.1:8765/api
   "ok": true,
   "name": "Motion Library API",
   "apiVersion": "1.0.0",
-  "libraryVersion": "1.2.0",
+  "libraryVersion": "1.2.1",
   "description": "一套给 AI 直接复用的 Web 动效库：…",
   "counts": {
     "recipes": 35,
@@ -285,7 +286,7 @@ curl http://127.0.0.1:8765/api
 }
 ```
 
-- 示例中的计数是当前库（v1.2.0）的值，会随内容变化：`counts` 与 `description` 直接取自 `registry.json`；`libraryVersion` 是 `registry.version`（当前 `1.2.0`）；`writeEnabled` 反映本次启动是否带 `--api-write`。
+- 示例中的计数是当前库（v1.2.1）的值，会随内容变化：`counts` 与 `description` 直接取自 `registry.json`；`libraryVersion` 是 `registry.version`（当前 `1.2.1`）；`writeEnabled` 反映本次启动是否带 `--api-write`。
 - `docs` 指向仓库里的 `docs/api.md`（本文件）；`endpoints` 的值是路径模板，客户端可据此发现入口；`{q}` 表示关键词，`{category}` 表示分类，`{1-30}` 表示 `limit` 的取值范围。
 - 该响应不包含服务器绝对路径。`apiVersion` 是客户端做兼容判断的字段。
 
@@ -634,13 +635,13 @@ Get-Content .\payload.json -Raw -Encoding UTF8 | node tools/motion.mjs add -
 | `category` | 是 | string | 1–24 字符。优先匹配已有分类的 id / 中文显示名 / 英文名（不区分大小写）；不存在时按新分类名创建（不能以点或下划线开头、不能含路径分隔符；只能中英文、数字、空格、下划线、连字符）。`奇想` 分类要求同时提供 `css` 与 `js`。 |
 | `id` | 是 | string | 最长 48 字符；只能是小写英文、数字与连字符的 slug（`^[a-z0-9]+(?:-[a-z0-9]+)*$`）；全库唯一，已存在则报错（不会覆盖）。 |
 | `name` | 是 | string | 最长 80 字符。 |
-| `summary` | 是 | string | 最长 400 字符。 |
+| `summary` | 是 | string | 最长 400 字符，不能为空。**给其他 AI 看的基本文本解释**：一句话说明它是什么、适合什么时候用；会显示在搜索结果里并参与关键词匹配。 |
 | `demoHtml` | 是 | string | 最长 300000 字符；可直接粘贴的 HTML 片段。 |
 | `css` | 否 | string | 最长 200000 字符；写入 `style.css`。 |
 | `js` | 否 | string | 最长 200000 字符；写入 `script.js`，并自动令 `needsJs: true`。 |
 | `readme` | 否 | string | 最长 120000 字符；不传则自动生成基础 README。 |
-| `tags` | 否 | string[] | 最多 24 项；空项会被过滤。 |
-| `bestFor` | 否 | string[] | 最多 24 项。 |
+| `tags` | 否（强烈建议） | string[] | 最多 24 项；中英文关键词，供其他 AI 用 `search` 检索（如 加载、loading、spinner、按钮）；空项会被过滤。 |
+| `bestFor` | 否（强烈建议） | string[] | 最多 24 项；适用场景列表，`search` 会匹配。 |
 | `extras` | 否 | string[] | 最多 24 项；额外实现说明。 |
 | `params` | 否 | object[] | 最多 24 项，每项 `{ name, default, desc }`；`name` ≤120、`default` ≤200、`desc` ≤300 字符；没有 `name` 的项会被丢弃。 |
 | `hint` | 否 | string | 最长 120 字符；卡片上的交互提示。 |
@@ -652,6 +653,8 @@ Get-Content .\payload.json -Raw -Encoding UTF8 | node tools/motion.mjs add -
 | `needsJs` | 否 | boolean | 提供 `js` 时自动为 `true`；也可显式传 `true`。 |
 
 > 约束数字来自当前核心（`plugin/lib/library.js`）。HTTP 另有请求体 2 MiB 上限；`params` 中不符合对象形状的项会报错。
+
+> **给其他 AI 的文本元数据**：`summary` 是硬性必填，不能为空；只填 `summary` 也能被搜到（名称、摘要、分类都参与匹配）。但要让其他 AI 用「加载 / spinner / 按钮 / 弹窗」这类词准确找到它，**请同时提供中英文 `tags` 与 `bestFor`**。当前核心把 `tags` / `bestFor` 作为可选字段以保持向后兼容，插件工具 `motion_add` 的字段说明与系统提示词已明确要求 AI 填写；公开 API 文档（本文件）、OpenAPI 与仓库根 `AGENTS.md` 也有同样的指引。
 
 ### 写入与自动预览流程
 
@@ -738,8 +741,8 @@ Get-Content .\payload.json -Raw -Encoding UTF8 | node tools/motion.mjs add -
   - `GET /api` 响应的 `apiVersion`；
   - CLI `info --json` 的 `apiVersion`；
   - OpenAPI 文档 `api/openapi.yaml` 的 `info.version`。
-- **库版本**：当前 `1.2.0`（`library.json` / 根 `package.json` / `registry.json` 的 `version`），可通过 `GET /api` 的 `libraryVersion`、CLI `info` 的 `version`、SDK 的 `readRegistry().version` 获取。它随内容与功能发布变化。
-- **DSH 插件版本**：当前 `0.3.0`（`plugin/package.json`），仍不声明 `engines.dsh` 上限、不声明 `@deepseek-ai/dsh*` peerDependencies；插件与公开 API 共用 `plugin/lib/library.js`，但两者的版本号独立。
+- **库版本**：当前 `1.2.1`（`library.json` / 根 `package.json` / `registry.json` 的 `version`），可通过 `GET /api` 的 `libraryVersion`、CLI `info` 的 `version`、SDK 的 `readRegistry().version` 获取。它随内容与功能发布变化。
+- **DSH 插件版本**：当前 `0.3.1`（`plugin/package.json`），仍不声明 `engines.dsh` 上限、不声明 `@deepseek-ai/dsh*` peerDependencies；插件与公开 API 共用 `plugin/lib/library.js`，但两者的版本号独立。
 - **独立演进**：API 合同版本与库版本解耦；`docs/api.md` 与 `api/openapi.yaml` 描述 API `1.0.0`。SDK / HTTP / CLI 的响应新增字段属于向后兼容扩展；客户端应容忍额外字段，并用 `apiVersion` 判断主版本。
 - **同一核心**：DSH 插件工具（`motion_search` / `motion_preview` / `motion_get` / `motion_add`）与公开 API 调用同一个 `createLibraryService`；例如 SDK `get()` 返回的 `{ ok, libraryRoot, recipe }` 包含 `libraryRoot`，而 HTTP `GET /api/motions/{id}` 为了不暴露服务器绝对路径只返回 `{ ok, recipe }`。其余数据字段同源。
 - **旧式运行布局兼容**：SDK 查找核心的顺序为 `<root>/plugin/lib/library.js` → `<root>/../动效库插件/lib/library.js` → `<root>/../plugin/lib/library.js`。公开文档默认使用仓库布局 `<root>/plugin/lib/library.js`。

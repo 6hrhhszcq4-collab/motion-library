@@ -82,6 +82,8 @@ paths:
       description: |
         按关键词、分类与条数搜索，返回结构与 Node SDK 的 search 相同。
         query 按空白拆词并 AND 匹配（在 id、name、summary、categoryLabel、tags、bestFor 中查找，不区分大小写）；
+        例：query=按钮 会命中任何在 id / 名称 / 摘要 / 分类 / 标签 / 适用场景里出现「按钮」的配方（可能跨分类）；
+        只搜按钮分类时再传 category=按钮。关键词子串匹配，不是语义检索。
         category 支持分类 id、中文显示名或英文名（如 playground / 奇想 / Playground）；
         limit 缺省 10，服务端截断到 1-30，非数字视为未传（使用默认值）。
         未命中时仍返回 200 与 { ok: true, total: 0, returned: 0, items: [] }。
@@ -495,8 +497,8 @@ components:
           example: ['1.0.0']
         libraryVersion:
           type: string
-          description: 库版本（registry.version，当前 1.2.0）。
-          example: ['1.2.0']
+          description: 库版本（registry.version，当前 1.2.1）。
+          example: ['1.2.1']
         description:
           type: string
           description: 取自 registry.json 的库描述。
@@ -808,6 +810,8 @@ components:
       description: |
         POST /api/motions 的 JSON 请求体，字段与 motion.add / DSH 的 motion_add 相同。
         HTTP 请求体最大 2 MiB。id 必须唯一；已存在会返回 400。奇想分类必须同时提供 css 与 js。
+        summary 是必填的基本文本解释（是什么、什么时候用）；为了让其他 AI 搜到，
+        强烈建议同时提供中英文 tags 与 bestFor（搜索会匹配 id、name、summary、分类、tags、bestFor）。
       required: [category, id, name, summary, demoHtml]
       properties:
         category:
@@ -828,6 +832,7 @@ components:
         summary:
           type: string
           maxLength: 400
+          description: 必填：一句话说明它是什么、什么时候用（会显示在搜索结果里，并参与关键词匹配）。
         demoHtml:
           type: string
           maxLength: 300000
@@ -849,11 +854,13 @@ components:
           maxItems: 24
           items:
             type: string
+          description: 强烈建议填写：中英文关键词（如 加载、loading、spinner），motion_search 会匹配标签。
         bestFor:
           type: array
           maxItems: 24
           items:
             type: string
+          description: 强烈建议填写：适用场景列表，motion_search 会匹配适用场景。
         extras:
           type: array
           maxItems: 24

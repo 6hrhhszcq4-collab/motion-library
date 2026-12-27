@@ -1,6 +1,6 @@
 {
   "generator": "tools/capture-previews.mjs",
-  "generatedAt": "2026-12-27T06:34:38.455Z",
+  "generatedAt": "2026-12-27T09:14:23.964Z",
   "poster": {
     "file": "poster.png",
     "frame": 2,
@@ -14,16 +14,16 @@
   },
   "frames": [
     {
-      "label": "黑胶 · 第一拍",
-      "caption": "唱片在转，唱臂落在盘面。"
+      "label": "静息 · 唱针在外",
+      "caption": "不播放时：唱片停住，唱针停在唱片外侧。"
     },
     {
-      "label": "黑胶 · 第二拍",
-      "caption": "唱片标签与高光转过一个角度。"
+      "label": "播放 · 唱针落到盘面",
+      "caption": "播放时：唱针从外侧摆到盘面上，唱片开始旋转。"
     },
     {
-      "label": "黑胶 · 第三拍",
-      "caption": "继续匀速旋转。"
+      "label": "继续匀速旋转",
+      "caption": "唱片标签与高光继续转过一个角度。"
     }
   ]
 }

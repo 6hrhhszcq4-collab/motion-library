@@ -1,6 +1,6 @@
 {
   "generator": "tools/capture-previews.mjs",
-  "generatedAt": "2026-12-27T06:34:31.304Z",
+  "generatedAt": "2026-12-27T09:14:36.782Z",
   "poster": {
     "file": "poster.png",
     "frame": 2,
@@ -10,20 +10,24 @@
   "storyboard": {
     "file": "storyboard.png",
     "width": 1320,
-    "height": 900
+    "height": 991
   },
   "frames": [
     {
-      "label": "静息",
-      "caption": "黑胶停着，均衡器静止，进度 0:00。"
+      "label": "静息 · 唱针在外",
+      "caption": "还没播放：唱片停着，唱针停在唱片外侧，均衡器静止，进度 0:00。"
     },
     {
       "label": "播放中",
-      "caption": "点播放：黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。"
+      "caption": "点播放：唱针从外侧落到盘面，黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。"
     },
     {
       "label": "进度前进",
       "caption": "时间与进度条继续推进。"
+    },
+    {
+      "label": "切到下一首",
+      "caption": "点「下一首」：歌名、歌手、时长和唱片中心标签一起换成第二首「雾中慢车」，进度归零后继续播放。"
     },
     {
       "label": "喜欢这首歌",

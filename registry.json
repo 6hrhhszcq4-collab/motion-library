@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "动效库",
   "englishName": "Motion Library",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "updated": "2026-12-27",
   "description": "一套给 AI 直接复用的 Web 动效库：Material 3 的动效规范为底，加上加载、按钮、主题切换、界面切换、音乐播放器与「奇想」实验动效。零依赖，文件夹扫描，可离线预览；并公开不依赖 DSH 的 API（Node SDK / CLI / HTTP），可搜索、预览、读取与导入配方。",
   "generatedBy": "tools/build.mjs",
@@ -2829,12 +2829,12 @@
       "readme": "动效/音乐播放器/music-player/README.md",
       "style": null,
       "script": null,
-      "hint": "点播放，让整张卡片醒来",
+      "hint": "点播放，让整张卡片醒来；切歌看唱片标签变化",
       "size": "lg",
-      "summary": "把黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放,它们一起醒来。",
+      "summary": "把会换标签的黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放，唱针落到盘面；点上一首/下一首换歌，唱片中心标签跟着变。",
       "bestFor": [
         "完整展示一组音乐播放器动效",
-        "音乐 App、播客、电台的「正在播放」卡片",
+        "音乐 App、播客、电台的「正在播放」卡片（含多曲目切换）",
         "作为组合其他单件的参考样板"
       ],
       "tags": [
@@ -2845,7 +2845,13 @@
         "迷你播放器",
         "正在播放",
         "now playing",
-        "进度条"
+        "进度条",
+        "歌单",
+        "playlist",
+        "切歌",
+        "上一首",
+        "下一首",
+        "track"
       ],
       "needsJs": true,
       "dependencies": {
@@ -2860,12 +2866,17 @@
       },
       "snippet": "snippets/music-player.html",
       "preview": "index.html#music-player",
-      "html": "<section class=\"ml-player\" data-ml-player data-ml-playing=\"false\" data-ml-duration=\"42\" data-ml-progress=\"0\" aria-label=\"音乐播放器动效示例\">\n  <div class=\"ml-player__art\">\n    <div class=\"ml-vinyl\" role=\"img\" aria-label=\"黑胶唱片\">\n      <span class=\"ml-vinyl__disc\"><span class=\"ml-vinyl__label\"></span></span>\n      <span class=\"ml-vinyl__arm\"></span>\n    </div>\n  </div>\n  <div class=\"ml-player__main\">\n    <div class=\"ml-player__head\">\n      <span class=\"ml-player__eyebrow\">NOW PLAYING · 01</span>\n      <span class=\"ml-equalizer\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span>\n    </div>\n    <h3 class=\"ml-player__title\">霓虹潮汐</h3>\n    <p class=\"ml-player__artist\">Lumen Club · 夜间电台</p>\n    <div class=\"ml-player__progress\" data-ml-player-progress role=\"progressbar\" aria-label=\"播放进度\" aria-valuemin=\"0\" aria-valuemax=\"42\" aria-valuenow=\"0\">\n      <div class=\"ml-player__track\"><span class=\"ml-player__fill\"></span></div>\n      <div class=\"ml-player__times\"><span data-ml-player-current>0:00</span><span data-ml-player-duration>0:42</span></div>\n    </div>\n    <div class=\"ml-player__controls\">\n      <button class=\"ml-playpause ml-player__toggle\" type=\"button\" data-ml-player-toggle aria-pressed=\"false\" aria-label=\"播放\" data-ml-label-play=\"播放\" data-ml-label-pause=\"暂停\">\n      <span class=\"ml-playpause__glyph\" aria-hidden=\"true\">\n        <span class=\"ml-playpause__play\"></span>\n        <span class=\"ml-playpause__bars\"><i></i><i></i></span>\n      </span>\n      </button>\n      <button class=\"ml-like\" type=\"button\" aria-pressed=\"false\" aria-label=\"喜欢这首歌\" data-ml-like>\n      <span class=\"ml-like__icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\"><path d=\"M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z\"></path></svg>\n      </span>\n      <span class=\"ml-like__count\" data-ml-like-count>128</span>\n      </button>\n    </div>\n  </div>\n</section>",
+      "html": "<section class=\"ml-player\" data-ml-player data-ml-playing=\"false\" data-ml-duration=\"42\" data-ml-progress=\"0\" aria-label=\"音乐播放器动效示例\">\n  <script type=\"application/json\" data-ml-player-tracks>\n    [\n      {\n        \"title\": \"霓虹潮汐\",\n        \"artist\": \"Lumen Club · 夜间电台\",\n        \"duration\": 42,\n        \"label\": \"conic-gradient(from 210deg, #ffb35c, #ff5f8f, #6c6bff, #32d4c4, #ffb35c)\"\n      },\n      {\n        \"title\": \"雾中慢车\",\n        \"artist\": \"低空飞行 · 清晨频道\",\n        \"duration\": 58,\n        \"label\": \"conic-gradient(from 40deg, #5cc8ff, #4e7bff, #7a5cff, #9ad9ff, #5cc8ff)\"\n      },\n      {\n        \"title\": \"薄荷卫星\",\n        \"artist\": \"纸月亮 · 周末精选\",\n        \"duration\": 37,\n        \"label\": \"conic-gradient(from 120deg, #8ff0c0, #2fc7a4, #6ad6ff, #b5f28a, #8ff0c0)\"\n      }\n    ]\n  </script>\n  <div class=\"ml-player__art\">\n    <div class=\"ml-vinyl\" role=\"img\" aria-label=\"黑胶唱片 · 霓虹潮汐\">\n      <span class=\"ml-vinyl__disc\"><span class=\"ml-vinyl__label\"></span></span>\n      <span class=\"ml-vinyl__arm\"></span>\n    </div>\n  </div>\n  <div class=\"ml-player__main\">\n    <div class=\"ml-player__head\">\n      <span class=\"ml-player__eyebrow\" data-ml-player-eyebrow>NOW PLAYING · 01</span>\n      <span class=\"ml-equalizer\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span>\n    </div>\n    <h3 class=\"ml-player__title\" data-ml-player-title aria-live=\"polite\">霓虹潮汐</h3>\n    <p class=\"ml-player__artist\" data-ml-player-artist>Lumen Club · 夜间电台</p>\n    <div class=\"ml-player__progress\" data-ml-player-progress role=\"progressbar\" aria-label=\"播放进度\" aria-valuemin=\"0\" aria-valuemax=\"42\" aria-valuenow=\"0\">\n      <div class=\"ml-player__track\"><span class=\"ml-player__fill\"></span></div>\n      <div class=\"ml-player__times\"><span data-ml-player-current>0:00</span><span data-ml-player-duration>0:42</span></div>\n    </div>\n    <div class=\"ml-player__controls\">\n      <button class=\"ml-player__nav\" type=\"button\" data-ml-player-prev aria-label=\"上一首\" title=\"上一首\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.5 6 8.5 12l6 6\"></path></svg>\n      </button>\n      <button class=\"ml-playpause ml-player__toggle\" type=\"button\" data-ml-player-toggle aria-pressed=\"false\" aria-label=\"播放\" data-ml-label-play=\"播放\" data-ml-label-pause=\"暂停\">\n      <span class=\"ml-playpause__glyph\" aria-hidden=\"true\">\n        <span class=\"ml-playpause__play\"></span>\n        <span class=\"ml-playpause__bars\"><i></i><i></i></span>\n      </span>\n      </button>\n      <button class=\"ml-player__nav\" type=\"button\" data-ml-player-next aria-label=\"下一首\" title=\"下一首\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.5 6l6 6-6 6\"></path></svg>\n      </button>\n      <button class=\"ml-like\" type=\"button\" aria-pressed=\"false\" aria-label=\"喜欢这首歌\" data-ml-like>\n      <span class=\"ml-like__icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\"><path d=\"M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z\"></path></svg>\n      </span>\n      <span class=\"ml-like__count\" data-ml-like-count>128</span>\n      </button>\n    </div>\n  </div>\n</section>",
       "params": [
+        {
+          "name": "data-ml-player-tracks",
+          "default": "内嵌 3 首示例曲目",
+          "desc": "内嵌 JSON 歌单（title / artist / duration / label）；2 首以上时显示上一首 / 下一首，并随当前曲目切换唱片中心标签。删掉这段或只留 1 首即回到单曲模式。"
+        },
         {
           "name": "data-ml-duration",
           "default": "42",
-          "desc": "模拟进度条总时长(秒)。"
+          "desc": "单曲模式下模拟进度条总时长(秒)；有歌单时改用每首歌的 duration。"
         },
         {
           "name": "data-ml-progress",
@@ -2876,10 +2887,17 @@
           "name": "--ml-player-fill",
           "default": "0%",
           "desc": "由脚本写入的进度填充比例。"
+        },
+        {
+          "name": "--ml-vinyl-label",
+          "default": "第一首的渐变",
+          "desc": "唱片中心标签背景（可换成专辑封面图）；有歌单时由当前曲目的 label 字段覆盖。"
         }
       ],
       "extras": [
-        "点击播放键后,根节点 data-ml-playing 变为 true,唱片旋转、均衡器跳动、进度与时间前进。",
+        "点击播放键后,根节点 data-ml-playing 变为 true:唱针落到盘面、黑胶转起来、均衡器跳动、进度与时间前进;暂停时唱针回到唱片外侧。",
+        "点「上一首 / 下一首」切歌:标题、歌手、总时长、进度归零与唱片中心标签一起更新;播放中切歌会继续播放。",
+        "歌单写在 player 内部的 <script type=\"application/json\" data-ml-player-tracks> 中（title / artist / duration / label）；删掉它则隐藏切歌按钮。",
         "当前是视觉演示用的模拟时间线;接入真实音频时,在 audio 的 play/pause/timeupdate 事件里同步 data-ml-playing 与 --ml-player-fill 即可。",
         "按钮和进度条的可访问名称、aria-pressed、aria-valuenow 由脚本同步。"
       ],
@@ -2889,16 +2907,20 @@
         "posterFrame": 2,
         "frames": [
           {
-            "label": "静息",
-            "caption": "黑胶停着，均衡器静止，进度 0:00。"
+            "label": "静息 · 唱针在外",
+            "caption": "还没播放：唱片停着，唱针停在唱片外侧，均衡器静止，进度 0:00。"
           },
           {
             "label": "播放中",
-            "caption": "点播放：黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。"
+            "caption": "点播放：唱针从外侧落到盘面，黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。"
           },
           {
             "label": "进度前进",
             "caption": "时间与进度条继续推进。"
+          },
+          {
+            "label": "切到下一首",
+            "caption": "点「下一首」：歌名、歌手、时长和唱片中心标签一起换成第二首「雾中慢车」，进度归零后继续播放。"
           },
           {
             "label": "喜欢这首歌",
@@ -2906,8 +2928,8 @@
           }
         ]
       },
-      "a11y": "播放键 label 随状态切换;进度条 role=\"progressbar\" 的 aria-valuenow 每秒更新;喜欢按钮自带 aria-pressed。",
-      "reducedMotion": "唱片、均衡器与图标不做循环或弹簧动画;进度条仍按时间更新但不带流光。",
+      "a11y": "播放键 label 随状态切换;进度条 role=\"progressbar\" 的 aria-valuenow 每秒更新;喜欢按钮自带 aria-pressed;上一首 / 下一首带 aria-label;歌曲标题带 aria-live=\"polite\"。",
+      "reducedMotion": "唱片不旋转、唱臂不做过渡,均衡器与图标不做循环或弹簧动画;进度条仍按时间更新但不带流光。",
       "source": "原创组合;组件本身(均衡器、唱片、按钮)都在本库内可单独复用。"
     },
     {
@@ -3004,9 +3026,9 @@
       "readme": "动效/音乐播放器/music-vinyl/README.md",
       "style": null,
       "script": null,
-      "hint": "播放时旋转，暂停时停住",
+      "hint": "播放时唱针落到盘面，暂停时停在外侧",
       "size": "sm",
-      "summary": "唱片匀速旋转,唱臂在播放时轻轻落到盘面,暂停时留在一个自然的半途。",
+      "summary": "唱片匀速旋转；不播放时唱臂停在唱片外侧，播放时轻轻落到盘面，暂停时再回到外侧。",
       "bestFor": [
         "音乐播放器的封面区",
         "播客、电台类产品",
@@ -3020,7 +3042,8 @@
         "唱片",
         "专辑",
         "旋转",
-        "唱臂"
+        "唱臂",
+        "唱针"
       ],
       "needsJs": false,
       "dependencies": {
@@ -3048,18 +3071,18 @@
         {
           "name": "--ml-vinyl-label",
           "default": "内置眩彩渐变",
-          "desc": "唱片中心的标签配色,可换成单色或渐变。"
+          "desc": "唱片中心的标签配色,可换成单色、渐变或专辑封面图。"
         },
         {
           "name": "--ml-vinyl-arm-rest / --ml-vinyl-arm-play",
-          "default": "-34deg / -8deg",
-          "desc": "唱臂停靠与播放角度。"
+          "default": "6deg / -30deg",
+          "desc": "唱臂停靠（唱片外侧）与播放（落到盘面）角度。"
         }
       ],
       "extras": [
-        "纯 CSS。data-ml-playing=\"true\" 时旋转并放下唱臂;改成 \"false\" 暂停。",
+        "纯 CSS。data-ml-playing=\"true\" 时旋转并把唱臂落到盘面；改成 \"false\" 暂停，唱臂回到唱片外侧。",
         "在 .ml-player 里由父级 data-ml-playing 同步控制,无需自己的属性。",
-        "把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label。"
+        "把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label；切换歌曲时改这个变量即可换标签（迷你播放器的歌单会自动切换）。"
       ],
       "visual": {
         "poster": "动效/音乐播放器/music-vinyl/preview/poster.png",
@@ -3067,21 +3090,21 @@
         "posterFrame": 2,
         "frames": [
           {
-            "label": "黑胶 · 第一拍",
-            "caption": "唱片在转，唱臂落在盘面。"
+            "label": "静息 · 唱针在外",
+            "caption": "不播放时：唱片停住，唱针停在唱片外侧。"
           },
           {
-            "label": "黑胶 · 第二拍",
-            "caption": "唱片标签与高光转过一个角度。"
+            "label": "播放 · 唱针落到盘面",
+            "caption": "播放时：唱针从外侧摆到盘面上，唱片开始旋转。"
           },
           {
-            "label": "黑胶 · 第三拍",
-            "caption": "继续匀速旋转。"
+            "label": "继续匀速旋转",
+            "caption": "唱片标签与高光继续转过一个角度。"
           }
         ]
       },
       "a11y": "独立使用时 role=\"img\" + aria-label;装饰性场景可改为 aria-hidden=\"true\"。",
-      "reducedMotion": "唱片不旋转,唱臂不做过渡。",
+      "reducedMotion": "唱片不旋转,唱臂直接停在停靠或播放位置,不做过渡。",
       "source": "原创配方。"
     },
     {

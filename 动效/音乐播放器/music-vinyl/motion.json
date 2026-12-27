@@ -1,9 +1,9 @@
 {
   "name": "黑胶唱片",
-  "summary": "唱片匀速旋转,唱臂在播放时轻轻落到盘面,暂停时留在一个自然的半途。",
+  "summary": "唱片匀速旋转；不播放时唱臂停在唱片外侧，播放时轻轻落到盘面，暂停时再回到外侧。",
   "size": "sm",
   "order": 2,
-  "hint": "播放时旋转，暂停时停住",
+  "hint": "播放时唱针落到盘面，暂停时停在外侧",
   "bestFor": [
     "音乐播放器的封面区",
     "播客、电台类产品",
@@ -17,7 +17,8 @@
     "唱片",
     "专辑",
     "旋转",
-    "唱臂"
+    "唱臂",
+    "唱针"
   ],
   "needsJs": false,
   "params": [
@@ -34,20 +35,20 @@
     {
       "name": "--ml-vinyl-label",
       "default": "内置眩彩渐变",
-      "desc": "唱片中心的标签配色,可换成单色或渐变。"
+      "desc": "唱片中心的标签配色,可换成单色、渐变或专辑封面图。"
     },
     {
       "name": "--ml-vinyl-arm-rest / --ml-vinyl-arm-play",
-      "default": "-34deg / -8deg",
-      "desc": "唱臂停靠与播放角度。"
+      "default": "6deg / -30deg",
+      "desc": "唱臂停靠（唱片外侧）与播放（落到盘面）角度。"
     }
   ],
   "extras": [
-    "纯 CSS。data-ml-playing=\"true\" 时旋转并放下唱臂;改成 \"false\" 暂停。",
+    "纯 CSS。data-ml-playing=\"true\" 时旋转并把唱臂落到盘面；改成 \"false\" 暂停，唱臂回到唱片外侧。",
     "在 .ml-player 里由父级 data-ml-playing 同步控制,无需自己的属性。",
-    "把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label。"
+    "把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label；切换歌曲时改这个变量即可换标签（迷你播放器的歌单会自动切换）。"
   ],
   "a11y": "独立使用时 role=\"img\" + aria-label;装饰性场景可改为 aria-hidden=\"true\"。",
-  "reduced": "唱片不旋转,唱臂不做过渡。",
+  "reduced": "唱片不旋转,唱臂直接停在停靠或播放位置,不做过渡。",
   "source": "原创配方。"
 }

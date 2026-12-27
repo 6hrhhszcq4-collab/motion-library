@@ -1,6 +1,6 @@
 # AGENTS.md · 给 AI 编码助手的动效库使用入口
 
-本仓库是 **Motion Library（动效库）v1.2.0**：35 个原生 HTML/CSS/JS 动效配方，每个都有真实封面与关键帧分镜。**本库开放了可直接调用的公开 API**——Node SDK、CLI 与本地 HTTP API，都不依赖 DeepSeek Harness，也不需要 `npm install`（Node.js 22+）。
+本仓库是 **Motion Library（动效库）v1.2.1**：35 个原生 HTML/CSS/JS 动效配方，每个都有真实封面与关键帧分镜。**本库开放了可直接调用的公开 API**——Node SDK、CLI 与本地 HTTP API，都不依赖 DeepSeek Harness，也不需要 `npm install`（Node.js 22+）。
 
 > 要给页面加动效时：**先搜库 → 看图 → 取完整配方 → 复制/适配**。不要只凭名字或摘要猜效果，也不要为了"用上动效库"而强行加动效。
 
@@ -65,6 +65,7 @@ node tools/serve.mjs 8765 --no-watch --api-write
 - 内容源只有一个：`动效/<分类>/<id>/`（`motion.json`、`demo.html`、`README.md`，可选 `style.css`、`script.js`、`preview/`）。**不要手改生成物**：`registry.json`、`index.html`、`material.html`、`AI-INDEX.md`、`snippets/` 由 `node tools/build.mjs` 生成。
 - 用接口导入：DSH 中可用 `motion_add`；独立环境用 `node tools/motion.mjs add <payload.json>`、SDK `motion.add(payload)`，或 `POST /api/motions`（需 `--api-write`）。导入会写库 → 构建 → 校验 → 自动抓真实 UI 预览 → 再校验；失败回滚，预览失败只警告。
 - `add` 必填字段：`category`、`id`、`name`、`summary`、`demoHtml`；常用可选字段：`css`、`js`、`readme`、`params`、`tags`、`bestFor`、`hint`、`a11y`、`reducedMotion`、`source`、`needsJs` 等（详见 [docs/api.md](docs/api.md)）。`id` 只能是小写英文、数字、连字符；`奇想` 分类必须同时带 CSS 与 JS。
+- 为了其他 AI 能搜到：`summary` 必填，要写清「是什么 + 什么时候用」；同时填写中英文 `tags`（如 加载、loading、spinner）与 `bestFor`（适用场景）。`search` 的 `query` 会匹配 id、name、summary、分类、tags、bestFor（空格分词、全部命中，不是语义检索）；只看某个分类时再加 `category`。
 - 只贡献原创代码、文案与虚构演示数据；不要写入密钥、个人路径或真实个人/学务信息。
 
 ## 边界与安全

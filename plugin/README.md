@@ -10,7 +10,7 @@ UI preview.
 > see [`../docs/api.md`](../docs/api.md) and
 > [`../api/openapi.yaml`](../api/openapi.yaml).
 
-- Package name: `dsh-motion-library` (v0.3.0, MIT)
+- Package name: `dsh-motion-library` (v0.3.1, MIT)
 - DSH compatibility: **open-ended by design** — `package.json` declares no
   `engines.dsh` and no `@deepseek-ai/dsh*` peer dependencies, so DSH loads the
   plugin on any DSH version (per DSH's `dsh-version` rule). Tested on

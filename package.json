@@ -1,6 +1,6 @@
 {
   "name": "motion-library",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "AI-readable web motion library: 35 recipes with real keyframe storyboards, a public API layer (Node SDK / CLI / HTTP), and an optional DeepSeek Harness plugin.",
   "license": "MIT",

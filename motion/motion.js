@@ -638,6 +638,33 @@
     return minutes + ':' + (rest < 10 ? '0' : '') + rest;
   }
 
+  // 读取播放器内嵌的歌单：<script type="application/json" data-ml-player-tracks> 或根节点 data-ml-tracks。
+  function readPlayerTracks(player) {
+    var node = player.querySelector('script[type="application/json"][data-ml-player-tracks]');
+    var raw = node ? node.textContent : player.getAttribute('data-ml-tracks');
+    if (!raw) return [];
+    var list;
+    try {
+      list = JSON.parse(raw);
+    } catch (error) {
+      return [];
+    }
+    if (!Array.isArray(list)) return [];
+    var tracks = [];
+    for (var i = 0; i < list.length; i += 1) {
+      var item = list[i];
+      if (!item || typeof item !== 'object' || typeof item.title !== 'string' || !item.title.trim()) continue;
+      var seconds = Number(item.duration);
+      tracks.push({
+        title: item.title.trim(),
+        artist: typeof item.artist === 'string' ? item.artist.trim() : '',
+        duration: Number.isFinite(seconds) && seconds > 0 ? seconds : 0,
+        label: typeof item.label === 'string' ? item.label.trim() : '',
+      });
+    }
+    return tracks;
+  }
+
   function initPlayer(player) {
     if (playerStates.has(player)) return playerStates.get(player);
 
@@ -652,18 +679,36 @@
       raf: 0,
       last: 0,
       playing: false,
+      trackIndex: 0,
       setPlaying: null,
+      setTrack: null,
     };
     playerStates.set(player, state);
 
     var currentEl = player.querySelector('[data-ml-player-current]');
     var totalEl = player.querySelector('[data-ml-player-duration]');
     var progressEl = player.querySelector('[data-ml-player-progress]');
+    var tracks = readPlayerTracks(player);
+    var trackIndex = 0;
+    if (tracks.length) {
+      var wantedTrack = parseInt(player.getAttribute('data-ml-track'), 10);
+      if (Number.isFinite(wantedTrack)) trackIndex = ((wantedTrack % tracks.length) + tracks.length) % tracks.length;
+    }
+    var eyebrowEl = player.querySelector('[data-ml-player-eyebrow]');
+    var titleEl = player.querySelector('[data-ml-player-title]');
+    var artistEl = player.querySelector('[data-ml-player-artist]');
+    var vinylEl = player.querySelector('.ml-vinyl');
+    var prevButtons = player.querySelectorAll('[data-ml-player-prev]');
+    var nextButtons = player.querySelectorAll('[data-ml-player-next]');
+    var hasPlaylist = tracks.length > 1;
+    for (var p = 0; p < prevButtons.length; p += 1) prevButtons[p].hidden = !hasPlaylist;
+    for (var q = 0; q < nextButtons.length; q += 1) nextButtons[q].hidden = !hasPlaylist;
 
-    if (totalEl) totalEl.textContent = formatTime(duration);
-    if (progressEl) {
-      progressEl.setAttribute('aria-valuemax', String(Math.round(duration)));
-      progressEl.setAttribute('aria-valuemin', '0');
+    if (progressEl) progressEl.setAttribute('aria-valuemin', '0');
+
+    function setTotal(seconds) {
+      if (totalEl) totalEl.textContent = formatTime(seconds);
+      if (progressEl) progressEl.setAttribute('aria-valuemax', String(Math.round(seconds)));
     }
 
     function render() {
@@ -706,6 +751,31 @@
       state.raf = window.requestAnimationFrame(tick);
     }
 
+    // 应用歌单中的某一首：同步标题、歌手、总时长与唱片中心标签（--ml-vinyl-label）。
+    function applyTrack(index, resetProgress) {
+      if (!tracks.length) return;
+      trackIndex = ((index % tracks.length) + tracks.length) % tracks.length;
+      var track = tracks[trackIndex];
+      state.trackIndex = trackIndex;
+      if (eyebrowEl) {
+        var number = trackIndex + 1;
+        eyebrowEl.textContent = 'NOW PLAYING · ' + (number < 10 ? '0' + number : String(number));
+      }
+      if (titleEl) titleEl.textContent = track.title;
+      if (artistEl) artistEl.textContent = track.artist;
+      if (vinylEl) {
+        if (track.label) vinylEl.style.setProperty('--ml-vinyl-label', track.label);
+        vinylEl.setAttribute('aria-label', '黑胶唱片 · ' + track.title);
+      }
+      if (track.duration > 0) {
+        state.duration = track.duration;
+        setTotal(state.duration);
+      }
+      if (resetProgress) state.elapsed = 0;
+      state.elapsed = Math.max(0, Math.min(state.duration, state.elapsed));
+      render();
+    }
+
     state.setPlaying = function (next) {
       next = Boolean(next);
       if (state.playing === next) {
@@ -727,6 +797,16 @@
       render();
     };
 
+    state.setTrack = function (index) {
+      if (!tracks.length) return;
+      applyTrack(index, true);
+      state.last = 0;
+      stopClock();
+      if (state.playing) state.raf = window.requestAnimationFrame(tick);
+    };
+
+    setTotal(state.duration);
+    if (tracks.length) applyTrack(trackIndex, false);
     state.playing = player.getAttribute('data-ml-playing') === 'true';
     player.setAttribute('data-ml-playing', String(state.playing));
     syncPressed();
@@ -737,7 +817,17 @@
 
   doc.addEventListener('click', function (event) {
     var target = asElement(event.target);
-    var button = target && target.closest('[data-ml-player-toggle]');
+    if (!target) return;
+    var nav = target.closest('[data-ml-player-prev], [data-ml-player-next]');
+    if (nav) {
+      var navPlayer = nav.closest('[data-ml-player]');
+      if (navPlayer) {
+        var navState = initPlayer(navPlayer);
+        if (navState.setTrack) navState.setTrack(navState.trackIndex + (nav.hasAttribute('data-ml-player-next') ? 1 : -1));
+      }
+      return;
+    }
+    var button = target.closest('[data-ml-player-toggle]');
     if (!button) return;
     var player = button.closest('[data-ml-player]');
     if (player) {
@@ -771,7 +861,7 @@
   else boot();
 
   window.MotionLibrary = {
-    version: '1.2.0',
+    version: '1.2.1',
     refresh: refresh,
     prefersReducedMotion: prefersReducedMotion,
     /**

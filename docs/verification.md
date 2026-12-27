@@ -31,8 +31,8 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
 | SDK / CLI tests (`node tests/api.mjs`) | 88 checks passed |
 | HTTP API tests (`node tests/http-api.mjs`) | 53 checks passed (default read-only server + opt-in `--api-write` server) |
 | OpenAPI (`api/openapi.yaml`) | Parsed as YAML; OpenAPI 3.0.3, 6 paths, 13 operations, 62 `$ref`s resolved, 16 component schemas |
-| Browser smoke (`node tests/smoke.mjs`) | 10 checks passed — 35 recipes, previews present, like interaction, no console/page errors |
-| Versions | library `1.2.0`, DSH plugin `0.3.0`, public API contract `1.0.0` |
+| Browser smoke (`node tests/smoke.mjs`) | 14 checks passed — 35 recipes, previews present, like interaction, music-player tonearm rest / play / pause and track-switch + center-label regressions, no console/page errors |
+| Versions | library `1.2.1`, DSH plugin `0.3.1`, public API contract `1.0.0` |
 | GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Playwright Chromium for v1.2.0 (commit `0b1ad87`): **success** — `npm run check`, `npm run test:plugin`, `npm run test:api` and `npm run test:smoke` all passed ([run 52085012512](https://github.com/6hrhhszcq4-collab/motion-library/actions/runs/52085012512)) |
 
 ## What was verified in detail
@@ -131,8 +131,8 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
 
 - Root layout: the library lives at the repository root; the DSH plugin is in
   `plugin/`, with `libraryRoot: '..'`. Package manifest: `dsh-motion-library`
-  v0.3.0 (MIT). No runtime dependencies.
-- Current versions: library / root `package.json` `1.2.0`, DSH plugin `0.3.0`,
+  v0.3.1 (MIT). No runtime dependencies.
+- Current versions: library / root `package.json` `1.2.1`, DSH plugin `0.3.1`,
   public API contract `1.0.0`. `tools/check.mjs` now verifies that
   `library.json`, `package.json`, `registry.json` and `motion/motion.js`
   (`window.MotionLibrary.version`) agree instead of hard-coding a version.
@@ -191,6 +191,29 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
   returned 409; a duplicate id was rejected with counts unchanged. The normal
   preview generation and the core add/rollback path are shared with the DSH
   `motion_add` tested in section 4.
+
+### 8. v1.2.1 music-player fixes and AI metadata guidance
+
+- **Tonearm semantics fixed.** Previously `rest = -34deg` parked the stylus deeper
+  into the record than `play = -8deg`, and the transition put a second duration
+  where the timing function belongs. The arm now rests clearly outside the disc
+  (`--ml-vinyl-arm-rest: 6deg`), swings onto the disc while playing
+  (`--ml-vinyl-arm-play: -30deg`, expressive spring token) and returns outside on
+  pause. `music-vinyl` preview was recaptured as rest → landed → spinning.
+- **Mini player playlist + center label.** `music-player` now embeds a 3-track
+  fictional playlist (`data-ml-player-tracks` JSON) and previous / next buttons.
+  Switching tracks updates title, artist, duration, eyebrow, progress reset,
+  `aria-label` and the record's center label (`--ml-vinyl-label`), while playback
+  keeps running. `music-player` preview was recaptured as rest → play → progress
+  → next track → like (5 frames).
+- **Regression checks added** to `tests/smoke.mjs` (now 14): at rest the stylus
+  tip is outside the disc radius by 12.3 px (on a 75 px radius); playing moves it
+  inside by 24.1 px; next track changes title, duration (`0:42 → 0:58`),
+  progress reset and label gradient; pausing returns the tip outside by 12.3 px.
+- **AI metadata guidance**: `motion_search` / `motion_add` schemas and the plugin
+  system prompt now state which fields search matches and require a clear
+  `summary` while strongly recommending `tags` + `bestFor`; `docs/api.md`,
+  `AGENTS.md` and OpenAPI carry the same guidance and the `按钮` search example.
 
 ## Known limitations
 

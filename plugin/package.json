@@ -1,6 +1,6 @@
 {
   "name": "dsh-motion-library",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "description": "DeepSeek Harness 的动效库插件：左侧「动效库」入口打开本地动效画廊；开局提示词 + motion_search / motion_preview（真实封面与关键帧分镜作为图像返回）/ motion_get / motion_add（导入并自动生成 UI 预览）。",
   "type": "module",

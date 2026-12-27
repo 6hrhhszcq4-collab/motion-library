@@ -75,6 +75,49 @@ if (info.hasBtnLike) {
   ok('like button toggles aria-pressed', before === 'false' && after === 'true', `${before} → ${after}`);
 }
 
+// Real interaction: music player tonearm rest/play, pause and track switching with the center label.
+if ((await page.locator('#music-player [data-ml-player]').count()) > 0) {
+  await page.locator('#music-player').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const readPlayer = () => page.evaluate(() => {
+    const player = document.querySelector('#music-player [data-ml-player]');
+    const vinyl = player.querySelector('.ml-vinyl');
+    const arm = player.querySelector('.ml-vinyl__arm');
+    const vr = vinyl.getBoundingClientRect();
+    const cs = getComputedStyle(arm);
+    const m = new DOMMatrixReadOnly(cs.transform === 'none' ? undefined : cs.transform);
+    const [ox, oy] = cs.transformOrigin.split(' ').map(parseFloat);
+    // The stylus head is at the left end of the arm; measure it against the fixed vinyl circle.
+    const tip = new DOMPoint(-ox, arm.offsetHeight / 2 - oy).matrixTransform(m);
+    const tipX = vr.left + arm.offsetLeft + ox + tip.x;
+    const tipY = vr.top + arm.offsetTop + oy + tip.y;
+    const cx = vr.left + vr.width / 2;
+    const cy = vr.top + vr.height / 2;
+    return {
+      playing: player.getAttribute('data-ml-playing'),
+      outsideBy: Math.round((Math.hypot(tipX - cx, tipY - cy) - vr.width / 2) * 10) / 10,
+      title: player.querySelector('[data-ml-player-title]').textContent,
+      total: player.querySelector('[data-ml-player-duration]').textContent,
+      current: player.querySelector('[data-ml-player-current]').textContent,
+      label: vinyl.style.getPropertyValue('--ml-vinyl-label').trim(),
+    };
+  });
+  const rest = await readPlayer();
+  ok('music player rests with the stylus outside the disc', rest.playing === 'false' && rest.outsideBy > 0, JSON.stringify(rest));
+  await page.locator('#music-player [data-ml-player-toggle]').click();
+  await page.waitForTimeout(700);
+  const playing = await readPlayer();
+  ok('playing drops the stylus onto the disc', playing.playing === 'true' && playing.outsideBy < -5, JSON.stringify(playing));
+  await page.locator('#music-player [data-ml-player-next]').click();
+  await page.waitForTimeout(260);
+  const next = await readPlayer();
+  ok('next track changes title, duration and vinyl center label', next.title === '雾中慢车' && next.total === '0:58' && next.current === '0:00' && next.label !== rest.label, JSON.stringify(next));
+  await page.locator('#music-player [data-ml-player-toggle]').click();
+  await page.waitForTimeout(700);
+  const parked = await readPlayer();
+  ok('pausing parks the stylus outside again', parked.playing === 'false' && parked.outsideBy > 0, JSON.stringify(parked));
+}
+
 ok('no console errors or page errors', errors.length === 0, errors.slice(0, 5).join(' | '));
 
 await browser.close();

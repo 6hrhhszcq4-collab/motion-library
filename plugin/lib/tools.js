@@ -172,11 +172,11 @@ export function buildTools(service, options = {}) {
   return [
     {
       name: 'motion_search',
-      description: '在本地「动效库」中查找可复用的网页动效配方。返回 id、名称、分类、摘要、标签与适用场景；有预览的会标注。下一步先用 motion_preview 看真实截图/关键帧分镜，再用 motion_get 拿完整 HTML/CSS/JS。新增动效用 motion_add。',
+      description: '在本地「动效库」中查找可复用的网页动效配方。关键词会匹配 id、名称、摘要、分类、标签与适用场景（空格分隔多个词要求全部命中）；返回 id、名称、摘要、标签、适用场景与是否有预览。下一步先用 motion_preview 看真实截图/关键帧分镜，再用 motion_get 拿完整 HTML/CSS/JS。新增动效用 motion_add。',
       parameters: {
         type: 'object',
         properties: {
-          query: { type: 'string', description: '关键词（中英文均可），例如 加载、按钮、涟漪、stagger、转场。空格分隔多个词时要求全部命中。' },
+          query: { type: 'string', description: '关键词（中英文均可），例如 加载、按钮、涟漪、stagger、转场。会匹配 id、名称、摘要、分类、标签与适用场景；空格分隔多个词时要求全部命中。' },
           category: { type: 'string', description: '可选分类筛选：加载 / 按钮 / 主题 / 界面切换 / 音乐播放器 / 奇想；也接受分类 id（如 loading、buttons）或英文名。' },
           limit: { type: 'integer', description: '返回条数，1-30，默认 10。' },
         },
@@ -235,20 +235,20 @@ export function buildTools(service, options = {}) {
     },
     {
       name: 'motion_add',
-      description: '向本地动效库导入一个新动效：写入 动效/<分类>/<id>/（motion.json、demo.html、README.md，可带 style.css / script.js），自动重建并校验；随后自动用本机浏览器运行该动效、抓封面与关键帧分镜作为真实 UI 预览，再重建校验，让 AI 能立刻看见新动效。核心导入失败会回滚；预览是增强项，失败只给警告并保留已校验通过的配方。',
+      description: '向本地动效库导入一个新动效：写入 动效/<分类>/<id>/（motion.json、demo.html、README.md，可带 style.css / script.js），自动重建并校验；随后自动用本机浏览器运行该动效、抓封面与关键帧分镜作为真实 UI 预览，再重建校验，让 AI 能立刻看见新动效。核心导入失败会回滚；预览是增强项，失败只给警告并保留已校验通过的配方。注意：summary 是必填的基本文本解释（是什么、什么时候用）；为了让其他 AI 能搜到，请同时填写中英文 tags 与 bestFor（可选但强烈建议）——搜索会匹配 id、名称、摘要、分类、tags 与 bestFor。',
       parameters: {
         type: 'object',
         properties: {
           category: { type: 'string', description: '已有分类名（加载 / 按钮 / 主题 / 界面切换 / 音乐播放器 / 奇想）或分类 id；也可以是新分类的显示名（最多 24 字，不含路径分隔符）。' },
           id: { type: 'string', description: '全局唯一的动效 id：小写英文 slug，仅 a-z、0-9 与连字符（如 jelly-card）。' },
           name: { type: 'string', description: '动效中文名，显示在卡片标题。' },
-          summary: { type: 'string', description: '一句话说明它是什么、适合什么时候用。' },
+          summary: { type: 'string', description: '必填：一句话说明它是什么、什么时候用（会显示在搜索结果里，并被搜索匹配）。' },
           demoHtml: { type: 'string', description: '可直接粘贴的 HTML 片段（一个根容器最省心）；只放 HTML，样式放 css、脚本放 js。' },
           css: { type: 'string', description: '可选：这个动效专属的 style.css 全文（类名建议带自己的前缀，避免全局污染）。' },
           js: { type: 'string', description: '可选：专属 script.js 全文（经典脚本，不要用 import/export；用 IIFE 包裹）。' },
           readme: { type: 'string', description: '可选：详细说明 Markdown；省略时自动按摘要和代码生成基础 README。' },
-          tags: { type: 'array', items: { type: 'string' }, description: '可选：中英文关键词，供搜索。' },
-          bestFor: { type: 'array', items: { type: 'string' }, description: '可选：适用场景列表。' },
+          tags: { type: 'array', items: { type: 'string' }, description: '强烈建议填写（数组）：中英文关键词，如 加载、loading、spinner；motion_search 会匹配标签。' },
+          bestFor: { type: 'array', items: { type: 'string' }, description: '强烈建议填写（数组）：适用场景列表；motion_search 会匹配适用场景。' },
           extras: { type: 'array', items: { type: 'string' }, description: '可选：接入提示列表。' },
           params: {
             type: 'array',

@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-27 — v1.2.1 / plugin 0.3.1
+
+### Music player fixes & AI metadata guidance
+
+- **Vinyl tonearm fixed**: the rest / play angles were semantically reversed
+  (rest `-34deg` parked the stylus deeper into the disc than play `-8deg`) and
+  the transition listed a second duration where the timing function belongs.
+  Now the arm rests clearly outside the disc (`--ml-vinyl-arm-rest: 6deg`),
+  swings the stylus onto the grooves while playing (`--ml-vinyl-arm-play: -30deg`)
+  with the expressive spring token, and returns outside on pause.
+- **Mini player playlist + changing center label**: the demo now embeds a
+  three-track fictional playlist (`data-ml-player-tracks` JSON) and adds
+  previous / next buttons. Switching tracks updates title, artist, duration,
+  eyebrow, progress reset, vinyl `aria-label` and the record's center label
+  (`--ml-vinyl-label`), which stays overridable for album art. Removing the
+  playlist (or leaving one track) hides the buttons and keeps single-track mode.
+- **AI search metadata guidance**: `motion_search` / `motion_add` descriptions
+  and the plugin system prompt now state which fields search matches (id, name,
+  summary, category, tags, bestFor), that `summary` is a required plain-language
+  explanation, and strongly recommend bilingual `tags` + `bestFor` when adding.
+  `docs/api.md`, `AGENTS.md` and `api/openapi.yaml` carry the same guidance.
+- **Previews & tests**: recaptured `music-vinyl` and `music-player` posters and
+  storyboards; `tests/smoke.mjs` gains four regression checks (now 14) for
+  stylus rest/play/pause geometry, track switching and center-label changes.
+- **Versions**: library `1.2.0 → 1.2.1`, DSH plugin `0.3.0 → 0.3.1`; API contract
+  stays `1.0.0`.
+
 ## 2026-12-27 — v1.2.0 / plugin 0.3.0
 
 ### Public API layer: Node SDK / CLI / HTTP (API contract 1.0.0)

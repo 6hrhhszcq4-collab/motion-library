@@ -1,31 +1,59 @@
 <!-- 动效库 · music-player · 迷你音乐播放器
      依赖: motion/tokens.css + motion/motion.css + motion/motion.js
-     把黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放,它们一起醒来。
+     把会换标签的黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放，唱针落到盘面；点上一首/下一首换歌，唱片中心标签跟着变。
 -->
 <section class="ml-player" data-ml-player data-ml-playing="false" data-ml-duration="42" data-ml-progress="0" aria-label="音乐播放器动效示例">
+  <script type="application/json" data-ml-player-tracks>
+    [
+      {
+        "title": "霓虹潮汐",
+        "artist": "Lumen Club · 夜间电台",
+        "duration": 42,
+        "label": "conic-gradient(from 210deg, #ffb35c, #ff5f8f, #6c6bff, #32d4c4, #ffb35c)"
+      },
+      {
+        "title": "雾中慢车",
+        "artist": "低空飞行 · 清晨频道",
+        "duration": 58,
+        "label": "conic-gradient(from 40deg, #5cc8ff, #4e7bff, #7a5cff, #9ad9ff, #5cc8ff)"
+      },
+      {
+        "title": "薄荷卫星",
+        "artist": "纸月亮 · 周末精选",
+        "duration": 37,
+        "label": "conic-gradient(from 120deg, #8ff0c0, #2fc7a4, #6ad6ff, #b5f28a, #8ff0c0)"
+      }
+    ]
+  </script>
   <div class="ml-player__art">
-    <div class="ml-vinyl" role="img" aria-label="黑胶唱片">
+    <div class="ml-vinyl" role="img" aria-label="黑胶唱片 · 霓虹潮汐">
       <span class="ml-vinyl__disc"><span class="ml-vinyl__label"></span></span>
       <span class="ml-vinyl__arm"></span>
     </div>
   </div>
   <div class="ml-player__main">
     <div class="ml-player__head">
-      <span class="ml-player__eyebrow">NOW PLAYING · 01</span>
+      <span class="ml-player__eyebrow" data-ml-player-eyebrow>NOW PLAYING · 01</span>
       <span class="ml-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </div>
-    <h3 class="ml-player__title">霓虹潮汐</h3>
-    <p class="ml-player__artist">Lumen Club · 夜间电台</p>
+    <h3 class="ml-player__title" data-ml-player-title aria-live="polite">霓虹潮汐</h3>
+    <p class="ml-player__artist" data-ml-player-artist>Lumen Club · 夜间电台</p>
     <div class="ml-player__progress" data-ml-player-progress role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0">
       <div class="ml-player__track"><span class="ml-player__fill"></span></div>
       <div class="ml-player__times"><span data-ml-player-current>0:00</span><span data-ml-player-duration>0:42</span></div>
     </div>
     <div class="ml-player__controls">
+      <button class="ml-player__nav" type="button" data-ml-player-prev aria-label="上一首" title="上一首">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"></path></svg>
+      </button>
       <button class="ml-playpause ml-player__toggle" type="button" data-ml-player-toggle aria-pressed="false" aria-label="播放" data-ml-label-play="播放" data-ml-label-pause="暂停">
       <span class="ml-playpause__glyph" aria-hidden="true">
         <span class="ml-playpause__play"></span>
         <span class="ml-playpause__bars"><i></i><i></i></span>
       </span>
+      </button>
+      <button class="ml-player__nav" type="button" data-ml-player-next aria-label="下一首" title="下一首">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg>
       </button>
       <button class="ml-like" type="button" aria-pressed="false" aria-label="喜欢这首歌" data-ml-like>
       <span class="ml-like__icon" aria-hidden="true">
