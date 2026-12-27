@@ -1,0 +1,15 @@
+<!-- 动效库 · fluent-theme-switch · Fluent 明暗切换 · 云母过渡
+     依赖: motion/tokens.css + motion/motion.css + 动效/主题/fluent-theme-switch/style.css + motion/motion.js + 动效/主题/fluent-theme-switch/script.js
+     整块昼夜场景就是按钮：点击后蓝粉白昼渐变为深蓝紫夜空，星点浮现、月牙轻落到位，右下角迷你开关同步滑到右侧；原创 Fluent 风格，非微软官方动画。
+-->
+<div class="ftheme" data-ftheme data-mode="light" data-ftheme-motion="on" style="--ftheme-accent:#0078d4">
+  <button class="ftheme__switch" type="button" role="switch" aria-checked="false" aria-label="深色模式" data-ftheme-switch>
+    <span class="ftheme__scene ftheme__scene--day" aria-hidden="true"></span>
+    <span class="ftheme__scene ftheme__scene--night" aria-hidden="true">
+      <span class="ftheme__moon"></span>
+      <span class="ftheme__stars"></span>
+    </span>
+    <span class="ftheme__badge" data-ftheme-badge aria-hidden="true">浅色模式</span>
+    <span class="ftheme__track" aria-hidden="true"><span class="ftheme__thumb"></span></span>
+  </button>
+</div>

@@ -1,0 +1,36 @@
+{
+  "name": "活字翻牌",
+  "summary": "把一句标题拆成一块块活字字砖：入场时依次从背面翻出来，悬停时当前字砖抬起、邻居跟着点头；按「翻一句」，整排翻走再翻出下一句。",
+  "size": "md",
+  "order": 4,
+  "hint": "鼠标划过字砖；点「翻一句」看整排翻面",
+  "bestFor": [
+    "品牌 / 个人主页的大标题",
+    "章节头、标语轮换、季节性文案",
+    "给「一句话」加一点值得玩味的性格"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "活字",
+    "翻牌",
+    "标题",
+    "文字",
+    "type",
+    "flip",
+    "3d",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-tile-w", "default": "clamp(38px, 4.8vw, 50px)", "desc": "单个字砖的宽度（高为宽度的 1.12 倍）。" }
+  ],
+  "extras": [
+    "data-phrases 用 | 分隔多句文案；第一句显示在 .ml-typeflip__sr 里作为无脚本兜底。",
+    "每个字砖的翻转延迟按索引错开（入场 48ms/字，退场 26ms/字）；翻完前按钮暂时禁用，防止连点。",
+    "装饰性的字砖 aria-hidden；真正读给读屏器的是 .ml-typeflip__sr，换句时同步更新。"
+  ],
+  "a11y": "可见文字放在 .ml-typeflip__sr（1px 隐藏但仍可读），字砖 aria-hidden；按钮有可读文字「翻一句」和 focus-visible；禁用时是原生 disabled。",
+  "reduced": "不做 3D 翻转、不显示悬停位移与错峰动画，只立即切换文字。",
+  "source": "原创配方；DOM 字砖 + CSS 3D transform / perspective。"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "像素溶解",
+  "summary": "两个用代码画出来的像素场景：暖色的黄昏 DUSK 与冷色的夜潮 TIDE。点一下，8×8 有序抖动的像素块把整幅画一块块溶解成另一幅。",
+  "size": "md",
+  "order": 6,
+  "hint": "点「溶解 → TIDE」，像素会按抖动顺序换一幅画",
+  "bestFor": [
+    "作品图 / 专题封面之间的切换",
+    "独立游戏、复古网页、CRT 主题的转场",
+    "把「两种状态」的对比做成一个有质感的按钮"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "像素",
+    "pixel",
+    "抖动",
+    "dither",
+    "溶解",
+    "dissolve",
+    "canvas",
+    "复古",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-dither-height", "default": "250px", "desc": "像素画布的高度。" },
+    { "name": "--ml-dither-height-mobile", "default": "268px", "desc": "≤600px 宽时的高度。" }
+  ],
+  "extras": [
+    "两个场景都是逐像素算出来的：DUSK 有渐变天空、太阳、星星、山丘；TIDE 有夜海、月亮、三层波浪。没有加载任何图片。",
+    "溶解用 8×8 Bayer 矩阵做阈值：threshold = (Bayer/63)*0.8 + 0.2*(横向/纵向位置)；progress 从 0 到 1 时，像素依次从 A 换成 B。",
+    "内部画布像素块约 3–6 个 CSS 像素大小，CSS 用 image-rendering: pixelated 放大，保留像素硬边。",
+    "按钮带 aria-pressed；标签 DUSK · A / TIDE · B 会跟着场景切换。"
+  ],
+  "a11y": "画布 role=\"img\" + 描述性 aria-label；状态标签与按钮文字始终可见；按钮有 focus-visible 与 aria-pressed；像素变化不是唯一的信息来源。",
+  "reduced": "不做逐帧溶解：点按钮立即切换到另一幅画，标签和按钮文字立即更新。",
+  "source": "原创配方；Canvas 2D + 程序生成的场景 + Bayer 有序抖动；无外部图片。"
+}

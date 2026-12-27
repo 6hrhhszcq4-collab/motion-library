@@ -1,0 +1,40 @@
+{
+  "name": "骨架屏微光",
+  "summary": "几条灰色占位块上,一抹微光缓缓扫过。内容还没到,布局已经先站好了。",
+  "size": "md",
+  "order": 5,
+  "bestFor": [
+    "卡片、列表首次加载",
+    "在内容到达前稳定布局",
+    "与真实内容形状接近的占位"
+  ],
+  "tags": [
+    "加载",
+    "loading",
+    "skeleton",
+    "骨架屏",
+    "shimmer",
+    "占位"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-skeleton-width",
+      "default": "280px",
+      "desc": "骨架屏最大宽度。"
+    },
+    {
+      "name": "--ml-skeleton-gap",
+      "default": "10px",
+      "desc": "行间距。"
+    },
+    {
+      "name": "--ml-skeleton-line-height",
+      "default": "12px",
+      "desc": "普通行高。"
+    }
+  ],
+  "a11y": "容器 role=\"status\" + aria-label=\"内容加载中\";加载完成后用真实内容替换并移除 status。",
+  "reduced": "去掉流光,保留静态的灰色占位条。",
+  "source": "原创配方。"
+}

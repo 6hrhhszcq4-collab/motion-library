@@ -1,0 +1,60 @@
+{
+  "name": "Fluent 展开详情 · Expander",
+  "summary": "一张 Fluent 2 风格的展开详情卡：点标题后 chevron 翻转，内容从 0 高度以 300ms 平滑展开并淡入；支持键盘、inert 与减弱动效。",
+  "size": "md",
+  "order": 5,
+  "hint": "点标题展开 / 收起",
+  "bestFor": [
+    "交付说明、账单或设置里的查看详情",
+    "默认收起次要说明、按需展开的详情卡",
+    "需要平滑高度动画与完整 aria-expanded 语义的 Fluent 2 风格组件"
+  ],
+  "tags": [
+    "界面切换",
+    "expander",
+    "accordion",
+    "disclosure",
+    "details",
+    "展开",
+    "详情",
+    "折叠",
+    "Fluent 2",
+    "Fluent",
+    "微软",
+    "Windows 11",
+    "云母",
+    "chevron"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--fexp-accent",
+      "default": "#0078d4",
+      "desc": "文档图标与其淡底的强调色。"
+    },
+    {
+      "name": "--fexp-max-width",
+      "default": "480px",
+      "desc": "卡片最大宽度；空间不足时随容器收缩。"
+    },
+    {
+      "name": "--fexp-duration",
+      "default": "300ms",
+      "desc": "高度展开 / 收起、chevron 旋转与内容位移的时长。"
+    },
+    {
+      "name": "data-fexp-motion",
+      "default": "on",
+      "desc": "设为 off 时所有过渡即时完成。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-fexp]；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentExpander.init()。",
+    "状态源是触发按钮的 aria-expanded；脚本据此同步根容器 data-open、内容区 inert 与 aria-hidden。",
+    "多个实例时，把内容区 id（示例 fexp-panel）与按钮 aria-controls 成对改为唯一值；脚本通过 aria-controls 找区域，不依赖固定 id。",
+    "高度用 CSS grid-template-rows: 0fr → 1fr 过渡（300ms curveDecelerateMax），无需写死像素；如浏览器过旧只会失去平滑高度变化，开合照常。"
+  ],
+  "a11y": "触发区是原生 button，带 aria-expanded 与 aria-controls；内容区 role=region 并有 aria-label；Enter / Space 可开合；收起后内容区为 inert + aria-hidden=true 且高度为 0，移出焦点和读屏顺序；2px 强调色焦点外框；装饰性图标 aria-hidden。",
+  "reduced": "prefers-reduced-motion: reduce 时高度、chevron 旋转、内容淡入位移全部即时完成，aria-expanded、inert、aria-hidden 仍同步；根容器 data-fexp-motion=\"off\" 同样即时。",
+  "source": "原创 Fluent 2 风格 Expander，非微软官方，未复制 Fluent UI 源码；300ms curveDecelerateMax、150ms 悬停等节奏参考 Fluent UI React v9 motion tokens 与 Fluent 2 设计资料。"
+}

@@ -1,0 +1,3277 @@
+{
+  "schemaVersion": 1,
+  "name": "动效库",
+  "englishName": "Motion Library",
+  "version": "1.1.0",
+  "updated": "2026-12-25",
+  "description": "一套给 AI 直接复用的 Web 动效库：Material 3 的动效规范为底，加上加载、按钮、主题切换、界面切换、音乐播放器与「奇想」实验动效。零依赖，文件夹扫描，可离线预览。",
+  "generatedBy": "tools/build.mjs",
+  "counts": {
+    "recipes": 35,
+    "categories": 8,
+    "jsRecipes": 27,
+    "cssOnlyRecipes": 8,
+    "springs": 12,
+    "easings": 10,
+    "durations": 16
+  },
+  "usage": {
+    "styles": [
+      "motion/tokens.css",
+      "motion/motion.css"
+    ],
+    "script": "motion/motion.js",
+    "dependencies": "每个配方实际需要的全部文件见该配方的 dependencies.css / dependencies.js,顺序即引入顺序。",
+    "scriptNote": "纯 CSS 配方不需要 motion.js;带专属 style.css / script.js 的奇想配方会额外列出。脚本用 defer 加载。",
+    "theme": "默认浅色。给 <html> 或任意祖先设置 data-theme=\"dark\" 即可切到内置深色变量。主题开关配方需要在 <html> 上切换 data-theme。",
+    "reduceMotion": "所有配方都处理了 prefers-reduced-motion: reduce。",
+    "steps": [
+      "按 category / tags / bestFor 在 recipes 中选型,记住 id。",
+      "按该配方的 dependencies.css 与 dependencies.js 顺序引入(基础 CSS + 需要时 motion.js + 可选专属 style.css / script.js)。",
+      "把 html 原样放进页面,或复制 snippets/<id>.html。",
+      "用 params 里的 CSS 变量调整颜色、尺寸;不要改配色以外的结构。",
+      "同一页面重复使用含 id 的配方时,先改成唯一的 id 并同步 aria-controls / data-ml-expand-open。"
+    ]
+  },
+  "tokens": {
+    "springs": "tokens/material-springs.json",
+    "springCurves": "tokens/spring-curves.json",
+    "easingAndDuration": "tokens/material-easing-duration.json",
+    "css": "motion/tokens.css",
+    "springCss": "motion/spring-tokens.css",
+    "note": "springs 是官方原始参数;springCurves 的 durationMs / linear 是本库派生的 Web 等效值。"
+  },
+  "references": {
+    "gallery": "index.html",
+    "materialSpec": "material.html",
+    "materialSpecMarkdown": "docs/material-motion.md",
+    "aiIndex": "AI-INDEX.md",
+    "contentSource": "动效/",
+    "howToAdd": "动效/README.md",
+    "sourcesAndLicenses": "docs/sources-and-licenses.md",
+    "verification": "docs/verification.md"
+  },
+  "categories": [
+    {
+      "id": "loading",
+      "index": "01",
+      "label": "加载",
+      "en": "Loading",
+      "tagline": "等待,也可以有节奏。",
+      "description": "环形、点阵、进度条、骨架屏与扩散涟漪。给不确定的等待一个清晰的进行时。",
+      "folder": "动效/加载",
+      "count": 6
+    },
+    {
+      "id": "buttons",
+      "index": "02",
+      "label": "按钮",
+      "en": "Buttons",
+      "tagline": "每一次点击,都有回应。",
+      "description": "按压涟漪、箭头滑移、点赞回弹。反馈明确,但不过分抢戏。",
+      "folder": "动效/按钮",
+      "count": 5
+    },
+    {
+      "id": "theme",
+      "index": "03",
+      "label": "主题",
+      "en": "Theme",
+      "tagline": "从白昼,滑入夜色。",
+      "description": "日月图标弹簧切换,再加一个从指尖扩散的圆形揭示,让换肤成为值得期待的小事。",
+      "folder": "动效/主题",
+      "count": 2
+    },
+    {
+      "id": "transitions",
+      "index": "04",
+      "label": "界面切换",
+      "en": "Transitions",
+      "tagline": "画面换场,不丢方向感。",
+      "description": "把 Material 的三种代表性转场做成网页配方:淡出淡入、共享轴与容器变换。",
+      "folder": "动效/界面切换",
+      "count": 6
+    },
+    {
+      "id": "music",
+      "index": "05",
+      "label": "音乐播放器",
+      "en": "Music",
+      "tagline": "让音乐,被看见。",
+      "description": "均衡器、旋转黑胶、播放/暂停图标切换,以及一套组合好的迷你播放器。",
+      "folder": "动效/音乐播放器",
+      "count": 4
+    },
+    {
+      "id": "playground",
+      "index": "06",
+      "label": "奇想",
+      "en": "Playground",
+      "tagline": "不为了好用，只为了好玩。",
+      "description": "这一栏收的是古怪的视觉实验：三角裂幕、果冻、翻牌、撕胶带、像素溶解、TUI 溶解、钟摆波与摆锤切屏。适配场景很窄，被记住的机会很大。",
+      "folder": "动效/奇想",
+      "count": 9
+    },
+    {
+      "id": "reference",
+      "index": "07",
+      "label": "设计参考",
+      "en": "Design Reference",
+      "tagline": "整套界面，也是一份参考。",
+      "description": "收整页的 Fluent 2 风格界面参考：云母设置页、侧栏导航、主题色板与开关协同运动，用来对照实际产品里的材质、层级与节奏。",
+      "folder": "动效/设计参考",
+      "count": 1
+    },
+    {
+      "id": "forms",
+      "index": "08",
+      "label": "表单",
+      "en": "Forms",
+      "tagline": "输入的那一刻，也应该有回应。",
+      "description": "收 Fluent 2 风格的表单输入控件：浮动标签的文本框、会随拖动亮起的滑块，以及更多聚焦、选择与数值反馈的小交互。",
+      "folder": "动效/表单",
+      "count": 2
+    }
+  ],
+  "recipes": [
+    {
+      "id": "button-arrow",
+      "name": "箭头滑移按钮",
+      "category": "buttons",
+      "categoryLabel": "按钮",
+      "folder": "动效/按钮/button-arrow",
+      "readme": "动效/按钮/button-arrow/README.md",
+      "style": null,
+      "script": null,
+      "hint": "悬停或聚焦按钮",
+      "size": "sm",
+      "summary": "悬停或聚焦时,旧箭头滑出、新箭头从另一侧滑入,暗示「继续前进」。",
+      "bestFor": [
+        "查看详情、下一步、阅读全文",
+        "卡片或首屏的行动号召",
+        "悬停细节的轻量加分项"
+      ],
+      "tags": [
+        "按钮",
+        "button",
+        "arrow",
+        "箭头",
+        "悬停",
+        "hover",
+        "滑移",
+        "CTA"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/button-arrow.html",
+      "preview": "index.html#button-arrow",
+      "html": "<button class=\"ml-button ml-button--outline ml-arrow-button\" type=\"button\">\n  <span>查看详情</span>\n  <span class=\"ml-arrow-button__icons\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 20 20\"><path d=\"M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5\"></path></svg>\n    <svg viewBox=\"0 0 20 20\"><path d=\"M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5\"></path></svg>\n  </span>\n</button>",
+      "params": [
+        {
+          "name": "--ml-button-bg",
+          "default": "var(--ml-color-surface)",
+          "desc": "按钮底色。"
+        },
+        {
+          "name": "--ml-button-fg",
+          "default": "var(--ml-color-ink)",
+          "desc": "文字与箭头颜色。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/按钮/button-arrow/preview/poster.png",
+        "storyboard": "动效/按钮/button-arrow/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "默认",
+            "caption": "按钮右侧是一枚箭头。"
+          },
+          {
+            "label": "悬停 / 聚焦",
+            "caption": "旧箭头滑出，新箭头从另一侧滑入并停稳。"
+          }
+        ]
+      },
+      "a11y": "两层箭头都在 aria-hidden 容器内,读屏只读按钮文字;悬停效果在 focus-visible 时同样触发。",
+      "reducedMotion": "所有过渡缩短为 1ms,箭头直接切换位置。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "button-like",
+      "name": "点赞按钮",
+      "category": "buttons",
+      "categoryLabel": "按钮",
+      "folder": "动效/按钮/button-like",
+      "readme": "动效/按钮/button-like/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点一下喜欢",
+      "size": "sm",
+      "summary": "心心填色、轻轻回弹,再扩散一圈细环;计数自动 +1 / -1,取消时也收得干净。",
+      "bestFor": [
+        "内容点赞、收藏",
+        "音乐播放器里的「喜欢」",
+        "需要即时情绪反馈的开关"
+      ],
+      "tags": [
+        "按钮",
+        "button",
+        "like",
+        "点赞",
+        "喜欢",
+        "heart",
+        "收藏",
+        "toggle"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/button-like.html",
+      "preview": "index.html#button-like",
+      "html": "<button class=\"ml-like\" type=\"button\" aria-pressed=\"false\" aria-label=\"喜欢\" data-ml-like>\n  <span class=\"ml-like__icon\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\"><path d=\"M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z\"></path></svg>\n  </span>\n  <span class=\"ml-like__count\" data-ml-like-count>128</span>\n</button>",
+      "params": [
+        {
+          "name": "--ml-like-color",
+          "default": "var(--ml-like-color)",
+          "desc": "已喜欢状态的颜色。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/按钮/button-like/preview/poster.png",
+        "storyboard": "动效/按钮/button-like/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "初始",
+            "caption": "空心爱心，计数 128。"
+          },
+          {
+            "label": "刚按下",
+            "caption": "心形填色、回弹，细环向外扩散，计数 +1。"
+          },
+          {
+            "label": "已喜欢",
+            "caption": "动画收束，爱心保持填色，计数稳定。"
+          },
+          {
+            "label": "取消喜欢",
+            "caption": "再点一下，颜色与计数一起收回。"
+          }
+        ]
+      },
+      "a11y": "aria-pressed 表达开关状态;aria-label=\"喜欢\";数字来自可见文本,自动递增/递减。可在按钮文案里提供具体对象名。",
+      "reducedMotion": "不播放回弹与圆环,只切换填充色、aria-pressed 和计数。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "button-ripple",
+      "name": "涟漪按钮",
+      "category": "buttons",
+      "categoryLabel": "按钮",
+      "folder": "动效/按钮/button-ripple",
+      "readme": "动效/按钮/button-ripple/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点一下，从落点看涟漪",
+      "size": "sm",
+      "summary": "从指尖落下的位置扩散出一圈光,配合按下时的弹簧回缩,把点击做实。",
+      "bestFor": [
+        "主要操作按钮",
+        "表单提交",
+        "任何需要明确按压反馈的按钮"
+      ],
+      "tags": [
+        "按钮",
+        "button",
+        "ripple",
+        "涟漪",
+        "点击",
+        "按压",
+        "反馈"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/button-ripple.html",
+      "preview": "index.html#button-ripple",
+      "html": "<button class=\"ml-button\" type=\"button\" data-ml-ripple>开始创作</button>",
+      "params": [
+        {
+          "name": "--ml-button-bg",
+          "default": "var(--ml-color-primary)",
+          "desc": "按钮底色。"
+        },
+        {
+          "name": "--ml-button-fg",
+          "default": "var(--ml-color-on-primary)",
+          "desc": "文字与图标颜色。"
+        },
+        {
+          "name": "--ml-ripple-color",
+          "default": "currentColor",
+          "desc": "涟漪颜色。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/按钮/button-ripple/preview/poster.png",
+        "storyboard": "动效/按钮/button-ripple/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "初始",
+            "caption": "一枚普通主按钮。"
+          },
+          {
+            "label": "刚点击",
+            "caption": "涟漪从指针落点生成，按钮同时轻微回缩。"
+          },
+          {
+            "label": "涟漪扩散",
+            "caption": "圆形光晕向外扩张。"
+          },
+          {
+            "label": "结束",
+            "caption": "涟漪淡出，按钮回弹归位。"
+          }
+        ]
+      },
+      "a11y": "保留原生 <button> 与可见文字;有 focus-visible 焦点圈;涟漪容器带 aria-hidden。",
+      "reducedMotion": "不生成涟漪,保留按下回缩与焦点样式。",
+      "source": "原创实现,参考 Material Ripple / state layer 的按压反馈思路。"
+    },
+    {
+      "id": "fluent-command-bar",
+      "name": "Fluent 命令栏 · 溢出展开",
+      "category": "buttons",
+      "categoryLabel": "按钮",
+      "folder": "动效/按钮/fluent-command-bar",
+      "readme": "动效/按钮/fluent-command-bar/README.md",
+      "style": "动效/按钮/fluent-command-bar/style.css",
+      "script": "动效/按钮/fluent-command-bar/script.js",
+      "hint": "点 ⋯ 展开命令",
+      "size": "md",
+      "summary": "一个可展开的 Fluent 2 命令栏：点 ⋯ 后，复制、固定、删除三个命令依次滑出，按钮错峰淡入；再点收起，只留下一个更多按钮。",
+      "bestFor": [
+        "工具栏里的次要命令收纳",
+        "列表项 / 卡片的行内操作：复制、固定、删除"
+      ],
+      "tags": [
+        "按钮",
+        "command bar",
+        "commandbar",
+        "命令栏",
+        "工具栏",
+        "溢出",
+        "更多",
+        "操作",
+        "Fluent 2",
+        "Fluent",
+        "Windows 11",
+        "展开",
+        "stagger"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/按钮/fluent-command-bar/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/按钮/fluent-command-bar/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-command-bar.html",
+      "preview": "index.html#fluent-command-bar",
+      "html": "<div class=\"fcb\" data-fcb data-open=\"false\" style=\"--fcb-accent:#0078d4\">\n  <button class=\"fcb__more\" type=\"button\" aria-expanded=\"false\" aria-controls=\"fcb-actions\" aria-label=\"更多命令\" data-fcb-toggle>\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"6\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/></svg>\n  </button>\n  <div class=\"fcb__actions\" id=\"fcb-actions\" inert data-fcb-actions>\n    <button class=\"fcb__item\" type=\"button\" data-fcb-item style=\"--i:0\" aria-label=\"复制\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"9\" y=\"9\" width=\"10\" height=\"10\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><span>复制</span>\n    </button>\n    <button class=\"fcb__item\" type=\"button\" data-fcb-item style=\"--i:1\" aria-label=\"固定\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 4h6l-1 6 3 3H7l3-3-1-6Z\"/><path d=\"M12 13v7\"/></svg><span>固定</span>\n    </button>\n    <button class=\"fcb__item fcb__item--danger\" type=\"button\" data-fcb-item style=\"--i:2\" aria-label=\"删除\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M9 7V5h6v2M6 7l1 12h10l1-12M10 11v5M14 11v5\"/></svg><span>删除</span>\n    </button>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--fcb-accent",
+          "default": "#0078d4",
+          "desc": "更多按钮展开时的强调色与焦点外框。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-fcb]；aria-expanded / data-open 同步，actions 关闭时 inert；动态插入可调用 window.FluentCommandBar.init()。",
+        "点 ⋯ 展开：宽度 260ms，命令按钮错峰（每项 45ms）滑入淡入；再点、Esc、点击外部或点任一命令都会收起。",
+        "多个实例时请修改 aria-controls 与 actions 的 id（示例 fcb-actions）避免重复。"
+      ],
+      "visual": {
+        "poster": "动效/按钮/fluent-command-bar/preview/poster.png",
+        "storyboard": "动效/按钮/fluent-command-bar/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "收起",
+            "caption": "命令栏只剩一个「⋯」更多按钮。"
+          },
+          {
+            "label": "展开",
+            "caption": "点 ⋯：复制、固定、删除三个命令错峰滑出。"
+          },
+          {
+            "label": "悬停命令",
+            "caption": "鼠标移到命令上，出现 Fluent 的高亮底板。"
+          }
+        ]
+      },
+      "a11y": "原生 button；更多按钮带 aria-expanded、aria-controls、aria-label=\"更多命令\"；命令按钮带可见文案与可访问名称；方向键/Enter/Space 为原生按钮行为，Tab 可依次访问；关闭时 actions 为 inert；Esc 关闭并把焦点还给更多按钮；2px 强调色焦点外框；图标 aria-hidden。",
+      "reducedMotion": "prefers-reduced-motion: reduce 或 data-fcb-motion=\"off\" 时宽度、位移、透明度与错峰延迟都压到即时；命令照常显示 / 隐藏，ARIA 与 inert 状态不变。",
+      "source": "原创 Fluent 2 风格命令栏，非微软官方；展开节奏、圆角与错峰动画参考 Fluent 2 与 Fluent UI React v9 motion tokens（200–300ms curveDecelerateMax）。"
+    },
+    {
+      "id": "fluent-toggle-switch",
+      "name": "Fluent 开关 · ToggleSwitch",
+      "category": "buttons",
+      "categoryLabel": "按钮",
+      "folder": "动效/按钮/fluent-toggle-switch",
+      "readme": "动效/按钮/fluent-toggle-switch/README.md",
+      "style": "动效/按钮/fluent-toggle-switch/style.css",
+      "script": "动效/按钮/fluent-toggle-switch/script.js",
+      "hint": "点整行，或按 Space 切换",
+      "size": "md",
+      "summary": "一个 Fluent 2 风格的设置行开关：整行可点，胶囊轨道与 12px thumb 在 200ms 内滑到另一侧，状态文字同步切换；支持键盘与减弱动效。",
+      "bestFor": [
+        "设置列表里的即时布尔开关",
+        "专注模式 / 自动更新 / 透明效果等开关项",
+        "需要完整 role=switch 语义与键盘操作的 Fluent 2 风格控件"
+      ],
+      "tags": [
+        "按钮",
+        "button",
+        "switch",
+        "toggle",
+        "toggleswitch",
+        "Fluent 2",
+        "Fluent",
+        "微软",
+        "Windows 11",
+        "开关",
+        "切换",
+        "滑动",
+        "云母"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/按钮/fluent-toggle-switch/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/按钮/fluent-toggle-switch/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-toggle-switch.html",
+      "preview": "index.html#fluent-toggle-switch",
+      "html": "<div class=\"ftsw\" data-ftsw data-ftsw-motion=\"on\" style=\"--ftsw-accent:#0078d4\">\n  <button class=\"ftsw__control\" type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"专注模式\" data-ftsw-control>\n    <span class=\"ftsw__label\">专注模式</span>\n    <span class=\"ftsw__track\" aria-hidden=\"true\"><span class=\"ftsw__thumb\"></span></span>\n  </button>\n  <span class=\"ftsw__sr\" role=\"status\" data-ftsw-state>已开启</span>\n</div>",
+      "params": [
+        {
+          "name": "--ftsw-accent",
+          "default": "#0078d4",
+          "desc": "开启状态与状态点使用的强调色。"
+        },
+        {
+          "name": "--ftsw-max-width",
+          "default": "440px",
+          "desc": "整行卡片的宽度上限；空间不足时随容器流式收缩。"
+        },
+        {
+          "name": "--ftsw-duration",
+          "default": "200ms",
+          "desc": "thumb 位移与颜色过渡时长。"
+        },
+        {
+          "name": "data-ftsw-motion",
+          "default": "on",
+          "desc": "设为 off 时 CSS 层的过渡全部即时完成。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-ftsw] 即全部范围；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentSwitch.init()。",
+        "aria-checked 是唯一状态源：初始化时脚本据此同步可见的状态文字（已开启 / 已关闭）。",
+        "支持同页多个实例：无固定 id，每个实例独立切换；深色模式用祖先或根容器的 data-theme=dark。",
+        "动画完全由 CSS 承担（200ms thumb 位移、颜色与状态点同步），脚本只负责状态与文案；不需要计时器。"
+      ],
+      "visual": {
+        "poster": "动效/按钮/fluent-toggle-switch/preview/poster.png",
+        "storyboard": "动效/按钮/fluent-toggle-switch/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "开启",
+            "caption": "胶囊轨道为强调色，thumb 在右侧，状态「已开启」。"
+          },
+          {
+            "label": "切换中",
+            "caption": "点击整行：thumb 沿轨道滑向另一侧。"
+          },
+          {
+            "label": "关闭",
+            "caption": "轨道变中性色，thumb 到左侧，状态「已关闭」。"
+          },
+          {
+            "label": "再次开启",
+            "caption": "再点一下，200ms 后回到开启状态。"
+          }
+        ]
+      },
+      "a11y": "整行是原生 button[role=switch] 并带 aria-label；aria-checked 实时同步；Enter / Space 原生触发；可见状态文字为 aria-hidden 避免重复播报；2px 强调色焦点外框；装饰性轨道与圆点隐藏。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时过渡时长压到 0.001ms，thumb 立即到位，状态切换仍正确；根容器 data-ftsw-motion=\"off\" 也可强制即时。",
+      "source": "原创 Fluent 2 风格开关，非微软官方，未复制 Fluent UI 源码；40×20 轨道、12px thumb 与 durationNormal 200ms / curveDecelerateMax 等节奏参考 Fluent UI React v9 与 Fluent 2 设计资料。"
+    },
+    {
+      "id": "fluent-slider",
+      "name": "Fluent 滑块 · 界面缩放",
+      "category": "forms",
+      "categoryLabel": "表单",
+      "folder": "动效/表单/fluent-slider",
+      "readme": "动效/表单/fluent-slider/README.md",
+      "style": "动效/表单/fluent-slider/style.css",
+      "script": "动效/表单/fluent-slider/script.js",
+      "hint": "拖动滑块，或按 ← →",
+      "size": "md",
+      "summary": "一个 Fluent 2 风格的滑块：强调色进度条随原生 range 拖动实时填充，thumb 在悬停与拖动时放大并浮出一圈柔光，数值输出同步更新。",
+      "bestFor": [
+        "界面缩放、音量、亮度等连续数值设置",
+        "需要原生 range 可访问性与 Fluent 2 风格进度的滑块"
+      ],
+      "tags": [
+        "表单",
+        "滑块",
+        "slider",
+        "range",
+        "拖动",
+        "progress",
+        "界面缩放",
+        "音量",
+        "Fluent 2",
+        "Fluent",
+        "Windows 11",
+        "输入"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/表单/fluent-slider/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/表单/fluent-slider/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-slider.html",
+      "preview": "index.html#fluent-slider",
+      "html": "<div class=\"fsl\" data-fsl style=\"--fsl-accent:#0078d4; --fsl-value:50%\">\n  <div class=\"fsl__head\">\n    <span class=\"fsl__label\" aria-hidden=\"true\">界面缩放</span>\n    <span class=\"fsl__value\" aria-hidden=\"true\" data-fsl-value>125%</span>\n  </div>\n  <input class=\"fsl__input\" type=\"range\" min=\"75\" max=\"175\" step=\"5\" value=\"125\" aria-label=\"界面缩放\" data-fsl-input>\n  <div class=\"fsl__ends\" aria-hidden=\"true\"><span>75%</span><span>175%</span></div>\n</div>",
+      "params": [
+        {
+          "name": "--fsl-accent",
+          "default": "#0078d4",
+          "desc": "进度段、thumb 环与焦点外框的强调色。"
+        },
+        {
+          "name": "--fsl-width",
+          "default": "300px",
+          "desc": "滑块整体最大宽度。"
+        },
+        {
+          "name": "--fsl-value",
+          "default": "50%",
+          "desc": "由脚本根据当前值写入的进度百分比（0–100%），一般不用手改。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-fsl]；无需 id 与关联 for，同页可多个实例；动态插入可调用 window.FluentSlider.init()。",
+        "原生 input[type=range]：拖动、点击轨道、←→↑↓、Home / End 全部原生可用；input 事件只负责同步 --fsl-value 与右上角百分比输出。",
+        "Windows 11 / Fluent 2 风格：4px 圆角轨道，18px 强调色环 thumb；悬停 scale 1.12 并浮出 5px 柔光，拖动时 scale 1.22 与 7px 柔光。"
+      ],
+      "visual": {
+        "poster": "动效/表单/fluent-slider/preview/poster.png",
+        "storyboard": "动效/表单/fluent-slider/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "125% · 默认",
+            "caption": "滑块停在中间，强调色进度条填充到 thumb。"
+          },
+          {
+            "label": "160% · 调大",
+            "caption": "数值变为 160%：进度条伸长、thumb 与数字同步。"
+          },
+          {
+            "label": "90% · 调小",
+            "caption": "向左调到 90%：轨道填充与数值一起退回。"
+          }
+        ]
+      },
+      "a11y": "原生 input[type=range]，aria-label=\"界面缩放\"，min 75 / max 175 / step 5 / value 125；键盘方向键、PageUp / PageDown、Home / End 均为浏览器原生行为；可见的标签与值由 aria-hidden 避免重复，读屏直接从 range 获得名称与当前值；2px 强调色 focus-visible 外框；无跳焦或自定义拖拽劫持。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时 thumb 的放大与柔光过渡压缩为即时，拖动与数值同步不受影响。",
+      "source": "原创 Fluent 2 / Windows 11 风格滑块，非微软官方；4px 轨道、强调色环 thumb、悬停与拖动放大节奏参考 Fluent UI React v9 Slider 与 Windows 11 控件观感，时长取自 durationFast 150ms 与 durationNormal 180ms。"
+    },
+    {
+      "id": "fluent-textbox",
+      "name": "Fluent 文本框 · 浮动标签",
+      "category": "forms",
+      "categoryLabel": "表单",
+      "folder": "动效/表单/fluent-textbox",
+      "readme": "动效/表单/fluent-textbox/README.md",
+      "style": "动效/表单/fluent-textbox/style.css",
+      "script": "动效/表单/fluent-textbox/script.js",
+      "hint": "点输入框并输入文字",
+      "size": "md",
+      "summary": "一个 Fluent 2 风格单行文本框：聚焦时标签上浮，底部强调色线从中心展开；有内容时淡入清除按钮，删除时线收回、标签落回。",
+      "bestFor": [
+        "登录、设置、邀请等单行输入框",
+        "需要浮动标签与聚焦强调线的 Fluent 2 风格表单控件"
+      ],
+      "tags": [
+        "表单",
+        "输入",
+        "文本框",
+        "textbox",
+        "text field",
+        "input",
+        "浮动标签",
+        "floating label",
+        "清除",
+        "Fluent 2",
+        "Fluent",
+        "Windows 11",
+        "聚焦"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/表单/fluent-textbox/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/表单/fluent-textbox/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-textbox.html",
+      "preview": "index.html#fluent-textbox",
+      "html": "<div class=\"ftb\" data-ftb data-filled=\"false\" style=\"--ftb-accent:#0078d4\">\n  <input class=\"ftb__input\" id=\"ftb-input\" type=\"text\" inputmode=\"email\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\" \" data-ftb-input>\n  <label class=\"ftb__label\" for=\"ftb-input\">邮箱地址</label>\n  <span class=\"ftb__line\" aria-hidden=\"true\"></span>\n  <button class=\"ftb__clear\" type=\"button\" tabindex=\"-1\" aria-label=\"清除输入\" data-ftb-clear>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>\n  </button>\n</div>",
+      "params": [
+        {
+          "name": "--ftb-accent",
+          "default": "#0078d4",
+          "desc": "聚焦时强调线、浮动标签与光标的强调色。"
+        },
+        {
+          "name": "--ftb-width",
+          "default": "280px",
+          "desc": "文本框最大宽度。"
+        },
+        {
+          "name": "--ftb-duration",
+          "default": "180ms",
+          "desc": "标签上浮、下划线与清除按钮的出现时长。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-ftb]；有内容时 data-filled=true，清除按钮显示并可 Tab 聚焦；动态插入可调用 window.FluentTextbox.init()。",
+        "聚焦时标签上浮 + 底部 2px 强调线从中心 scaleX(0→1) 展开；有内容时清除按钮以 scale(.6→1) 淡入。",
+        "多个实例时需修改 label 的 for 与 input 的 id（示例 ftb-input）保持唯一；输入事件使用委托，不依赖固定 id。"
+      ],
+      "visual": {
+        "poster": "动效/表单/fluent-textbox/preview/poster.png",
+        "storyboard": "动效/表单/fluent-textbox/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "空 · 静息",
+            "caption": "标签停在输入框内，底线收起。"
+          },
+          {
+            "label": "聚焦",
+            "caption": "点输入框：标签上浮，强调色底线从中心展开。"
+          },
+          {
+            "label": "输入内容",
+            "caption": "输入邮箱后文字出现，右侧淡入清除按钮。"
+          },
+          {
+            "label": "清除",
+            "caption": "点清除：文字消失，清除按钮淡出，底线收回。"
+          }
+        ]
+      },
+      "a11y": "原生 input + 可见 label（for/id 绑定），聚焦时标签上浮且变强调色，下划线扩展作为清晰焦点指示；清除按钮是原生 button、aria-label=\"清除输入\"，空值时 tabindex=-1 且不可点，有值时进入 Tab 顺序；清除后输入框重新获得焦点；装饰性下划线与图标 aria-hidden。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时标签上浮、下划线展开与清除按钮的过渡即时完成，功能与焦点行为不变。",
+      "source": "原创 Fluent 2 风格单行文本框，非微软官方；浮动标签、聚焦强调线与清除按钮的动效节奏参考 Fluent 2 表单控件与 Fluent UI React v9 motion tokens（durationFast–Normal，curveDecelerateMax/Mid）。"
+    },
+    {
+      "id": "fluent-loading-button",
+      "name": "Fluent 加载按钮 · 保存状态",
+      "category": "loading",
+      "categoryLabel": "加载",
+      "folder": "动效/加载/fluent-loading-button",
+      "readme": "动效/加载/fluent-loading-button/README.md",
+      "style": "动效/加载/fluent-loading-button/style.css",
+      "script": "动效/加载/fluent-loading-button/script.js",
+      "hint": "点按钮，模拟一次保存",
+      "size": "md",
+      "summary": "一个 Fluent 2 风格的主按钮状态机：点击保存后图标变成旋转细环与「正在保存…」，约 1.2 秒后变绿显示对勾与「已保存」，再自动回到空闲；含读屏状态与减弱动效。",
+      "bestFor": [
+        "提交表单 / 保存设置的主操作按钮",
+        "用单个按钮呈现默认、忙碌、成功三态的 Fluent 2 风格反馈",
+        "需要 aria-busy、role=status 与加载期间不丢焦点的按钮"
+      ],
+      "tags": [
+        "加载",
+        "loading",
+        "button",
+        "按钮",
+        "loading button",
+        "提交",
+        "保存",
+        "成功",
+        "spinner",
+        "Fluent 2",
+        "Fluent",
+        "微软",
+        "Windows 11",
+        "云母"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/加载/fluent-loading-button/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/加载/fluent-loading-button/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-loading-button.html",
+      "preview": "index.html#fluent-loading-button",
+      "html": "<div class=\"flb\" data-flb data-flb-state=\"idle\" style=\"--flb-accent:#0078d4\">\n  <button class=\"flb__button\" type=\"button\" data-flb-button aria-busy=\"false\">\n    <span class=\"flb__icon\" aria-hidden=\"true\">\n      <svg class=\"flb__glyph flb__glyph--save\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\"><path d=\"M5 4.5h11.3L20 8.2v11.3H5Z\"/><path d=\"M8.2 4.5v5.2h7V4.5M8.2 19.5v-5.7h7.6v5.7\"/></svg>\n      <span class=\"flb__spinner\"></span>\n      <svg class=\"flb__glyph flb__glyph--check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\"><path d=\"M5 12.6l4.3 4.3L19 7.2\"/></svg>\n    </span>\n    <span class=\"flb__label\" data-flb-label>保存更改</span>\n  </button>\n  <p class=\"flb__sr\" role=\"status\" aria-live=\"polite\" data-flb-status></p>\n</div>",
+      "params": [
+        {
+          "name": "--flb-accent",
+          "default": "#0078d4",
+          "desc": "空闲 / 加载中的按钮填充色，也用于托盘底纹。"
+        },
+        {
+          "name": "--flb-ok",
+          "default": "#107c10",
+          "desc": "成功状态的语义绿。"
+        },
+        {
+          "name": "--flb-min-width",
+          "default": "172px",
+          "desc": "按钮最小宽度；给最长文案留出稳定空间，避免状态切换时跳宽。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-flb]，状态由 data-flb-state 的 idle / loading / success 驱动；脚本自动初始化所有实例，动态插入后可调用 window.FluentLoadingButton.init()。",
+        "加载与成功为本地定时模拟（LOADING_MS = 1200、SUCCESS_MS = 1400，可在 script.js 顶部修改），不发送网络请求、不保存数据。",
+        "忙碌与成功使用 aria-disabled 而非原生 disabled，保持键盘焦点；脚本会忽略忙碌 / 成功期间的再次点击。",
+        "带视觉隐藏的 role=status 区域播报状态；未使用固定 id，同页可多实例，每个实例计时器独立。",
+        "若接入真实异步请求，可保留 CSS，自行管理 data-flb-state、文案与 ARIA，再用自己的 Promise 驱动状态切换。"
+      ],
+      "visual": {
+        "poster": "动效/加载/fluent-loading-button/preview/poster.png",
+        "storyboard": "动效/加载/fluent-loading-button/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "空闲",
+            "caption": "「保存更改」主按钮，等待点击。"
+          },
+          {
+            "label": "正在保存",
+            "caption": "点击后图标变为旋转细环，副文案「正在保存，请稍候」。"
+          },
+          {
+            "label": "已保存",
+            "caption": "约 1.2 秒后变为绿色对勾与「已保存」。"
+          },
+          {
+            "label": "自动回到空闲",
+            "caption": "再停留一会儿自动复原，可再次保存。"
+          }
+        ]
+      },
+      "a11y": "原生 button[type=button] 支持 Enter / Space，完整文案为可访问名称；loading 时 aria-busy=true，忙碌与成功使用 aria-disabled=true 保留焦点并拦截重复点击；隐藏 role=status aria-live=polite 播报正在保存与已保存；2px 主题对比焦点外框；图标与 spinner 对读屏隐藏。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时按钮 / 图标 / spinner 过渡压缩到 0.001ms，按下不再位移，spinner 停止旋转（保留静态细环），状态文字与读屏播报继续推进；本地加载 / 成功计时保留。",
+      "source": "原创 Fluent 2 风格加载按钮，非微软官方，未复制 Fluent UI 源码；按钮比例、状态反馈与时长参考 Fluent 2 Design 与 Fluent UI React v9 motion tokens。加载 / 成功仅为本地状态演示，不代表真实网络请求。"
+    },
+    {
+      "id": "loader-dots",
+      "name": "三点脉冲",
+      "category": "loading",
+      "categoryLabel": "加载",
+      "folder": "动效/加载/loader-dots",
+      "readme": "动效/加载/loader-dots/README.md",
+      "style": null,
+      "script": null,
+      "hint": "",
+      "size": "sm",
+      "summary": "三个圆点错峰上浮,轻盈、紧凑,适合空间很小的加载提示。",
+      "bestFor": [
+        "小按钮、输入框内的等待",
+        "聊天里「正在输入」",
+        "与其他文案并排的轻量加载"
+      ],
+      "tags": [
+        "加载",
+        "loading",
+        "dots",
+        "三点",
+        "脉冲",
+        "等待"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/loader-dots.html",
+      "preview": "index.html#loader-dots",
+      "html": "<span class=\"ml-dots\" role=\"status\" aria-label=\"加载中\">\n  <i></i><i></i><i></i>\n</span>",
+      "params": [
+        {
+          "name": "--ml-dots-size",
+          "default": "10px",
+          "desc": "单个圆点的直径。"
+        },
+        {
+          "name": "--ml-dots-gap",
+          "default": "6px",
+          "desc": "圆点间距。"
+        },
+        {
+          "name": "--ml-dots-color",
+          "default": "var(--ml-color-primary)",
+          "desc": "圆点颜色。"
+        },
+        {
+          "name": "--ml-dots-duration",
+          "default": "1.05s",
+          "desc": "单次脉冲周期。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/加载/loader-dots/preview/poster.png",
+        "storyboard": "动效/加载/loader-dots/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "三点 · 第一拍",
+            "caption": "三个圆点错峰上浮，第一个最先抬起。"
+          },
+          {
+            "label": "三点 · 第二拍",
+            "caption": "波峰依次向右传递，弧线轻起轻落。"
+          },
+          {
+            "label": "三点 · 第三拍",
+            "caption": "循环回到起点。"
+          }
+        ]
+      },
+      "a11y": "role=\"status\" + aria-label=\"加载中\";若旁边已有可见的加载文案,可把 aria-label 改成相同文字。",
+      "reducedMotion": "停止上浮,三点以较低亮度静态显示。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "loader-linear",
+      "name": "不确定进度条",
+      "category": "loading",
+      "categoryLabel": "加载",
+      "folder": "动效/加载/loader-linear",
+      "readme": "动效/加载/loader-linear/README.md",
+      "style": null,
+      "script": null,
+      "hint": "",
+      "size": "md",
+      "summary": "两段光条在轨道里错峰穿行,不知道要等多久时,先让人知道系统在动。",
+      "bestFor": [
+        "页面顶部或卡片顶部的加载指示",
+        "列表刷新",
+        "文件处理等不确定任务"
+      ],
+      "tags": [
+        "加载",
+        "loading",
+        "progress",
+        "进度条",
+        "线性",
+        "不确定进度"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/loader-linear.html",
+      "preview": "index.html#loader-linear",
+      "html": "<div class=\"ml-linear-progress\" role=\"progressbar\" aria-label=\"加载中\"></div>",
+      "params": [
+        {
+          "name": "--ml-linear-width",
+          "default": "240px",
+          "desc": "轨道宽度。"
+        },
+        {
+          "name": "--ml-linear-height",
+          "default": "4px",
+          "desc": "轨道高度。"
+        },
+        {
+          "name": "--ml-linear-color",
+          "default": "var(--ml-color-primary)",
+          "desc": "进度条颜色。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/加载/loader-linear/preview/poster.png",
+        "storyboard": "动效/加载/loader-linear/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "进度条 · 第一拍",
+            "caption": "两段光条在轨道里错峰穿行。"
+          },
+          {
+            "label": "进度条 · 第二拍",
+            "caption": "光条向右滑动并错开。"
+          },
+          {
+            "label": "进度条 · 第三拍",
+            "caption": "左端重新进入下一轮。"
+          }
+        ]
+      },
+      "a11y": "role=\"progressbar\" + aria-label=\"加载中\";确定进度时请改用原生 <progress> 或设置 aria-valuenow。",
+      "reducedMotion": "停用循环动画,两段光条静止成一个稳定的进度占位。",
+      "source": "原创实现,结构参考 Material LinearProgressIndicator 的不确定性进度条。"
+    },
+    {
+      "id": "loader-ripple",
+      "name": "涟漪加载",
+      "category": "loading",
+      "categoryLabel": "加载",
+      "folder": "动效/加载/loader-ripple",
+      "readme": "动效/加载/loader-ripple/README.md",
+      "style": null,
+      "script": null,
+      "hint": "",
+      "size": "sm",
+      "summary": "三圈同心涟漪依次扩散,像声纳,也像一次安静的思考。",
+      "bestFor": [
+        "AI 思考、语音输入等待",
+        "需要更柔和气质的加载场景",
+        "较大的空状态占位"
+      ],
+      "tags": [
+        "加载",
+        "loading",
+        "ripple",
+        "涟漪",
+        "声纳",
+        "AI",
+        "等待"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/loader-ripple.html",
+      "preview": "index.html#loader-ripple",
+      "html": "<span class=\"ml-ripple-loader\" role=\"status\" aria-label=\"加载中\">\n  <i></i><i></i><i></i>\n</span>",
+      "params": [
+        {
+          "name": "--ml-ripple-loader-size",
+          "default": "72px",
+          "desc": "外圈直径。"
+        },
+        {
+          "name": "--ml-ripple-loader-color",
+          "default": "var(--ml-color-primary)",
+          "desc": "涟漪颜色。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/加载/loader-ripple/preview/poster.png",
+        "storyboard": "动效/加载/loader-ripple/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "涟漪 · 第一拍",
+            "caption": "三圈同心圆从中心扩散。"
+          },
+          {
+            "label": "涟漪 · 第二拍",
+            "caption": "外圈变大、变淡。"
+          },
+          {
+            "label": "涟漪 · 第三拍",
+            "caption": "内圈接上，像声纳一样循环。"
+          }
+        ]
+      },
+      "a11y": "role=\"status\" + aria-label=\"加载中\"。",
+      "reducedMotion": "涟漪改为三圈静态的同心环,不扩散。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "loader-skeleton",
+      "name": "骨架屏微光",
+      "category": "loading",
+      "categoryLabel": "加载",
+      "folder": "动效/加载/loader-skeleton",
+      "readme": "动效/加载/loader-skeleton/README.md",
+      "style": null,
+      "script": null,
+      "hint": "",
+      "size": "md",
+      "summary": "几条灰色占位块上,一抹微光缓缓扫过。内容还没到,布局已经先站好了。",
+      "bestFor": [
+        "卡片、列表首次加载",
+        "在内容到达前稳定布局",
+        "与真实内容形状接近的占位"
+      ],
+      "tags": [
+        "加载",
+        "loading",
+        "skeleton",
+        "骨架屏",
+        "shimmer",
+        "占位"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/loader-skeleton.html",
+      "preview": "index.html#loader-skeleton",
+      "html": "<div class=\"ml-skeleton\" role=\"status\" aria-label=\"内容加载中\">\n  <span class=\"ml-skeleton__line ml-skeleton__line--title\"></span>\n  <span class=\"ml-skeleton__line\"></span>\n  <span class=\"ml-skeleton__line\" style=\"width: 92%\"></span>\n  <span class=\"ml-skeleton__line ml-skeleton__line--short\"></span>\n</div>",
+      "params": [
+        {
+          "name": "--ml-skeleton-width",
+          "default": "280px",
+          "desc": "骨架屏最大宽度。"
+        },
+        {
+          "name": "--ml-skeleton-gap",
+          "default": "10px",
+          "desc": "行间距。"
+        },
+        {
+          "name": "--ml-skeleton-line-height",
+          "default": "12px",
+          "desc": "普通行高。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/加载/loader-skeleton/preview/poster.png",
+        "storyboard": "动效/加载/loader-skeleton/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "骨架屏 · 第一拍",
+            "caption": "几条灰色占位块，内容尚未到达。"
+          },
+          {
+            "label": "骨架屏 · 第二拍",
+            "caption": "一抹高光从左侧扫入。"
+          },
+          {
+            "label": "骨架屏 · 第三拍",
+            "caption": "高光扫向右侧，保持版面稳定。"
+          }
+        ]
+      },
+      "a11y": "容器 role=\"status\" + aria-label=\"内容加载中\";加载完成后用真实内容替换并移除 status。",
+      "reducedMotion": "去掉流光,保留静态的灰色占位条。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "loader-spinner",
+      "name": "环形加载",
+      "category": "loading",
+      "categoryLabel": "加载",
+      "folder": "动效/加载/loader-spinner",
+      "readme": "动效/加载/loader-spinner/README.md",
+      "style": null,
+      "script": null,
+      "hint": "",
+      "size": "sm",
+      "summary": "Material 3 风格的不确定进度环:整体旋转,弧线同时伸缩,像一次平稳的呼吸。",
+      "bestFor": [
+        "页面、卡片的短时加载",
+        "按钮内加载状态",
+        "不确定何时结束的等待"
+      ],
+      "tags": [
+        "加载",
+        "loading",
+        "spinner",
+        "转圈",
+        "进度环",
+        "等待"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/loader-spinner.html",
+      "preview": "index.html#loader-spinner",
+      "html": "<svg class=\"ml-spinner\" viewBox=\"0 0 48 48\" role=\"progressbar\" aria-label=\"加载中\">\n  <circle class=\"ml-spinner__track\" cx=\"24\" cy=\"24\" r=\"20\"></circle>\n  <circle class=\"ml-spinner__arc\" cx=\"24\" cy=\"24\" r=\"20\"></circle>\n</svg>",
+      "params": [
+        {
+          "name": "--ml-spinner-size",
+          "default": "44px",
+          "desc": "整体直径。"
+        },
+        {
+          "name": "--ml-spinner-width",
+          "default": "4",
+          "desc": "SVG 描边宽度。"
+        },
+        {
+          "name": "--ml-spinner-color",
+          "default": "var(--ml-color-primary)",
+          "desc": "圆环颜色。"
+        },
+        {
+          "name": "--ml-spinner-duration",
+          "default": "1.4s",
+          "desc": "旋转一圈与弧线伸缩的周期。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/加载/loader-spinner/preview/poster.png",
+        "storyboard": "动效/加载/loader-spinner/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "进度环 · 第一拍",
+            "caption": "整体旋转，弧线开始伸长。"
+          },
+          {
+            "label": "进度环 · 第二拍",
+            "caption": "弧线拉长并继续转动。"
+          },
+          {
+            "label": "进度环 · 第三拍",
+            "caption": "弧线收回、再进入下一圈。"
+          }
+        ]
+      },
+      "a11y": "SVG 带 role=\"progressbar\" 与 aria-label=\"加载中\";请按场景换成更具体的文案。",
+      "reducedMotion": "停止旋转,弧线改为 2.4s 的明暗呼吸,加载状态仍然可见。",
+      "source": "原创实现,样式参考 Material 3 CircularProgressIndicator 的旋转 + 伸缩结构。"
+    },
+    {
+      "id": "card-expand",
+      "name": "卡片展开 · 容器变换",
+      "category": "transitions",
+      "categoryLabel": "界面切换",
+      "folder": "动效/界面切换/card-expand",
+      "readme": "动效/界面切换/card-expand/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点「展开卡片」",
+      "size": "lg",
+      "summary": "一张卡片在点击后展开成详情层:同一个小卡片变成大面板,内容位置连续,视线不用重新寻找。",
+      "bestFor": [
+        "列表卡片 → 详情页",
+        "专辑封面 → 播放详情",
+        "任何「从这一块展开」的体验"
+      ],
+      "tags": [
+        "界面切换",
+        "transition",
+        "container transform",
+        "容器变换",
+        "shared element",
+        "卡片展开",
+        "详情",
+        "view-transition",
+        "modal"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/card-expand.html",
+      "preview": "index.html#card-expand",
+      "html": "<div class=\"ml-expand\" data-ml-expand>\n  <article class=\"ml-expand-card\" data-ml-expand-card>\n    <div class=\"ml-expand-art ml-expand-card__art\" aria-hidden=\"true\"></div>\n    <div class=\"ml-expand-card__body\">\n      <p class=\"ml-expand-card__eyebrow\">FEATURED · 01</p>\n      <h3 class=\"ml-expand-card__title\">夜航电台</h3>\n      <p class=\"ml-expand-card__text\">给深夜留一束不吵的光。</p>\n      <button class=\"ml-button ml-button--outline ml-button--small\" type=\"button\" data-ml-expand-open=\"ml-expand-demo-detail\">展开卡片</button>\n    </div>\n  </article>\n  <div class=\"ml-expand-detail\" id=\"ml-expand-demo-detail\" data-ml-expand-detail hidden>\n    <div class=\"ml-expand-detail__backdrop\" data-ml-expand-close></div>\n    <div class=\"ml-expand-detail__panel\" data-ml-expand-panel role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"ml-expand-demo-title\" tabindex=\"-1\">\n      <button class=\"ml-expand-detail__close\" type=\"button\" data-ml-expand-close aria-label=\"关闭详情\">\n        <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 5l10 10M15 5 5 15\"></path></svg>\n      </button>\n      <div class=\"ml-expand-art ml-expand-detail__art\" aria-hidden=\"true\"></div>\n      <p class=\"ml-expand-card__eyebrow\">FEATURED · 01</p>\n      <h3 class=\"ml-expand-detail__title\" id=\"ml-expand-demo-title\">夜航电台</h3>\n      <p class=\"ml-expand-detail__lead\">给深夜留一束不吵的光。</p>\n      <p class=\"ml-expand-detail__text\">一张为夜晚准备的概念歌单:低速的鼓点、远处的合成器,还有一点点海风。十二首歌,陪你从午夜走到天亮。</p>\n      <ul class=\"ml-expand-detail__tags\">\n        <li>夜晚</li>\n        <li>电台</li>\n        <li>轻电子</li>\n      </ul>\n    </div>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-ease-emphasized",
+          "default": "cubic-bezier(0.2, 0, 0, 1)",
+          "desc": "容器形变的缓动。"
+        }
+      ],
+      "extras": [
+        "data-ml-expand-open=\"<详情容器 id>\" 指向要展开的详情层;data-ml-expand-card 是形态的起点,data-ml-expand-panel 是终点。",
+        "优先用 View Transitions API 让卡片快照形变到面板;不支持时降级为从下向上的弹簧淡入。",
+        "同页面需要多个可展开卡片时,请复制片段并保证每个详情层的 id 唯一。"
+      ],
+      "visual": {
+        "poster": "动效/界面切换/card-expand/preview/poster.png",
+        "storyboard": "动效/界面切换/card-expand/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "卡片",
+            "caption": "一张「夜航电台」推荐卡，带「展开卡片」按钮。"
+          },
+          {
+            "label": "展开后",
+            "caption": "点击：小卡片连续放大成居中的详情面板，背景变暗、焦点移入面板。"
+          },
+          {
+            "label": "Esc 关闭",
+            "caption": "按 Esc：详情收回卡片，焦点回到触发按钮。"
+          }
+        ]
+      },
+      "a11y": "详情层 role=\"dialog\" + aria-modal=\"true\" + aria-labelledby;打开后聚焦面板,Tab 在面板内循环,Esc / 点击遮罩 / 关闭按钮都可关闭,关闭后焦点回到触发按钮。",
+      "reducedMotion": "跳过形变与淡入,立即显示或隐藏详情层。",
+      "source": "原创网页实现,思路参考 Material 3 的 container transform 模式;形变使用浏览器原生 View Transitions API。"
+    },
+    {
+      "id": "fluent-expander",
+      "name": "Fluent 展开详情 · Expander",
+      "category": "transitions",
+      "categoryLabel": "界面切换",
+      "folder": "动效/界面切换/fluent-expander",
+      "readme": "动效/界面切换/fluent-expander/README.md",
+      "style": "动效/界面切换/fluent-expander/style.css",
+      "script": "动效/界面切换/fluent-expander/script.js",
+      "hint": "点标题展开 / 收起",
+      "size": "md",
+      "summary": "一张 Fluent 2 风格的展开详情卡：点标题后 chevron 翻转，内容从 0 高度以 300ms 平滑展开并淡入；支持键盘、inert 与减弱动效。",
+      "bestFor": [
+        "交付说明、账单或设置里的查看详情",
+        "默认收起次要说明、按需展开的详情卡",
+        "需要平滑高度动画与完整 aria-expanded 语义的 Fluent 2 风格组件"
+      ],
+      "tags": [
+        "界面切换",
+        "expander",
+        "accordion",
+        "disclosure",
+        "details",
+        "展开",
+        "详情",
+        "折叠",
+        "Fluent 2",
+        "Fluent",
+        "微软",
+        "Windows 11",
+        "云母",
+        "chevron"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/界面切换/fluent-expander/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/界面切换/fluent-expander/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-expander.html",
+      "preview": "index.html#fluent-expander",
+      "html": "<div class=\"fexp\" data-fexp data-fexp-motion=\"on\">\n  <button class=\"fexp__head\" type=\"button\" id=\"fexp-trigger\" aria-expanded=\"false\" aria-controls=\"fexp-panel\" data-fexp-trigger>\n    <span class=\"fexp__icon\" aria-hidden=\"true\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\"><path d=\"M7 3.5h7.2L19 8.3v12.2H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3.7v4.8h4.7M9 12.3h5.3M9 16h3.5\"/></svg>\n    </span>\n    <span class=\"fexp__titles\">\n      <span class=\"fexp__title\">交付说明</span>\n      <span class=\"fexp__subtitle\">格式、字体与授权范围</span>\n    </span>\n    <span class=\"fexp__chevron\" aria-hidden=\"true\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\"><path d=\"M6 9.5l6 6 6-6\"/></svg>\n    </span>\n  </button>\n\n  <div class=\"fexp__region\" id=\"fexp-panel\" role=\"region\" aria-label=\"交付说明详情\" data-fexp-region inert aria-hidden=\"true\">\n    <div class=\"fexp__clip\">\n      <div class=\"fexp__body\">\n        <div class=\"fexp__body-inner\">\n          <p class=\"fexp__text\">包含 3 个页面、深浅两套配色和间距标注。</p>\n          <ul class=\"fexp__tags\" aria-label=\"包含内容\">\n            <li>3 个页面</li>\n            <li>深浅两套</li>\n            <li>间距标注</li>\n          </ul>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--fexp-accent",
+          "default": "#0078d4",
+          "desc": "文档图标与其淡底的强调色。"
+        },
+        {
+          "name": "--fexp-max-width",
+          "default": "480px",
+          "desc": "卡片最大宽度；空间不足时随容器收缩。"
+        },
+        {
+          "name": "--fexp-duration",
+          "default": "300ms",
+          "desc": "高度展开 / 收起、chevron 旋转与内容位移的时长。"
+        },
+        {
+          "name": "data-fexp-motion",
+          "default": "on",
+          "desc": "设为 off 时所有过渡即时完成。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-fexp]；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentExpander.init()。",
+        "状态源是触发按钮的 aria-expanded；脚本据此同步根容器 data-open、内容区 inert 与 aria-hidden。",
+        "多个实例时，把内容区 id（示例 fexp-panel）与按钮 aria-controls 成对改为唯一值；脚本通过 aria-controls 找区域，不依赖固定 id。",
+        "高度用 CSS grid-template-rows: 0fr → 1fr 过渡（300ms curveDecelerateMax），无需写死像素；如浏览器过旧只会失去平滑高度变化，开合照常。"
+      ],
+      "visual": {
+        "poster": "动效/界面切换/fluent-expander/preview/poster.png",
+        "storyboard": "动效/界面切换/fluent-expander/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "收起",
+            "caption": "标题行 + chevron 向下，详情隐藏。"
+          },
+          {
+            "label": "展开中",
+            "caption": "点击标题：chevron 翻转，内容从 0 高度平滑展开。"
+          },
+          {
+            "label": "已展开",
+            "caption": "详情完整显示并淡入。"
+          },
+          {
+            "label": "再次收起",
+            "caption": "再点一次平滑收起。"
+          }
+        ]
+      },
+      "a11y": "触发区是原生 button，带 aria-expanded 与 aria-controls；内容区 role=region 并有 aria-label；Enter / Space 可开合；收起后内容区为 inert + aria-hidden=true 且高度为 0，移出焦点和读屏顺序；2px 强调色焦点外框；装饰性图标 aria-hidden。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时高度、chevron 旋转、内容淡入位移全部即时完成，aria-expanded、inert、aria-hidden 仍同步；根容器 data-fexp-motion=\"off\" 同样即时。",
+      "source": "原创 Fluent 2 风格 Expander，非微软官方，未复制 Fluent UI 源码；300ms curveDecelerateMax、150ms 悬停等节奏参考 Fluent UI React v9 motion tokens 与 Fluent 2 设计资料。"
+    },
+    {
+      "id": "fluent-tabs-ink",
+      "name": "Fluent 标签页 · 滑动指示条",
+      "category": "transitions",
+      "categoryLabel": "界面切换",
+      "folder": "动效/界面切换/fluent-tabs-ink",
+      "readme": "动效/界面切换/fluent-tabs-ink/README.md",
+      "style": "动效/界面切换/fluent-tabs-ink/style.css",
+      "script": "动效/界面切换/fluent-tabs-ink/script.js",
+      "hint": "点标签，或按 ← → 切换",
+      "size": "md",
+      "summary": "一个可独立复用的 Fluent 2 风格标签页组件：短墨条平滑滑到选中标签下方，旧面板快退、新面板缓入；内置键盘操作与减弱动效。",
+      "bestFor": [
+        "同层内容的视图分区：概览 / 动态 / 文件",
+        "带 Fluent 2 / Windows 11 风格的设置页与仪表盘二级导航",
+        "需要滑动指示条与面板转场的一体化 Tabs 组件"
+      ],
+      "tags": [
+        "界面切换",
+        "tabs",
+        "tablist",
+        "tabpanel",
+        "Fluent 2",
+        "Fluent",
+        "微软",
+        "Windows 11",
+        "微软风格",
+        "滑动指示条",
+        "墨条",
+        "指示器",
+        "标签页",
+        "亚克力",
+        "云母",
+        "UI 组件"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/界面切换/fluent-tabs-ink/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/界面切换/fluent-tabs-ink/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-tabs-ink.html",
+      "preview": "index.html#fluent-tabs-ink",
+      "html": "<div class=\"ftabs\" data-ftabs data-ftabs-motion=\"on\" style=\"--ft-accent:#0078d4\">\n  <div class=\"ftabs__list\" role=\"tablist\" aria-label=\"项目视图\" data-ftabs-list>\n    <button class=\"ftabs__tab\" type=\"button\" role=\"tab\" id=\"ftabs-tab-overview\" aria-controls=\"ftabs-panel-overview\" aria-selected=\"true\" tabindex=\"0\">概览</button>\n    <button class=\"ftabs__tab\" type=\"button\" role=\"tab\" id=\"ftabs-tab-activity\" aria-controls=\"ftabs-panel-activity\" aria-selected=\"false\" tabindex=\"-1\">动态</button>\n    <button class=\"ftabs__tab\" type=\"button\" role=\"tab\" id=\"ftabs-tab-files\" aria-controls=\"ftabs-panel-files\" aria-selected=\"false\" tabindex=\"-1\">文件</button>\n    <span class=\"ftabs__ink\" aria-hidden=\"true\"></span>\n  </div>\n\n  <div class=\"ftabs__surface\">\n    <section class=\"ftabs__panel\" id=\"ftabs-panel-overview\" role=\"tabpanel\" aria-labelledby=\"ftabs-tab-overview\">\n      <p class=\"ftabs__eyebrow\">Overview</p>\n      <h3 class=\"ftabs__title\">把进展摊开来看</h3>\n      <p class=\"ftabs__body\">设计、开发与测试共用一条时间线；本周完成 6 项，还有 3 项在推进。</p>\n      <p class=\"ftabs__meta\"><span class=\"ftabs__dot\" aria-hidden=\"true\"></span>本周进度 <strong>68%</strong></p>\n    </section>\n\n    <section class=\"ftabs__panel\" id=\"ftabs-panel-activity\" role=\"tabpanel\" aria-labelledby=\"ftabs-tab-activity\" hidden>\n      <p class=\"ftabs__eyebrow\">Activity</p>\n      <h3 class=\"ftabs__title\">每一次改动都有迹可循</h3>\n      <p class=\"ftabs__body\">最近 24 小时新增了 4 条评审意见，2 个议题已解决，1 个等你确认。</p>\n      <p class=\"ftabs__meta\"><span class=\"ftabs__dot\" aria-hidden=\"true\"></span>最新动态 · 10 分钟前</p>\n    </section>\n\n    <section class=\"ftabs__panel\" id=\"ftabs-panel-files\" role=\"tabpanel\" aria-labelledby=\"ftabs-tab-files\" hidden>\n      <p class=\"ftabs__eyebrow\">Files</p>\n      <h3 class=\"ftabs__title\">需要的那份，就在手边</h3>\n      <p class=\"ftabs__body\">3 份文档、2 个原型和本周的会议记录，都按项目收在同一个文件夹里。</p>\n      <p class=\"ftabs__meta\"><span class=\"ftabs__dot\" aria-hidden=\"true\"></span>最近编辑 · 刚刚</p>\n    </section>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ft-accent",
+          "default": "#0078d4",
+          "desc": "强调色：短墨条与面板内的小标记。"
+        },
+        {
+          "name": "--ft-max-width",
+          "default": "560px",
+          "desc": "组件最大宽度；容器不足时随宽度流式收缩。"
+        },
+        {
+          "name": "--ft-indicator-duration",
+          "default": "300ms",
+          "desc": "短墨条滑移时长（默认 durationSlow）。"
+        },
+        {
+          "name": "--ft-panel-exit",
+          "default": "100ms",
+          "desc": "旧面板退出时长；脚本按实际计算值决定新面板何时出场。"
+        },
+        {
+          "name": "--ft-panel-enter",
+          "default": "250ms",
+          "desc": "新面板进入时长；脚本按实际计算值清理动画类。"
+        },
+        {
+          "name": "data-ftabs-motion",
+          "default": "on",
+          "desc": "设为 off 时墨条瞬移、面板同步切换，不播放动效。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-ftabs] 即组件的全部范围；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentTabs.init()。",
+        "指示条是 32×3px 的强调色短线，只通过 transform 水平位移；ResizeObserver 在容器宽度变化时无动画地重新居中。",
+        "切换时旧面板先以 100ms 淡出并上移 5px、期间保持隐藏，随后新面板用 250ms 从下方 8px 淡入；连点用 token 取消旧计时器。",
+        "复制多个实例时，把 ftabs-tab-* 与 ftabs-panel-* 的 id 改为唯一，并同步 aria-controls / aria-labelledby。",
+        "深色配色通过祖先或根容器的 data-theme=dark 启用；样式与脚本自包含，不依赖公共运行时。",
+        "面板最小高度 124px 是为示例文案调的：560→284px 容器宽度下三个面板同高；换成更长的内容会自动撑开。"
+      ],
+      "visual": {
+        "poster": "动效/界面切换/fluent-tabs-ink/preview/poster.png",
+        "storyboard": "动效/界面切换/fluent-tabs-ink/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "概览 · 默认",
+            "caption": "短墨条位于「概览」下方。"
+          },
+          {
+            "label": "切换中",
+            "caption": "点「活动」：墨条开始滑向新标签，旧面板快退。"
+          },
+          {
+            "label": "活动标签",
+            "caption": "墨条停在新位置，新面板内容淡入。"
+          },
+          {
+            "label": "文件标签",
+            "caption": "再点「文件」：墨条继续滑动。"
+          }
+        ]
+      },
+      "a11y": "标准 tablist / tab / tabpanel 语义；roving tabindex，← → ↑ ↓ 循环、Home / End 跳转，焦点随选中移动；原生 button 支持 Enter / Space；键盘焦点时显示 2px 强调色外框；非活动面板用 hidden 移出 Tab 顺序；墨条、圆点为 aria-hidden。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时不播放墨条过渡与面板进退动画，面板同步切换；运行中系统偏好改变也会立即收敛。data-ftabs-motion=\"off\" 可强制即时模式。",
+      "source": "原创 Fluent 2 风格组件实现，非微软官方；动效时长与缓动参考 Fluent UI React v9 的 motion tokens（durationSlow/Gentle/Faster/Fast 与 curveDecelerateMid/DecelerateMax/AccelerateMax）。"
+    },
+    {
+      "id": "tabs-fade-through",
+      "name": "淡出淡入切换",
+      "category": "transitions",
+      "categoryLabel": "界面切换",
+      "folder": "动效/界面切换/tabs-fade-through",
+      "readme": "动效/界面切换/tabs-fade-through/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点标签，或按 ← → 切换",
+      "size": "md",
+      "summary": "离场的内容先淡出并缩小,新内容再淡入放大登场。两者不同时出现,适合没有强关联的页面。",
+      "bestFor": [
+        "一级页面、底部导航的 Tab",
+        "彼此没有直接关联的内容",
+        "轮播式的内容卡片"
+      ],
+      "tags": [
+        "界面切换",
+        "transition",
+        "tabs",
+        "fade through",
+        "淡出淡入",
+        "页面切换",
+        "标签页"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/tabs-fade-through.html",
+      "preview": "index.html#tabs-fade-through",
+      "html": "<div class=\"ml-tabs\" data-ml-tabs data-ml-transition=\"fade-through\">\n  <div class=\"ml-tabs__list\" role=\"tablist\" aria-label=\"界面切换示例\">\n    <button class=\"ml-tab\" type=\"button\" role=\"tab\" id=\"ft-tab-1\" aria-selected=\"true\" aria-controls=\"ft-panel-1\" tabindex=\"0\">发现</button>\n    <button class=\"ml-tab\" type=\"button\" role=\"tab\" id=\"ft-tab-2\" aria-selected=\"false\" aria-controls=\"ft-panel-2\" tabindex=\"-1\">动态</button>\n    <button class=\"ml-tab\" type=\"button\" role=\"tab\" id=\"ft-tab-3\" aria-selected=\"false\" aria-controls=\"ft-panel-3\" tabindex=\"-1\">收藏</button>\n  </div>\n  <div class=\"ml-tabs__panels\">\n    <section class=\"ml-tab-panel\" id=\"ft-panel-1\" role=\"tabpanel\" aria-labelledby=\"ft-tab-1\">\n      <p class=\"ml-panel-kicker\">01 · 发现</p>\n      <h3>今天,换一种节奏</h3>\n      <p>从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。</p>\n    </section>\n    <section class=\"ml-tab-panel\" id=\"ft-panel-2\" role=\"tabpanel\" aria-labelledby=\"ft-tab-2\" data-tone=\"amber\" hidden>\n      <p class=\"ml-panel-kicker\">02 · 动态</p>\n      <h3>新声音,刚刚抵达</h3>\n      <p>你关注的 3 位音乐人发布了新作品,第一首已经在路上。</p>\n    </section>\n    <section class=\"ml-tab-panel\" id=\"ft-panel-3\" role=\"tabpanel\" aria-labelledby=\"ft-tab-3\" data-tone=\"mint\" hidden>\n      <p class=\"ml-panel-kicker\">03 · 收藏</p>\n      <h3>把喜欢的留在这里</h3>\n      <p>收藏、下载和最近播放,都在这一屏里安静地排好队。</p>\n    </section>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-tabs-min-height",
+          "default": "190px",
+          "desc": "面板区域最小高度,避免切换时页面跳动。"
+        },
+        {
+          "name": "--ml-tab-panel-height",
+          "default": "170px",
+          "desc": "单个面板最小高度。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/界面切换/tabs-fade-through/preview/poster.png",
+        "storyboard": "动效/界面切换/tabs-fade-through/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "标签 1 · 默认",
+            "caption": "第一页内容可见。"
+          },
+          {
+            "label": "离场",
+            "caption": "点第二个标签：旧内容先淡出并缩小。"
+          },
+          {
+            "label": "新内容登场",
+            "caption": "新内容再淡入放大，两者不同时出现。"
+          },
+          {
+            "label": "第三个标签",
+            "caption": "再切到第三页：同样先退后进。"
+          }
+        ]
+      },
+      "a11y": "完整 tablist / tab / tabpanel 语义;aria-selected、roving tabindex;方向键、Home、End 补全键盘操作。",
+      "reducedMotion": "不播放淡出、缩放动画,直接显示目标面板。",
+      "source": "原创网页实现,转场节奏参考 Material 3 的 fade through 模式(退场 100ms、入场 200ms)。"
+    },
+    {
+      "id": "tabs-shared-axis",
+      "name": "共享轴切换",
+      "category": "transitions",
+      "categoryLabel": "界面切换",
+      "folder": "动效/界面切换/tabs-shared-axis",
+      "readme": "动效/界面切换/tabs-shared-axis/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点标签，或按 ← → 切换",
+      "size": "md",
+      "summary": "新页面从行进方向滑入,旧页面向相反方向退场。有前后顺序的内容,用它才不迷路。",
+      "bestFor": [
+        "向导、步骤、分页",
+        "有层级或前后关系的页面",
+        "同等级 Tab 之间的左右切换"
+      ],
+      "tags": [
+        "界面切换",
+        "transition",
+        "tabs",
+        "shared axis",
+        "共享轴",
+        "滑动",
+        "页面切换",
+        "标签页"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/tabs-shared-axis.html",
+      "preview": "index.html#tabs-shared-axis",
+      "html": "<div class=\"ml-tabs\" data-ml-tabs data-ml-transition=\"shared-axis-x\">\n  <div class=\"ml-tabs__list\" role=\"tablist\" aria-label=\"界面切换示例\">\n    <button class=\"ml-tab\" type=\"button\" role=\"tab\" id=\"sa-tab-1\" aria-selected=\"true\" aria-controls=\"sa-panel-1\" tabindex=\"0\">发现</button>\n    <button class=\"ml-tab\" type=\"button\" role=\"tab\" id=\"sa-tab-2\" aria-selected=\"false\" aria-controls=\"sa-panel-2\" tabindex=\"-1\">动态</button>\n    <button class=\"ml-tab\" type=\"button\" role=\"tab\" id=\"sa-tab-3\" aria-selected=\"false\" aria-controls=\"sa-panel-3\" tabindex=\"-1\">收藏</button>\n  </div>\n  <div class=\"ml-tabs__panels\">\n    <section class=\"ml-tab-panel\" id=\"sa-panel-1\" role=\"tabpanel\" aria-labelledby=\"sa-tab-1\">\n      <p class=\"ml-panel-kicker\">01 · 发现</p>\n      <h3>今天,换一种节奏</h3>\n      <p>从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。</p>\n    </section>\n    <section class=\"ml-tab-panel\" id=\"sa-panel-2\" role=\"tabpanel\" aria-labelledby=\"sa-tab-2\" data-tone=\"amber\" hidden>\n      <p class=\"ml-panel-kicker\">02 · 动态</p>\n      <h3>新声音,刚刚抵达</h3>\n      <p>你关注的 3 位音乐人发布了新作品,第一首已经在路上。</p>\n    </section>\n    <section class=\"ml-tab-panel\" id=\"sa-panel-3\" role=\"tabpanel\" aria-labelledby=\"sa-tab-3\" data-tone=\"mint\" hidden>\n      <p class=\"ml-panel-kicker\">03 · 收藏</p>\n      <h3>把喜欢的留在这里</h3>\n      <p>收藏、下载和最近播放,都在这一屏里安静地排好队。</p>\n    </section>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-tabs-min-height",
+          "default": "190px",
+          "desc": "面板区域最小高度。"
+        },
+        {
+          "name": "--ml-tab-panel-height",
+          "default": "170px",
+          "desc": "单个面板最小高度。"
+        }
+      ],
+      "extras": [],
+      "visual": {
+        "poster": "动效/界面切换/tabs-shared-axis/preview/poster.png",
+        "storyboard": "动效/界面切换/tabs-shared-axis/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "标签 1 · 默认",
+            "caption": "第一页内容可见。"
+          },
+          {
+            "label": "前进",
+            "caption": "点第二个标签：新页从右滑入，旧页向左退场。"
+          },
+          {
+            "label": "继续前进",
+            "caption": "点第三个标签，继续沿同一条轴向前。"
+          },
+          {
+            "label": "返回",
+            "caption": "点回第一个标签：方向反过来。"
+          }
+        ]
+      },
+      "a11y": "同淡出淡入:完整 ARIA 标签页语义与键盘支持;方向由目标 Tab 相对当前 Tab 的位置自动判断。",
+      "reducedMotion": "不播放滑动与淡入淡出,直接切换面板。",
+      "source": "原创网页实现,转场思路参考 Material 3 的 shared axis (X) 模式;曲线与时长 token 来自 Material Web。"
+    },
+    {
+      "id": "win-snap-layouts",
+      "name": "Windows 贴靠布局 · Snap Layouts",
+      "category": "transitions",
+      "categoryLabel": "界面切换",
+      "folder": "动效/界面切换/win-snap-layouts",
+      "readme": "动效/界面切换/win-snap-layouts/README.md",
+      "style": "动效/界面切换/win-snap-layouts/style.css",
+      "script": "动效/界面切换/win-snap-layouts/script.js",
+      "hint": "点右上角贴靠按钮选布局",
+      "size": "md",
+      "summary": "一块 Windows 11 风格的小桌面：点右上角贴靠按钮弹出毛玻璃布局选择器，选「三栏并排」或「一主两副」，三扇小窗会平滑归位到各自分屏，选「还原叠放」回到错落叠放。",
+      "bestFor": [
+        "Windows 11 风格的窗口整理 / 多任务布局选择",
+        "需要让平铺面板以曲线缓出归位的场景"
+      ],
+      "tags": [
+        "界面切换",
+        "snap layouts",
+        "贴靠",
+        "贴靠布局",
+        "Windows 11",
+        "窗口",
+        "多任务",
+        "分屏",
+        "Fluent",
+        "Fluent 2",
+        "布局",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/界面切换/win-snap-layouts/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/界面切换/win-snap-layouts/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/win-snap-layouts.html",
+      "preview": "index.html#win-snap-layouts",
+      "html": "<div class=\"wsn\" data-wsn data-layout=\"stack\" data-wsn-open=\"false\" role=\"group\" aria-label=\"Windows 贴靠布局演示\" style=\"--wsn-accent:#0078d4\">\n  <div class=\"wsn__desk\">\n    <span class=\"wsn__bloom wsn__bloom--a\" aria-hidden=\"true\"></span>\n    <span class=\"wsn__bloom wsn__bloom--b\" aria-hidden=\"true\"></span>\n\n    <div class=\"wsn__win wsn__win--a\" aria-hidden=\"true\">\n      <span class=\"wsn__win-title\"><i class=\"wsn__ico wsn__ico--a\"></i>文件</span>\n      <span class=\"wsn__lines\"><i></i><i></i><i></i></span>\n    </div>\n    <div class=\"wsn__win wsn__win--b\" aria-hidden=\"true\">\n      <span class=\"wsn__win-title\"><i class=\"wsn__ico wsn__ico--b\"></i>笔记</span>\n      <span class=\"wsn__lines\"><i></i><i></i><i></i></span>\n    </div>\n    <div class=\"wsn__win wsn__win--c\" aria-hidden=\"true\">\n      <span class=\"wsn__win-title\"><i class=\"wsn__ico wsn__ico--c\"></i>照片</span>\n      <span class=\"wsn__lines\"><i></i><i></i><i></i></span>\n    </div>\n\n    <button class=\"wsn__launcher\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"wsn-menu\" aria-label=\"贴靠布局\" data-wsn-toggle>\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M12 5v14\"/></svg>\n    </button>\n\n    <div class=\"wsn__menu\" id=\"wsn-menu\" role=\"menu\" aria-label=\"选择贴靠布局\" data-wsn-menu inert>\n      <button class=\"wsn__option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" aria-label=\"三栏并排\" data-wsn-option=\"tri\">\n        <span class=\"wsn__mini wsn__mini--tri\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n      </button>\n      <button class=\"wsn__option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" aria-label=\"一主两副\" data-wsn-option=\"main\">\n        <span class=\"wsn__mini wsn__mini--main\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n      </button>\n      <button class=\"wsn__option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" aria-label=\"还原叠放\" data-wsn-option=\"stack\">\n        <span class=\"wsn__mini wsn__mini--stack\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n      </button>\n    </div>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--wsn-accent",
+          "default": "#0078d4",
+          "desc": "保留的强调色变量（当前主要用于声明主题强调）。"
+        },
+        {
+          "name": "--wsn-max-width",
+          "default": "380px",
+          "desc": "小桌面最大宽度；窗口布局用百分比与 calc 自适应。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-wsn] 内的桌面本身就是组件；右上角贴靠按钮展开毛玻璃菜单（aria-haspopup=menu / aria-expanded / aria-controls），选项为 menuitemradio 且 aria-checked 跟随当前布局。",
+        "三种布局：tri 三栏并排、main 一主两副、stack 错落叠放（初始）；切换时三扇小窗的 left/top/width/height 以 320ms curveDecelerateMax 归位，菜单 220ms 自右上角 scale(.92)+translateY(-6px) 弹入。",
+        "键盘：Tab 到贴靠按钮后 Enter/Space 开合；菜单内 ←→↑↓ 与 Home/End 移动焦点，Enter/Space 应用并关闭；Esc 关闭并把焦点还给贴靠按钮；点外部关闭。",
+        "小窗为 aria-hidden 的视觉装饰；桌面固定的示例窗口仅用于演示布局，不控制真实应用窗口。多个实例时修改菜单 id（示例 wsn-menu）与 aria-controls。"
+      ],
+      "visual": {
+        "poster": "动效/界面切换/win-snap-layouts/preview/poster.png",
+        "storyboard": "动效/界面切换/win-snap-layouts/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "初始 · 叠放",
+            "caption": "三扇小窗错落叠在一块小桌面上。"
+          },
+          {
+            "label": "选择布局",
+            "caption": "点右上角贴靠按钮：弹出毛玻璃布局选择器，有三栏并排 / 一主两副 / 还原叠放。"
+          },
+          {
+            "label": "三栏并排",
+            "caption": "选「三栏并排」：三扇窗平滑归位到等宽三栏。"
+          },
+          {
+            "label": "一主两副",
+            "caption": "再选「一主两副」：左侧大窗 + 右侧上下两小窗。"
+          }
+        ]
+      },
+      "a11y": "贴靠按钮与每个布局选项都是原生 button，分别带 aria-label；菜单 role=menu，选项 role=menuitemradio 且 aria-checked 实时标记当前布局；aria-expanded/aria-controls 完整；键盘方向键、Home/End、Esc 可完整操作，关闭时菜单 inert；两个交互控件都有高对比白色焦点外框；窗口内容对读屏隐藏。",
+      "reducedMotion": "prefers-reduced-motion: reduce 或 data-wsn-motion=\"off\" 时菜单弹入与三窗归位的过渡压缩到即时，布局切换和焦点 / ARIA 状态照常。",
+      "source": "原创 Windows 11 风格 Snap Layouts 小桌面交互，非微软官方、不含 Windows 壁纸或系统图标；320ms curveDecelerateMax / 220ms 菜单弹入等节奏参考 Fluent UI React v9 motion tokens 与 Windows 11 贴靠布局观感。"
+    },
+    {
+      "id": "dither-dissolve",
+      "name": "像素溶解",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/dither-dissolve",
+      "readme": "动效/奇想/dither-dissolve/README.md",
+      "style": "动效/奇想/dither-dissolve/style.css",
+      "script": "动效/奇想/dither-dissolve/script.js",
+      "hint": "点「溶解 → TIDE」，像素会按抖动顺序换一幅画",
+      "size": "md",
+      "summary": "两个用代码画出来的像素场景：暖色的黄昏 DUSK 与冷色的夜潮 TIDE。点一下，8×8 有序抖动的像素块把整幅画一块块溶解成另一幅。",
+      "bestFor": [
+        "作品图 / 专题封面之间的切换",
+        "独立游戏、复古网页、CRT 主题的转场",
+        "把「两种状态」的对比做成一个有质感的按钮"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "像素",
+        "pixel",
+        "抖动",
+        "dither",
+        "溶解",
+        "dissolve",
+        "canvas",
+        "复古",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/dither-dissolve/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/dither-dissolve/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/dither-dissolve.html",
+      "preview": "index.html#dither-dissolve",
+      "html": "<div class=\"ml-dither\" data-ml-dither>\n  <div class=\"ml-dither__frame\">\n    <canvas class=\"ml-dither__canvas\" role=\"img\" aria-label=\"像素溶解示例：暖色黄昏 DUSK 与冷色夜潮 TIDE 两个由代码画出的像素场景\"></canvas>\n    <div class=\"ml-dither__bar\">\n      <span class=\"ml-dither__label\" data-ml-dither-label>DUSK · A</span>\n      <button class=\"ml-dither__btn\" type=\"button\" data-ml-dither-toggle>溶解 → TIDE</button>\n    </div>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-dither-height",
+          "default": "250px",
+          "desc": "像素画布的高度。"
+        },
+        {
+          "name": "--ml-dither-height-mobile",
+          "default": "268px",
+          "desc": "≤600px 宽时的高度。"
+        }
+      ],
+      "extras": [
+        "两个场景都是逐像素算出来的：DUSK 有渐变天空、太阳、星星、山丘；TIDE 有夜海、月亮、三层波浪。没有加载任何图片。",
+        "溶解用 8×8 Bayer 矩阵做阈值：threshold = (Bayer/63)*0.8 + 0.2*(横向/纵向位置)；progress 从 0 到 1 时，像素依次从 A 换成 B。",
+        "内部画布像素块约 3–6 个 CSS 像素大小，CSS 用 image-rendering: pixelated 放大，保留像素硬边。",
+        "按钮带 aria-pressed；标签 DUSK · A / TIDE · B 会跟着场景切换。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/dither-dissolve/preview/poster.png",
+        "storyboard": "动效/奇想/dither-dissolve/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "DUSK · A",
+            "caption": "暖色黄昏：渐变天空、太阳、山丘与星星，由代码绘制。"
+          },
+          {
+            "label": "溶解中 · 抖动",
+            "caption": "点按钮：8×8 Bayer 有序抖动的像素块开始吞噬画面。"
+          },
+          {
+            "label": "溶解中段",
+            "caption": "DUSK 与 TIDE 的像素块交错。"
+          },
+          {
+            "label": "TIDE · B",
+            "caption": "冷色夜潮：月亮、海浪与星点完整出现；再点可溶回。"
+          }
+        ]
+      },
+      "a11y": "画布 role=\"img\" + 描述性 aria-label；状态标签与按钮文字始终可见；按钮有 focus-visible 与 aria-pressed；像素变化不是唯一的信息来源。",
+      "reducedMotion": "不做逐帧溶解：点按钮立即切换到另一幅画，标签和按钮文字立即更新。",
+      "source": "原创配方；Canvas 2D + 程序生成的场景 + Bayer 有序抖动；无外部图片。"
+    },
+    {
+      "id": "jelly-grid",
+      "name": "果冻方格",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/jelly-grid",
+      "readme": "动效/奇想/jelly-grid/README.md",
+      "style": "动效/奇想/jelly-grid/style.css",
+      "script": "动效/奇想/jelly-grid/script.js",
+      "hint": "把鼠标移上去；按一下，会弹一圈波浪",
+      "size": "md",
+      "summary": "一块彩色软糖方格。指针滑过时，附近的格子会被吸过去、鼓起、轻轻旋转；按一下，一圈波浪从落点弹开。",
+      "bestFor": [
+        "作品集、工作室首页的交互背景",
+        "404 / 空状态，让人愿意多停两秒",
+        "产品发布页上的「摸一下」彩蛋"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "果冻",
+        "jelly",
+        "方格",
+        "grid",
+        "指针",
+        "pointer",
+        "交互",
+        "弹跳",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/jelly-grid/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/jelly-grid/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/jelly-grid.html",
+      "preview": "index.html#jelly-grid",
+      "html": "<div class=\"ml-jelly\" data-ml-jelly data-cols=\"9\" data-rows=\"5\" role=\"img\" aria-label=\"一块会随指针流动的果冻方格，按一下会弹起一圈彩色波浪\">\n  <div class=\"ml-jelly__grid\" aria-hidden=\"true\"></div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-jelly-c1",
+          "default": "var(--ml-color-primary)",
+          "desc": "蓝色系格子。"
+        },
+        {
+          "name": "--ml-jelly-c2",
+          "default": "var(--ml-color-accent)",
+          "desc": "橙色系格子。"
+        },
+        {
+          "name": "--ml-jelly-c3",
+          "default": "#ffd06b",
+          "desc": "黄色系格子。"
+        },
+        {
+          "name": "--ml-jelly-c4",
+          "default": "var(--ml-color-mint)",
+          "desc": "绿色系格子。"
+        }
+      ],
+      "extras": [
+        "data-cols / data-rows 控制网格尺寸（默认 9 × 5），格子由脚本生成，不需要手写 45 个元素。",
+        "指针移动用 requestAnimationFrame 合并；transform 使用 --ml-spring-expressive-fast-spatial-* 的弹簧回弹。",
+        "触摸屏上按一下同样会弹起波浪；简单点击不会产生任何业务副作用。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/jelly-grid/preview/poster.png",
+        "storyboard": "动效/奇想/jelly-grid/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "静息",
+            "caption": "9×5 彩色果冻方格。"
+          },
+          {
+            "label": "指针靠近",
+            "caption": "指针滑到中间：附近格子被吸过去，鼓起、旋转，颜色交错。"
+          },
+          {
+            "label": "按一下",
+            "caption": "点击：从落点弹出一圈波浪。"
+          },
+          {
+            "label": "波浪扩散",
+            "caption": "外圈格子依次回弹。"
+          }
+        ]
+      },
+      "a11y": "容器 role=\"img\" + aria-label 描述这块方格的交互；纯装饰性的格子本身 aria-hidden，不进入 Tab 顺序，也不会劫持键盘。",
+      "reducedMotion": "所有指针跟随与波浪动画停用，只留下一张静止的彩色方格图。",
+      "source": "原创配方；DOM 网格 + CSS transform + 指针对应的 rAF 合并。"
+    },
+    {
+      "id": "pendulum-switch",
+      "name": "摆锤切屏",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/pendulum-switch",
+      "readme": "动效/奇想/pendulum-switch/README.md",
+      "style": "动效/奇想/pendulum-switch/style.css",
+      "script": "动效/奇想/pendulum-switch/script.js",
+      "hint": "点一下舞台：大摆锤从右边摆进来、从左边摆出去，以那条线为准切屏",
+      "size": "md",
+      "summary": "一条大摆锤的长线从画面外摆进来，整条线就是画面的分界：线的一侧是原画面，另一侧已经是新画面。线从右往左摆过去，左旧右新；下一次再从左边摆回来，右旧左新。上面只看得见一条长线，靠下才挂着一颗圆锤。",
+      "bestFor": [
+        "两个界面的主题切换、模式切换（白天 / 夜间）",
+        "产品故事里的「换个视角」章节过渡",
+        "给 tab / 卡片切换加一个有物理感的偏爱动作"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "摆锤",
+        "pendulum",
+        "切屏",
+        "切换",
+        "transitions",
+        "斜线",
+        "物理",
+        "wipe",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/pendulum-switch/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/pendulum-switch/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/pendulum-switch.html",
+      "preview": "index.html#pendulum-switch",
+      "html": "<div class=\"ml-pswing\" data-ml-pswing data-current=\"a\">\n  <div class=\"ml-pswing__stage\">\n    <section class=\"ml-pswing__screen ml-pswing__screen--a is-current\" data-screen=\"a\">\n      <div class=\"ml-pswing__ui\">\n        <p class=\"ml-pswing__kicker\">CAMPUS DESK · A</p>\n        <div class=\"ml-pswing__head\">\n          <h4 class=\"ml-pswing__title\">学务总览</h4>\n          <span class=\"ml-pswing__pill\">上午 09:30</span>\n        </div>\n        <p class=\"ml-pswing__sub\">今天有两件事，值得先看一眼。</p>\n        <div class=\"ml-pswing__metrics\">\n          <div><span>出勤率</span><strong>92%</strong></div>\n          <div><span>待办</span><strong>04</strong></div>\n          <div><span>新消息</span><strong>3</strong></div>\n        </div>\n        <ul class=\"ml-pswing__list\">\n          <li><i></i><span>08:30</span><p>高等数学 · A201</p><em>已签到</em></li>\n          <li><i></i><span>10:00</span><p>光影交互实验 · 创客空间</p><em>待出发</em></li>\n          <li><i></i><span>14:30</span><p>班级读书会 · 图书馆</p><em>可旁听</em></li>\n        </ul>\n      </div>\n    </section>\n    <section class=\"ml-pswing__screen ml-pswing__screen--b\" data-screen=\"b\" aria-hidden=\"true\">\n      <div class=\"ml-pswing__ui\">\n        <p class=\"ml-pswing__kicker\">NIGHT LAB · B</p>\n        <div class=\"ml-pswing__head\">\n          <h4 class=\"ml-pswing__title\">夜间实验场</h4>\n          <span class=\"ml-pswing__pill\">19:00 开放</span>\n        </div>\n        <p class=\"ml-pswing__sub\">把灯调暗，让灵感变得显眼。</p>\n        <div class=\"ml-pswing__metrics\">\n          <div><span>在线</span><strong>26</strong></div>\n          <div><span>实验</span><strong>07</strong></div>\n          <div><span>灵感</span><strong>9</strong></div>\n        </div>\n        <ul class=\"ml-pswing__list\">\n          <li><i></i><span>19:30</span><p>光影交互实验</p><em>有声音</em></li>\n          <li><i></i><span>20:15</span><p>声音装置开放麦</p><em>可试玩</em></li>\n          <li><i></i><span>21:00</span><p>自由创作时间</p><em>还没结束</em></li>\n        </ul>\n      </div>\n    </section>\n    <div class=\"ml-pswing__line\" aria-hidden=\"true\">\n      <span class=\"ml-pswing__bob\"></span>\n    </div>\n    <button class=\"ml-pswing__btn\" type=\"button\" data-ml-pswing-toggle>摆到 B</button>\n  </div>\n  <p class=\"ml-pswing__sr\" data-ml-pswing-sr aria-live=\"polite\">当前显示：学务总览。点击「摆到 B」或舞台，大摆锤会从右往左扫过；摆锤左边保持原画面，右边换成夜间实验场。</p>\n</div>",
+      "params": [
+        {
+          "name": "--ml-pswing-height",
+          "default": "330px",
+          "desc": "预览舞台高度；摆动几何按实际宽高自动计算。"
+        },
+        {
+          "name": "--ml-pswing-height-mobile",
+          "default": "310px",
+          "desc": "≤600px 宽时的舞台高度。"
+        }
+      ],
+      "extras": [
+        "大摆锤是一整条长线：悬挂点在舞台上方的画面外，所以静止时看不见它；点击后线从右侧(或左侧)的顶边进入，扫过整块舞台，再从另一侧顶边出去。圆锤挂在线的靠下位置。",
+        "每次摆动是半周期单摆：θ(t) = 起始角 · cos(π·t)，约 1150ms。线的方程过悬挂点 (px, pivotY)，方向 (sinθ, cosθ)。",
+        "分界不是圆锤的横坐标，而是整条线：对每个舞台像素算 f = (x−px)·cosθ − (y−pivotY)·sinθ。从右往左摆时保留 f≤0（线的左侧）作为原画面；从左往右摆时保留 f≥0（线的右侧）。用矩形与半平面求交出多边形，写进旧画面的 clip-path，新画面就在另一侧露出来。",
+        "方向会自动交替：第一次右→左，摆锤停在左侧画面外，此时已经切到新画面；再点一下，摆锤就从左→右摆回来，切回上一个画面。不用复位。",
+        "摆锤位置与角度完全由脚本按舞台宽高算出并写入 --ps-* 变量；摆完后旧画面切走、新画面成为当前，摆锤刚好停在下一摆的起点(画面外)。",
+        "点击整个舞台或右下角按钮都可以触发；摆动期间按钮禁用并忽略重复点击。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/pendulum-switch/preview/poster.png",
+        "storyboard": "动效/奇想/pendulum-switch/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "初始 · 学务总览",
+            "caption": "摆锤整条线停在画面外，当前只显示暖色界面 A。"
+          },
+          {
+            "label": "摆入中 · 右→左",
+            "caption": "点击：一条长线从右上方顶边进入，圆锤挂在靠下处；线的左边仍是 A，右边已露出 B。"
+          },
+          {
+            "label": "扫过舞台中段",
+            "caption": "线继续向左：左侧保留原画面，右侧新画面继续扩大。"
+          },
+          {
+            "label": "摆出后 · 夜间实验场",
+            "caption": "线从左上方离开，B 完整显示；下一次点击会用同一条线从左往右摆回 A。"
+          }
+        ]
+      },
+      "a11y": "屏幕里的两套界面都是真实 DOM 文本，非当前画面 aria-hidden；按钮是原生 button，带动态文字与 aria-label，:focus-visible 清晰；舞台点击是额外便利，键盘用按钮。另有 aria-live 的状态句说明当前显示哪一屏、线条哪边是旧的哪边是新的。",
+      "reducedMotion": "无摆动动画：点按钮 / 舞台立即切换界面并更新文案，摆锤保持在画面外。",
+      "source": "原创配方；DOM 界面层 + 整条摆锤线 + 半平面裁剪(clip-path) + 半周期单摆几何。"
+    },
+    {
+      "id": "pendulum-wave",
+      "name": "钟摆波",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/pendulum-wave",
+      "readme": "动效/奇想/pendulum-wave/README.md",
+      "style": "动效/奇想/pendulum-wave/style.css",
+      "script": "动效/奇想/pendulum-wave/script.js",
+      "hint": "让它们自己摆一会儿，波会慢慢散出来",
+      "size": "md",
+      "summary": "15 个长度略有不同的彩色钟摆从同一起点甩出。因为周期各不相同，它们慢慢错开、排出一道没有人指挥的波。",
+      "bestFor": [
+        "创作者主页、播客片尾的「放空」装饰",
+        "数据/物理主题的可视化章节头",
+        "给长时间停留的页面一块活的背景"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "钟摆",
+        "pendulum",
+        "波",
+        "wave",
+        "物理",
+        "physics",
+        "canvas",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/pendulum-wave/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/pendulum-wave/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/pendulum-wave.html",
+      "preview": "index.html#pendulum-wave",
+      "html": "<div class=\"ml-pendulum\" data-ml-pendulum data-count=\"15\" role=\"img\" aria-label=\"一排周期略有不同的彩色钟摆，从同一起点甩出，慢慢错开形成波浪\">\n  <canvas class=\"ml-pendulum__canvas\" aria-hidden=\"true\"></canvas>\n</div>",
+      "params": [
+        {
+          "name": "--ml-pendulum-height",
+          "default": "232px",
+          "desc": "画布高度。"
+        },
+        {
+          "name": "--ml-pendulum-height-mobile",
+          "default": "210px",
+          "desc": "≤600px 宽时的高度。"
+        },
+        {
+          "name": "--ml-pendulum-c1 ~ c4",
+          "default": "primary / accent / mint / #ffd27a",
+          "desc": "四个摆球的颜色，按索引循环。"
+        }
+      ],
+      "extras": [
+        "data-count 控制钟摆数量（默认 15，范围 5–25）；每增加一个，摆会变细、间距变窄。",
+        "每个摆的绳长依次缩短（Lmax 的 86% → 70%），角频率 ω = 2.35·√(Lmax/L)，振幅 0.34 rad；从同一相位出发，波是它们自己走出来的，不是画出来的。",
+        "只在进入视口时用 requestAnimationFrame 摆动；离开视口就暂停在那一帧，不耗电。",
+        "换主题时会重新读取 --ml-pendulum-c* 与 --ml-color-ink 并重绘。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/pendulum-wave/preview/poster.png",
+        "storyboard": "动效/奇想/pendulum-wave/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "钟摆波 · 第一拍",
+            "caption": "15 个彩色钟摆从同一起点甩出。"
+          },
+          {
+            "label": "钟摆波 · 第二拍",
+            "caption": "周期不同，摆动开始错开。"
+          },
+          {
+            "label": "钟摆波 · 第三拍",
+            "caption": "错开越来越明显，形成波浪。"
+          },
+          {
+            "label": "钟摆波 · 第四拍",
+            "caption": "波峰与波谷沿着一排钟摆流动。"
+          }
+        ]
+      },
+      "a11y": "容器 role=\"img\" + aria-label 描述这是「一排周期不同的钟摆」；画布 aria-hidden，纯装饰，不进入 Tab 顺序。",
+      "reducedMotion": "不摆动：直接画一个已经错开的中段静态帧（约 4.5 秒处）。",
+      "source": "原创配方；Canvas 2D 单摆小角度近似 + IntersectionObserver。"
+    },
+    {
+      "id": "tape-peel",
+      "name": "胶带撕开",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/tape-peel",
+      "readme": "动效/奇想/tape-peel/README.md",
+      "style": "动效/奇想/tape-peel/style.css",
+      "script": "动效/奇想/tape-peel/script.js",
+      "hint": "拖住右下角圆扣往回拉，或点「撕开看看」",
+      "size": "md",
+      "summary": "一张暖色便笺盖住下面的内容。抓住右下角的圆扣往左上拖，纸角会折回来、露出底下的一角；松手过了一半，整张纸就被撕走。",
+      "bestFor": [
+        "公告、彩蛋、隐藏菜单的揭示",
+        "手账 / 拼贴 / 杂志风页面的局部互动",
+        "「别急着点开」这种带一点淘气的邀请"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "胶带",
+        "tape",
+        "撕开",
+        "peel",
+        "拖拽",
+        "drag",
+        "卡片",
+        "揭示",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/tape-peel/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/tape-peel/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/tape-peel.html",
+      "preview": "index.html#tape-peel",
+      "html": "<div class=\"ml-tape\" data-ml-tape>\n  <div class=\"ml-tape__stage\">\n    <div class=\"ml-tape__under\">\n      <p class=\"ml-tape__kicker\">UNDER THE TAPE</p>\n      <h4 class=\"ml-tape__title\">被你发现了。</h4>\n      <p class=\"ml-tape__text\">胶带撕开，底下是另一张纸：一句没来得及说出口的话，或者一个藏着的小彩蛋。</p>\n    </div>\n    <div class=\"ml-tape__sheet\">\n      <span class=\"ml-tape__tape-strip\" aria-hidden=\"true\"></span>\n      <p class=\"ml-tape__kicker\">STICKY NOTE · 01</p>\n      <h4 class=\"ml-tape__title\">别急着读完。</h4>\n      <p class=\"ml-tape__text\">右下角有一枚圆扣。抓住它，往左上拖，把这张纸角掀起来。</p>\n    </div>\n    <div class=\"ml-tape__fold\" aria-hidden=\"true\"></div>\n    <button class=\"ml-tape__handle\" type=\"button\" aria-label=\"拖住右下角，撕开便笺\">撕开</button>\n    <button class=\"ml-tape__toggle\" type=\"button\" data-ml-tape-toggle>撕开看看</button>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-tape-height",
+          "default": "252px",
+          "desc": "预览舞台高度。"
+        },
+        {
+          "name": "--ml-tape-height-mobile",
+          "default": "270px",
+          "desc": "≤600px 宽时的舞台高度。"
+        }
+      ],
+      "extras": [
+        "右下角圆扣支持指针拖动：进度按 (起点X - 当前X + 起点Y - 当前Y) / (高度 × 1.12) 计算；也可以在任意位置点「撕开看看」自动撕。",
+        "撕开的视觉由三件事叠加：便笺的 clip-path 被斜线切掉、一枚被折回来的三角形折页，以及底下的深色内容层。",
+        "松手时：进度 ≥ 0.42 就继续撕到底并显示「贴回去」；否则弹回原位。",
+        "用 pointer capture，指针移出舞台也能继续拖动；触屏上圆扣设置了 touch-action: none。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/tape-peel/preview/poster.png",
+        "storyboard": "动效/奇想/tape-peel/preview/storyboard.png",
+        "posterFrame": 3,
+        "frames": [
+          {
+            "label": "封着",
+            "caption": "暖色便笺盖住底下内容，右下角有可拖动的圆扣。"
+          },
+          {
+            "label": "拖动中",
+            "caption": "抓住圆扣往左上拖：纸角折回来，底下深色内容露出一角。"
+          },
+          {
+            "label": "松手撕开",
+            "caption": "拖过一半松手：整张纸继续撕走，露出完整底层内容与「贴回去」按钮。"
+          }
+        ]
+      },
+      "a11y": "「撕开看看 / 贴回去」是原生按钮，带 focus-visible；圆扣也有 aria-label。底层内容一直在 DOM 里，读屏器可在撕开后（或任何时候）读到；没有键盘陷阱。",
+      "reducedMotion": "移除所有过渡，点击直接切换撕开 / 贴回，拖动不再生效。",
+      "source": "原创配方；DOM 分层 + clip-path 斜切 + 折角三角形 + 指针拖拽。"
+    },
+    {
+      "id": "tri-emblem",
+      "name": "三角徽记",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/tri-emblem",
+      "readme": "动效/奇想/tri-emblem/README.md",
+      "style": "动效/奇想/tri-emblem/style.css",
+      "script": "动效/奇想/tri-emblem/script.js",
+      "hint": "小三角形飞回 → 拼合呼吸 → 散开，循环",
+      "size": "sm",
+      "summary": "36 个小三角形从四周飞回，拼成一个会呼吸、会闪光的大三角徽记，停一会儿又散开——一个不太安分的加载指示器。",
+      "bestFor": [
+        "奇思妙想的独立产品加载页",
+        "AI 生成、渲染等待时的居中指示",
+        "把「加载」当作品牌记忆点的小彩蛋"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "三角",
+        "triangle",
+        "加载",
+        "loading",
+        "spinner",
+        "徽记",
+        "拼合",
+        "canvas",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/tri-emblem/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/tri-emblem/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/tri-emblem.html",
+      "preview": "index.html#tri-emblem",
+      "html": "<div class=\"ml-emblem\" role=\"status\" data-ml-triemblem>\n  <canvas class=\"ml-emblem__canvas\" aria-hidden=\"true\"></canvas>\n  <span class=\"ml-emblem__label\">加载中…</span>\n</div>",
+      "params": [
+        {
+          "name": "--ml-emblem-size",
+          "default": "170px",
+          "desc": "徽记画布的边长。"
+        },
+        {
+          "name": "--ml-emblem-c1",
+          "default": "var(--ml-color-primary)",
+          "desc": "主色：中段三角形。"
+        },
+        {
+          "name": "--ml-emblem-c2",
+          "default": "var(--ml-color-accent)",
+          "desc": "辅色：底部三角形。"
+        },
+        {
+          "name": "--ml-emblem-c3",
+          "default": "#ffd27a",
+          "desc": "亮色：顶部三片三角形。"
+        }
+      ],
+      "extras": [
+        "几何结构是 6 阶三角网格：21 个正三角 + 15 个倒三角，共 36 个小三角形。",
+        "只在进入视口时循环播放；离开视口自动暂停，不浪费电量。",
+        "换主题时脚本会读取新的 --ml-emblem-c* 并立即重绘。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/tri-emblem/preview/poster.png",
+        "storyboard": "动效/奇想/tri-emblem/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "徽记循环 · 第一拍",
+            "caption": "36 个小三角在飞回、拼合、呼吸、散开之间循环（3 秒一轮）；这是循环中的一帧。"
+          },
+          {
+            "label": "徽记循环 · 第二拍",
+            "caption": "观察碎片的位置与整体三角徽记的大小变化。"
+          },
+          {
+            "label": "徽记循环 · 第三拍",
+            "caption": "呼吸时徽记整体有节奏地放大缩小；散开时碎片向四周离开。"
+          },
+          {
+            "label": "徽记循环 · 第四拍",
+            "caption": "然后再次飞回拼合。它是一个不太安静的加载指示器。"
+          }
+        ]
+      },
+      "a11y": "容器 role=\"status\"，画布 aria-hidden=\"true\"，旁边有可见的文字「加载中…」供读屏器读出。",
+      "reducedMotion": "不循环播放：只画好一个静态的拼合态徽记，文字保持可读。",
+      "source": "原创配方；Canvas 2D 三角网格 + 视口 IntersectionObserver。"
+    },
+    {
+      "id": "tri-shard",
+      "name": "三角裂幕",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/tri-shard",
+      "readme": "动效/奇想/tri-shard/README.md",
+      "style": "动效/奇想/tri-shard/style.css",
+      "script": "动效/奇想/tri-shard/script.js",
+      "hint": "点「重播」看拼合后被拉开，或「全屏拉开」遮住整个页面",
+      "size": "lg",
+      "summary": "一整面彩色玻璃被切成三角色块：先让碎片飞回来拼好，再从中心把整面玻璃向外抽拉、撕开，露出下面的内容。",
+      "bestFor": [
+        "落地页 / 产品发布的整屏开场",
+        "把「加载完成 → 进入内容」做成一个有仪式感的瞬间",
+        "作品集、活动页、主题章节的入口"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "三角",
+        "triangle",
+        "碎片",
+        "shard",
+        "拼合",
+        "加载",
+        "入场",
+        "全屏过渡",
+        "canvas",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/tri-shard/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/tri-shard/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/tri-shard.html",
+      "preview": "index.html#tri-shard",
+      "html": "<div class=\"ml-tri\" data-ml-trishard data-palette=\"prism\" data-seed=\"11\">\n  <div class=\"ml-tri__stage\">\n    <div class=\"ml-tri__content\">\n      <p class=\"ml-tri__eyebrow\">TRI-SHARD · PLAYGROUND 01</p>\n      <h4 class=\"ml-tri__title\">三角裂幕</h4>\n      <p class=\"ml-tri__lead\">一整面彩色玻璃，被一条看不见的裂缝重新排好，再一把拉开。</p>\n    </div>\n    <div class=\"ml-tri__backdrop\" aria-hidden=\"true\"></div>\n    <canvas class=\"ml-tri__canvas\" aria-hidden=\"true\"></canvas>\n    <div class=\"ml-tri__controls\">\n      <button class=\"ml-tri__btn\" type=\"button\" data-trishard-replay>重播</button>\n      <button class=\"ml-tri__btn ml-tri__btn--ghost\" type=\"button\" data-trishard-full>全屏拉开</button>\n    </div>\n  </div>\n</div>",
+      "params": [
+        {
+          "name": "--ml-tri-height",
+          "default": "clamp(235px, 27vw, 300px)",
+          "desc": "预览舞台高度。"
+        },
+        {
+          "name": "--ml-tri-height-mobile",
+          "default": "265px",
+          "desc": "≤600px 宽时的舞台高度。"
+        },
+        {
+          "name": "--ml-tri-radius",
+          "default": "22px",
+          "desc": "舞台圆角。"
+        }
+      ],
+      "extras": [
+        "data-palette 可选 prism / ocean / ember；data-seed 是随机种子。",
+        "「全屏拉开」会在 body 上临时创建 .ml-tri-veil 遮罩，拼合 → 短停 → 整个抽开；完成后自动移除并解除滚动锁定。",
+        "Canvas 只在动画期间 requestAnimationFrame；静止时是一张画好的马赛克，离开视口不会耗电。",
+        "每个三角形都用同一个抖动的三角网格生成，所以色块是严丝合缝拼接的，不是散落的随机三角形。",
+        "要当整屏入场遮罩用：把 .ml-tri__stage 换成 position:fixed; inset:0; z-index 高的容器，或直接用「全屏拉开」模式。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/tri-shard/preview/poster.png",
+        "storyboard": "动效/奇想/tri-shard/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "初始 · 马赛克",
+            "caption": "一整面彩色玻璃三角拼图，由抖动的三角网格组成。"
+          },
+          {
+            "label": "飞回拼合",
+            "caption": "点「重播」：碎片从四周飞回、严丝合缝地拼好。"
+          },
+          {
+            "label": "绷住",
+            "caption": "拼合完成后短暂停留，蓄力。"
+          },
+          {
+            "label": "向外抽拉",
+            "caption": "从中心把整面玻璃向外抽拉、撕开，露出下面的内容。"
+          },
+          {
+            "label": "打开完成",
+            "caption": "玻璃完全抽走，底层界面可见；点「全屏拉开」可在整个页面再做一次。"
+          }
+        ]
+      },
+      "a11y": "画布 aria-hidden；揭示后的标题、说明和按钮都是真实 DOM 文本；两个操作是原生 button 并有 focus-visible 焦点圈。静态马赛克不承载信息，文字始终在读屏树里。",
+      "reducedMotion": "不绘制、不播放任何三角动画：隐藏画布即显示内容；全屏拉开不执行。按钮保留，可直接看到结果内容。",
+      "source": "原创实现：抖动的三角网格 + Canvas 2D 物理轨迹。没有使用 Material 参数，也没有外部依赖。"
+    },
+    {
+      "id": "tui-dissolve",
+      "name": "TUI 溶解",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/tui-dissolve",
+      "readme": "动效/奇想/tui-dissolve/README.md",
+      "style": "动效/奇想/tui-dissolve/style.css",
+      "script": "动效/奇想/tui-dissolve/script.js",
+      "hint": "先选方向，再点「溶解，露出 TUI」；底下是原创的 80×24 终端示例快照",
+      "size": "lg",
+      "summary": "一块浅色的「学务工作台」图形界面，按你选的方向（从下到上 / 从上到下）像像素粉尘一样逐渐溶解，露出底下的青禾学务台 TUI 终端。还能再溶回来。",
+      "bestFor": [
+        "给 CLI / TUI / 极客工具切换「普通界面」模式",
+        "终端主题产品、开发者工具的彩蛋式过渡",
+        "把 boring 的「切换视图」做成一个记得住的瞬间"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "TUI",
+        "终端",
+        "terminal",
+        "溶解",
+        "dissolve",
+        "像素",
+        "pixel",
+        "方向",
+        "canvas",
+        "终端快照",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/tui-dissolve/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/tui-dissolve/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/tui-dissolve.html",
+      "preview": "index.html#tui-dissolve",
+      "html": "<div class=\"ml-tuid\" data-ml-tuid data-direction=\"up\">\n  <div class=\"ml-tuid__stage\">\n    <div class=\"ml-tuid__tui\" aria-hidden=\"true\">\n      <pre class=\"ml-tuid__screen\">┌─ 青禾学务台 · QINGHE STUDY DESK ─────────────────────────────────────────────┐\n│ 2026 秋季学期 · 第 12 周    终端工作区    只读演示版 v2.3                    │\n├─ 今日概览 ───────────────────────────────────────────────────────────────────┤\n│ 班级 03    课程 04    学分 16    学生 42    教师 06    教室 12               │\n│ 今日出勤 96%    本月均分 84.6    待办 02    新消息 05                        │\n├─ 课表速览 · 星期一 ──────────────────────────────────────────────────────────┤\n│ 08:30  数据结构      明理楼 A-201   已签到                                   │\n│ 10:10  交互设计      明理楼 B-108   进行中                                   │\n│ 14:00  概率统计      求是楼 C-305   待开始                                   │\n│ 16:30  创意编程      创客间 02      可选                                     │\n├─ 快捷入口 ───────────────────────────────────────────────────────────────────┤\n│ [1] 学籍名单    [2] 课程表    [3] 成绩单    [4] 教室借用                     │\n│ [5] 教学通知    [6] 待办      [7] 帮助目录    [q] 退出                       │\n├─ 最近通知 ───────────────────────────────────────────────────────────────────┤\n│ ● 教务办 · 选课调整窗口开放至周五 18:00，请在课程表里确认。                  │\n│ ● 教学组 · 实验三报告提交时间改为下周一下午，请相互转告。                    │\n│ ○ 图书馆 · 四楼讨论间今晚 20:00 后仍可预约，最多 6 人。                      │\n├─ 终端提示 ───────────────────────────────────────────────────────────────────┤\n│ 输入 help 查看全部命令；直接输入编号可切换页面；Esc 收起当前面板。           │\n│ 所有姓名、数字与记录均为本项目虚构的 DEMO 数据，不读取真实教务系统。         │\n├─ 输入 ───────────────────────────────────────────────────────────────────────┤\n│ student › █                                                                  │\n│ ● 状态: 在线 · 内存演示表 · 不写磁盘             DEMO ONLY · 20:26           │\n└──────────────────────────────────────────────────────────────────────────────┘</pre>\n    </div>\n    <canvas class=\"ml-tuid__gui\" aria-hidden=\"true\"></canvas>\n    <div class=\"ml-tuid__bar\">\n      <span class=\"ml-tuid__label\" data-ml-tuid-label>GUI · 学务工作台</span>\n      <div class=\"ml-tuid__actions\">\n        <button class=\"ml-tuid__btn\" type=\"button\" data-ml-tuid-direction>方向：从下到上 ↑</button>\n        <button class=\"ml-tuid__btn ml-tuid__btn--primary\" type=\"button\" data-ml-tuid-toggle>溶解，露出 TUI</button>\n      </div>\n    </div>\n  </div>\n  <p class=\"ml-tuid__sr\" data-ml-tuid-sr aria-live=\"polite\">当前显示：学务工作台的浅色图形界面。按「溶解，露出 TUI」可让界面从下到上逐渐溶解，露出下面的 TUI。</p>\n</div>",
+      "params": [
+        {
+          "name": "--ml-tuid-height",
+          "default": "clamp(360px, 37vw, 430px)",
+          "desc": "舞台高度（终端画面与 GUI 都画在这里面）。"
+        },
+        {
+          "name": "--ml-tuid-height-mobile",
+          "default": "330px",
+          "desc": "≤700px 宽时的舞台高度。"
+        }
+      ],
+      "extras": [
+        "data-direction 可取 up（从下到上溶解，底部先露出 TUI）或 down（从上到下）；舞台上的按钮也可以实时切换。",
+        "底层 TUI 是一段 80×24 的原创虚构终端示例，由 tools/make-tui-snapshot.mjs 生成；所有姓名、课程与数字均为本项目演示数据。",
+        "前景 GUI 是 Canvas 手绘的「学务总览」工作台：侧边栏、三张 KPI 卡、柱状图与动态列表，全部是程序绘制。",
+        "溶解算法：以 9px 方块为单位，按方向给每一行一个位置偏置，加上 8×8 Bayer 阈值和少量哈希抖动；progress 达到阈值就清除该块 GUI。反向恢复时按相反顺序重新出现。",
+        "想换成自己的界面：保留 .ml-tuid__stage / .ml-tuid__tui / .ml-tuid__gui / 控制按钮的结构即可；把你的真实页面截图或 DOM 画面作为前景，把这个机制套上去。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/tui-dissolve/preview/poster.png",
+        "storyboard": "动效/奇想/tui-dissolve/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "GUI · 学务工作台",
+            "caption": "浅色的「学务工作台」界面：侧栏、KPI 与柱状图。底下藏着 TUI。"
+          },
+          {
+            "label": "溶解中 · 前段",
+            "caption": "点「溶解，露出 TUI」：从下到上，像素块开始消失。"
+          },
+          {
+            "label": "溶解中 · 后段",
+            "caption": "更多的浅色 GUI 变成像素粉尘，底下的终端文字露出来。"
+          },
+          {
+            "label": "TUI · 青禾学务台",
+            "caption": "完整露出深色终端：原创的 80×24 虚构示例快照；再点可恢复 GUI。"
+          }
+        ]
+      },
+      "a11y": "画布和 TUI 快照都 aria-hidden；状态用 .ml-tuid__sr（aria-live=polite）通过文字描述「当前是 GUI / TUI」以及方向，按钮文字同步变化；两个按钮都是原生 button，带 focus-visible，切换时按钮会禁用防止连点。",
+      "reducedMotion": "不播放逐帧溶解：点切换立即显示目标状态，文字与 aria-live 同步更新。",
+      "source": "原创配方；前景 GUI 绘制、Bayer 阈值擦除、方向切换与 80×24 终端示例快照都是本项目原创实现，快照数据全部虚构。"
+    },
+    {
+      "id": "type-flip",
+      "name": "活字翻牌",
+      "category": "playground",
+      "categoryLabel": "奇想",
+      "folder": "动效/奇想/type-flip",
+      "readme": "动效/奇想/type-flip/README.md",
+      "style": "动效/奇想/type-flip/style.css",
+      "script": "动效/奇想/type-flip/script.js",
+      "hint": "鼠标划过字砖；点「翻一句」看整排翻面",
+      "size": "md",
+      "summary": "把一句标题拆成一块块活字字砖：入场时依次从背面翻出来，悬停时当前字砖抬起、邻居跟着点头；按「翻一句」，整排翻走再翻出下一句。",
+      "bestFor": [
+        "品牌 / 个人主页的大标题",
+        "章节头、标语轮换、季节性文案",
+        "给「一句话」加一点值得玩味的性格"
+      ],
+      "tags": [
+        "奇想",
+        "playground",
+        "活字",
+        "翻牌",
+        "标题",
+        "文字",
+        "type",
+        "flip",
+        "3d",
+        "原创"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/奇想/type-flip/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/奇想/type-flip/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/type-flip.html",
+      "preview": "index.html#type-flip",
+      "html": "<div class=\"ml-typeflip\" data-ml-typeflip data-phrases=\"动效，要有脾气。|把字翻个面。|灵感，翻页就来。\" role=\"group\" aria-label=\"活字翻牌标题示例\">\n  <p class=\"ml-typeflip__sr\">动效，要有脾气。</p>\n  <div class=\"ml-typeflip__tiles\" aria-hidden=\"true\"></div>\n  <button class=\"ml-typeflip__btn\" type=\"button\" data-typeflip-next>翻一句</button>\n</div>",
+      "params": [
+        {
+          "name": "--ml-tile-w",
+          "default": "clamp(38px, 4.8vw, 50px)",
+          "desc": "单个字砖的宽度（高为宽度的 1.12 倍）。"
+        }
+      ],
+      "extras": [
+        "data-phrases 用 | 分隔多句文案；第一句显示在 .ml-typeflip__sr 里作为无脚本兜底。",
+        "每个字砖的翻转延迟按索引错开（入场 48ms/字，退场 26ms/字）；翻完前按钮暂时禁用，防止连点。",
+        "装饰性的字砖 aria-hidden；真正读给读屏器的是 .ml-typeflip__sr，换句时同步更新。"
+      ],
+      "visual": {
+        "poster": "动效/奇想/type-flip/preview/poster.png",
+        "storyboard": "动效/奇想/type-flip/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "入场 · 翻牌",
+            "caption": "标题拆成字砖：从背面依次翻入，「翻一句」按钮在下方。"
+          },
+          {
+            "label": "悬停 · 字砖抬起",
+            "caption": "鼠标划过字砖：当前抬起，邻居跟着点头。"
+          },
+          {
+            "label": "翻走",
+            "caption": "点「翻一句」：整排字砖依次翻转离场。"
+          },
+          {
+            "label": "下一句",
+            "caption": "新一句逐字翻入、停稳。"
+          }
+        ]
+      },
+      "a11y": "可见文字放在 .ml-typeflip__sr（1px 隐藏但仍可读），字砖 aria-hidden；按钮有可读文字「翻一句」和 focus-visible；禁用时是原生 disabled。",
+      "reducedMotion": "不做 3D 翻转、不显示悬停位移与错峰动画，只立即切换文字。",
+      "source": "原创配方；DOM 字砖 + CSS 3D transform / perspective。"
+    },
+    {
+      "id": "settings-ui-reference",
+      "name": "设置 · UI 设计参考",
+      "category": "reference",
+      "categoryLabel": "设计参考",
+      "folder": "动效/设计参考/settings-ui-reference",
+      "readme": "动效/设计参考/settings-ui-reference/README.md",
+      "style": "动效/设计参考/settings-ui-reference/style.css",
+      "script": "动效/设计参考/settings-ui-reference/script.js",
+      "hint": "点分区切换，再试色板和开关",
+      "size": "lg",
+      "summary": "整套 Windows 11 / Fluent 2 风格的设置界面参考：云母侧栏与滑动选中指示块、云母桌面预览、五色主题色板、透明与动画效果开关、动效规格页都在一张可操作的卡片里。",
+      "bestFor": [
+        "设计评审时演示 Windows 11 / Fluent 2 风格的设置界面质感",
+        "需要整页布局、主题色板、开关与分区页签的综合动效参考",
+        "参考云母材质、浅深色变量与 Fluent UI motion token 的落地方式"
+      ],
+      "tags": [
+        "设计参考",
+        "UI 设计参考",
+        "设置",
+        "Settings",
+        "Fluent 2",
+        "Fluent",
+        "微软",
+        "Windows 11",
+        "云母",
+        "Mica",
+        "亚克力",
+        "主题色",
+        "色板",
+        "开关",
+        "标签页",
+        "动效规范"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/设计参考/settings-ui-reference/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/设计参考/settings-ui-reference/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/settings-ui-reference.html",
+      "preview": "index.html#settings-ui-reference",
+      "html": "<section class=\"f2sp\" data-f2sp data-f2sp-motion=\"on\" data-f2sp-translucency=\"on\" aria-label=\"Fluent 2 风格设置面板\">\n  <span class=\"f2sp__mica\" aria-hidden=\"true\"></span>\n  <div class=\"f2sp__shell\">\n\n  <aside class=\"f2sp__rail\">\n    <div class=\"f2sp__profile\">\n      <span class=\"f2sp__avatar\" aria-hidden=\"true\">林</span>\n      <span class=\"f2sp__profile-copy\">\n        <span class=\"f2sp__profile-name\">林夏</span>\n        <span class=\"f2sp__profile-meta\">本地账户</span>\n      </span>\n    </div>\n\n    <div class=\"f2sp__nav\" role=\"tablist\" aria-label=\"设置分区\" aria-orientation=\"vertical\" data-f2sp-tabs>\n      <span class=\"f2sp__thumb\" aria-hidden=\"true\"></span>\n      <button class=\"f2sp__tab\" type=\"button\" role=\"tab\" id=\"f2sp-tab-personal\" aria-controls=\"f2sp-panel-personal\" aria-selected=\"true\" tabindex=\"0\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3Z\"/><circle cx=\"7.7\" cy=\"11.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.2\" cy=\"7.8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.7\" cy=\"7.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg>\n        <span>个性化</span>\n      </button>\n      <button class=\"f2sp__tab\" type=\"button\" role=\"tab\" id=\"f2sp-tab-access\" aria-controls=\"f2sp-panel-access\" aria-selected=\"false\" tabindex=\"-1\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"M5 9.5c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2M12 10.7v4.6M8.3 20.5l3.7-5.2 3.7 5.2\"/></svg>\n        <span>辅助功能</span>\n      </button>\n      <button class=\"f2sp__tab\" type=\"button\" role=\"tab\" id=\"f2sp-tab-about\" aria-controls=\"f2sp-panel-about\" aria-selected=\"false\" tabindex=\"-1\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.2M12 7.7v.2\"/></svg>\n        <span>关于</span>\n      </button>\n    </div>\n\n    <p class=\"f2sp__rail-foot\"><span class=\"f2sp__foot-mark\" aria-hidden=\"true\"></span>Fluent 2 · Motion</p>\n  </aside>\n\n  <div class=\"f2sp__content\">\n    <div class=\"f2sp__panels\">\n      <section class=\"f2sp__panel\" id=\"f2sp-panel-personal\" role=\"tabpanel\" aria-labelledby=\"f2sp-tab-personal\">\n        <header class=\"f2sp__head\">\n          <p class=\"f2sp__eyebrow\">个性化</p>\n          <h3 class=\"f2sp__title\">为桌面换一种心情</h3>\n        </header>\n\n        <div class=\"f2sp__hero\" aria-hidden=\"true\">\n          <span class=\"f2sp__hero-chip\">Windows 11 · Mica</span>\n          <div class=\"f2sp__glass\">\n            <span class=\"f2sp__glass-icon\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" focusable=\"false\"><path d=\"M11.4 3.6c.7 4.8 2.4 6.5 7.2 7.2-4.8.7-6.5 2.4-7.2 7.2-.7-4.8-2.4-6.5-7.2-7.2 4.8-.7 6.5-2.4 7.2-7.2Z\"/><path d=\"M18 16.2c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9Z\" stroke-width=\"1.3\"/></svg>\n            </span>\n            <span class=\"f2sp__glass-copy\">\n              <strong>云母</strong>\n              <small>桌面材质预览</small>\n            </span>\n          </div>\n        </div>\n\n        <div class=\"f2sp__rows\">\n          <div class=\"f2sp__row f2sp__row--accent\">\n            <div class=\"f2sp__row-copy\">\n              <h4 class=\"f2sp__row-title\" id=\"f2sp-accent-label\">主题色</h4>\n              <p class=\"f2sp__row-desc\">让强调色点亮指示条、开关与桌面预览。</p>\n            </div>\n            <div class=\"f2sp__swatches\" role=\"radiogroup\" aria-labelledby=\"f2sp-accent-label\" data-f2sp-swatches>\n              <button class=\"f2sp__swatch\" type=\"button\" role=\"radio\" aria-checked=\"true\" aria-label=\"蓝色\" tabindex=\"0\" data-f2sp-swatch=\"#0078d4\" style=\"--f2-swatch:#0078d4\">\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.3 4.3L19 7.2\"/></svg>\n              </button>\n              <button class=\"f2sp__swatch\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"紫色\" tabindex=\"-1\" data-f2sp-swatch=\"#8764b8\" style=\"--f2-swatch:#8764b8\">\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.3 4.3L19 7.2\"/></svg>\n              </button>\n              <button class=\"f2sp__swatch\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"青色\" tabindex=\"-1\" data-f2sp-swatch=\"#038387\" style=\"--f2-swatch:#038387\">\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.3 4.3L19 7.2\"/></svg>\n              </button>\n              <button class=\"f2sp__swatch\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"绿色\" tabindex=\"-1\" data-f2sp-swatch=\"#107c10\" style=\"--f2-swatch:#107c10\">\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.3 4.3L19 7.2\"/></svg>\n              </button>\n              <button class=\"f2sp__swatch\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"玫红色\" tabindex=\"-1\" data-f2sp-swatch=\"#e3008c\" style=\"--f2-swatch:#e3008c\">\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.3 4.3L19 7.2\"/></svg>\n              </button>\n            </div>\n          </div>\n\n          <button class=\"f2sp__row f2sp__row--setting\" type=\"button\" role=\"switch\" aria-checked=\"true\" data-f2sp-toggle=\"translucency\">\n            <span class=\"f2sp__setting-copy\">\n              <span class=\"f2sp__setting-title\">透明效果</span>\n              <span class=\"f2sp__setting-desc\">保留云母底纹；关闭后改用纯色底面。</span>\n            </span>\n            <span class=\"f2sp__switch\" aria-hidden=\"true\"><span class=\"f2sp__switch-thumb\"></span></span>\n          </button>\n        </div>\n      </section>\n\n      <section class=\"f2sp__panel\" id=\"f2sp-panel-access\" role=\"tabpanel\" aria-labelledby=\"f2sp-tab-access\" hidden>\n        <header class=\"f2sp__head\">\n          <p class=\"f2sp__eyebrow\">辅助功能</p>\n          <h3 class=\"f2sp__title\">让动效更合你的节奏</h3>\n          <p class=\"f2sp__lead\">关闭动画效果，指示条与内容会立即到位；每个设置仍然可用。</p>\n        </header>\n\n        <div class=\"f2sp__rows\">\n          <button class=\"f2sp__row f2sp__row--setting\" type=\"button\" role=\"switch\" aria-checked=\"true\" data-f2sp-toggle=\"motion\">\n            <span class=\"f2sp__setting-copy\">\n              <span class=\"f2sp__setting-title\">动画效果</span>\n              <span class=\"f2sp__setting-desc\">开启后，切换分区时会播放短促的过渡。</span>\n            </span>\n            <span class=\"f2sp__switch\" aria-hidden=\"true\"><span class=\"f2sp__switch-thumb\"></span></span>\n          </button>\n        </div>\n\n        <p class=\"f2sp__note\">\n          <span class=\"f2sp__note-icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.2M12 7.7v.2\"/></svg>\n          </span>\n          <span><strong>跟随系统</strong>当系统开启「减少动态效果」时，本组件也会改用即时切换。</span>\n        </p>\n        <p class=\"f2sp__sr\" role=\"status\" data-f2sp-status>动画效果已开启</p>\n      </section>\n\n      <section class=\"f2sp__panel\" id=\"f2sp-panel-about\" role=\"tabpanel\" aria-labelledby=\"f2sp-tab-about\" hidden>\n        <header class=\"f2sp__head\">\n          <p class=\"f2sp__eyebrow\">关于</p>\n          <h3 class=\"f2sp__title\">短促、连续、有目的</h3>\n          <p class=\"f2sp__lead\">云母材质、层级与克制的过渡，共同组成 Fluent 2 的手感。</p>\n        </header>\n\n        <ul class=\"f2sp__specs\" aria-label=\"本配方使用的动效参数\">\n          <li class=\"f2sp__spec\">\n            <span class=\"f2sp__spec-copy\">\n              <span class=\"f2sp__spec-name\">选中指示条</span>\n              <span class=\"f2sp__spec-token\">300 ms · curveDecelerateMid</span>\n            </span>\n            <svg class=\"f2sp__curve\" viewBox=\"0 0 96 36\" aria-hidden=\"true\" focusable=\"false\"><path class=\"f2sp__curve-base\" d=\"M2 34H94\"/><path class=\"f2sp__curve-line\" d=\"M2 34C2 34 2 2 94 2\"/></svg>\n          </li>\n          <li class=\"f2sp__spec\">\n            <span class=\"f2sp__spec-copy\">\n              <span class=\"f2sp__spec-name\">内容进入</span>\n              <span class=\"f2sp__spec-token\">250 ms · curveDecelerateMax</span>\n            </span>\n            <svg class=\"f2sp__curve\" viewBox=\"0 0 96 36\" aria-hidden=\"true\" focusable=\"false\"><path class=\"f2sp__curve-base\" d=\"M2 34H94\"/><path class=\"f2sp__curve-line\" d=\"M2 34C11.2 5.2 20.4 2 94 2\"/></svg>\n          </li>\n          <li class=\"f2sp__spec\">\n            <span class=\"f2sp__spec-copy\">\n              <span class=\"f2sp__spec-name\">内容退出</span>\n              <span class=\"f2sp__spec-token\">100 ms · curveAccelerateMax</span>\n            </span>\n            <svg class=\"f2sp__curve\" viewBox=\"0 0 96 36\" aria-hidden=\"true\" focusable=\"false\"><path class=\"f2sp__curve-base\" d=\"M2 34H94\"/><path class=\"f2sp__curve-line\" d=\"M2 34C84.8 30.8 94 27.6 94 2\"/></svg>\n          </li>\n        </ul>\n\n        <p class=\"f2sp__fineprint\">动效 token 参考 Fluent UI React v9；本配方为原创、非微软官方的交互演示。</p>\n      </section>\n    </div>\n  </div>\n  </div>\n</section>",
+      "params": [
+        {
+          "name": "--f2-accent",
+          "default": "#0078d4",
+          "desc": "强调色：选中短杠、开关开启色、状态点、桌面预览与头像渐变跟随；可点色板或用内联 style 修改。"
+        },
+        {
+          "name": "--f2-max-width",
+          "default": "900px",
+          "desc": "参考卡最大宽度；低于它时随容器流式收缩。"
+        },
+        {
+          "name": "data-f2sp-motion",
+          "default": "on",
+          "desc": "设为 off 时指示块、面板、色板、开关过渡全部即时完成，对应动画效果开关关闭。"
+        },
+        {
+          "name": "data-f2sp-translucency",
+          "default": "on",
+          "desc": "设为 off 时隐藏云母底纹、内容层改纯色底面并移除 backdrop-filter，对应透明效果开关关闭。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-f2sp] 即整张参考卡；设计为单页一个实例，复制多份时必须改所有 f2sp-* id 与 aria-controls / aria-labelledby。",
+        "脚本加载后自动初始化页面内所有实例，动态插入后可调用 window.Fluent2Settings.init()；动画效果与透明效果开关会同步根容器 data 属性。",
+        "主题色用注册的 @property --f2-accent 平滑过渡 250ms；色板蓝 / 紫 / 青 / 绿 / 玫红，键盘方向键与 Home / End 循环。",
+        "指示块 300ms 滑移；旧面板 100ms 退出后新面板 250ms 进入；连点用 token 取消旧计时器；ResizeObserver 只在当前 tab 的几何变化时重排。",
+        "示例身份“林夏 / 本地账户”为虚构数据；三个分区中的开关只影响组件自身状态，不写入系统设置、不联网。"
+      ],
+      "visual": {
+        "poster": "动效/设计参考/settings-ui-reference/preview/poster.png",
+        "storyboard": "动效/设计参考/settings-ui-reference/preview/storyboard.png",
+        "posterFrame": 1,
+        "frames": [
+          {
+            "label": "个人设置 · 默认",
+            "caption": "Windows 11 / Fluent 2 风格：云母侧栏、滑动选中指示块、主题色与设置内容。"
+          },
+          {
+            "label": "主题色：紫",
+            "caption": "点紫色色板：强调色与选中的指示块同步变为紫色。"
+          },
+          {
+            "label": "辅助功能页",
+            "caption": "点侧栏「辅助功能」：选中指示块滑到新项，右侧内容切换。"
+          },
+          {
+            "label": "关于页",
+            "caption": "点侧栏「关于」：新的设置分区与动效规格内容。"
+          }
+        ]
+      },
+      "a11y": "完整 tablist / tab / tabpanel 语义与 roving tabindex，←→↑↓ 循环、Home / End，焦点随选中移动。主题色为 radiogroup / radio，方向键循环，选中项 tabindex=0，键盘焦点用墨色外框。两个设置项为原生 button[role=switch]，aria-checked 同步；隐藏的 role=status 区域播报动画效果状态，并跟随系统 prefers-reduced-motion。装饰性预览、头像、图标、指示块均 aria-hidden；非活动面板用 hidden 移出 Tab 顺序。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时所有过渡压缩到 0.001ms、面板进退场动画禁用；脚本实时检测偏好并直接 settle。应用内关闭动画效果同样即时且取消挂起计时器；关闭透明效果只淡出云母底纹并移除 backdrop-filter。",
+      "source": "原创 Fluent 2 风格设置界面参考，非微软官方 Windows 设置应用，未复制其源码、壁纸或图标；时长与缓动参考 Fluent UI React v9 motion tokens 与 Fluent 2 Design。示例身份与数据均为虚构。"
+    },
+    {
+      "id": "music-equalizer",
+      "name": "均衡器律动",
+      "category": "music",
+      "categoryLabel": "音乐播放器",
+      "folder": "动效/音乐播放器/music-equalizer",
+      "readme": "动效/音乐播放器/music-equalizer/README.md",
+      "style": null,
+      "script": null,
+      "hint": "播放时轻跳，暂停时归位",
+      "size": "sm",
+      "summary": "四根小柱各自呼吸,安静地告诉眼睛「此刻正在播放」。",
+      "bestFor": [
+        "播放器中的播放指示",
+        "歌单里正在播放的那一行",
+        "声音类产品的状态装饰"
+      ],
+      "tags": [
+        "音乐",
+        "music",
+        "equalizer",
+        "均衡器",
+        "EQ",
+        "播放中",
+        "音频"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/music-equalizer.html",
+      "preview": "index.html#music-equalizer",
+      "html": "<span class=\"ml-equalizer\" role=\"img\" aria-label=\"音频均衡器\" data-ml-playing=\"true\">\n  <i></i><i></i><i></i><i></i>\n</span>",
+      "params": [
+        {
+          "name": "--ml-eq-height",
+          "default": "24px",
+          "desc": "整体高度。"
+        },
+        {
+          "name": "--ml-eq-bar-width",
+          "default": "4px",
+          "desc": "单柱宽度。"
+        },
+        {
+          "name": "--ml-eq-color",
+          "default": "var(--ml-color-primary)",
+          "desc": "柱体颜色。"
+        }
+      ],
+      "extras": [
+        "纯 CSS。把 data-ml-playing 改成 \"false\" 即可暂停并收回低柱。",
+        "在 .ml-player 里不需要自己的 data-ml-playing,父级播放状态会自动控制。"
+      ],
+      "visual": {
+        "poster": "动效/音乐播放器/music-equalizer/preview/poster.png",
+        "storyboard": "动效/音乐播放器/music-equalizer/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "均衡器 · 第一拍",
+            "caption": "四根小柱各自呼吸。"
+          },
+          {
+            "label": "均衡器 · 第二拍",
+            "caption": "柱高错开，暗示正在播放。"
+          },
+          {
+            "label": "均衡器 · 第三拍",
+            "caption": "继续律动。"
+          }
+        ]
+      },
+      "a11y": "独立使用时 role=\"img\" + aria-label;装饰性场景请把 aria-label 去掉并加 aria-hidden=\"true\"。",
+      "reducedMotion": "静止为高低错落的几根柱,不循环跳动;暂停时更低。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "music-player",
+      "name": "迷你音乐播放器",
+      "category": "music",
+      "categoryLabel": "音乐播放器",
+      "folder": "动效/音乐播放器/music-player",
+      "readme": "动效/音乐播放器/music-player/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点播放，让整张卡片醒来",
+      "size": "lg",
+      "summary": "把黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放,它们一起醒来。",
+      "bestFor": [
+        "完整展示一组音乐播放器动效",
+        "音乐 App、播客、电台的「正在播放」卡片",
+        "作为组合其他单件的参考样板"
+      ],
+      "tags": [
+        "音乐",
+        "music",
+        "player",
+        "播放器",
+        "迷你播放器",
+        "正在播放",
+        "now playing",
+        "进度条"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/music-player.html",
+      "preview": "index.html#music-player",
+      "html": "<section class=\"ml-player\" data-ml-player data-ml-playing=\"false\" data-ml-duration=\"42\" data-ml-progress=\"0\" aria-label=\"音乐播放器动效示例\">\n  <div class=\"ml-player__art\">\n    <div class=\"ml-vinyl\" role=\"img\" aria-label=\"黑胶唱片\">\n      <span class=\"ml-vinyl__disc\"><span class=\"ml-vinyl__label\"></span></span>\n      <span class=\"ml-vinyl__arm\"></span>\n    </div>\n  </div>\n  <div class=\"ml-player__main\">\n    <div class=\"ml-player__head\">\n      <span class=\"ml-player__eyebrow\">NOW PLAYING · 01</span>\n      <span class=\"ml-equalizer\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span>\n    </div>\n    <h3 class=\"ml-player__title\">霓虹潮汐</h3>\n    <p class=\"ml-player__artist\">Lumen Club · 夜间电台</p>\n    <div class=\"ml-player__progress\" data-ml-player-progress role=\"progressbar\" aria-label=\"播放进度\" aria-valuemin=\"0\" aria-valuemax=\"42\" aria-valuenow=\"0\">\n      <div class=\"ml-player__track\"><span class=\"ml-player__fill\"></span></div>\n      <div class=\"ml-player__times\"><span data-ml-player-current>0:00</span><span data-ml-player-duration>0:42</span></div>\n    </div>\n    <div class=\"ml-player__controls\">\n      <button class=\"ml-playpause ml-player__toggle\" type=\"button\" data-ml-player-toggle aria-pressed=\"false\" aria-label=\"播放\" data-ml-label-play=\"播放\" data-ml-label-pause=\"暂停\">\n      <span class=\"ml-playpause__glyph\" aria-hidden=\"true\">\n        <span class=\"ml-playpause__play\"></span>\n        <span class=\"ml-playpause__bars\"><i></i><i></i></span>\n      </span>\n      </button>\n      <button class=\"ml-like\" type=\"button\" aria-pressed=\"false\" aria-label=\"喜欢这首歌\" data-ml-like>\n      <span class=\"ml-like__icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\"><path d=\"M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z\"></path></svg>\n      </span>\n      <span class=\"ml-like__count\" data-ml-like-count>128</span>\n      </button>\n    </div>\n  </div>\n</section>",
+      "params": [
+        {
+          "name": "data-ml-duration",
+          "default": "42",
+          "desc": "模拟进度条总时长(秒)。"
+        },
+        {
+          "name": "data-ml-progress",
+          "default": "0",
+          "desc": "模拟进度初始位置(秒)。"
+        },
+        {
+          "name": "--ml-player-fill",
+          "default": "0%",
+          "desc": "由脚本写入的进度填充比例。"
+        }
+      ],
+      "extras": [
+        "点击播放键后,根节点 data-ml-playing 变为 true,唱片旋转、均衡器跳动、进度与时间前进。",
+        "当前是视觉演示用的模拟时间线;接入真实音频时,在 audio 的 play/pause/timeupdate 事件里同步 data-ml-playing 与 --ml-player-fill 即可。",
+        "按钮和进度条的可访问名称、aria-pressed、aria-valuenow 由脚本同步。"
+      ],
+      "visual": {
+        "poster": "动效/音乐播放器/music-player/preview/poster.png",
+        "storyboard": "动效/音乐播放器/music-player/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "静息",
+            "caption": "黑胶停着，均衡器静止，进度 0:00。"
+          },
+          {
+            "label": "播放中",
+            "caption": "点播放：黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。"
+          },
+          {
+            "label": "进度前进",
+            "caption": "时间与进度条继续推进。"
+          },
+          {
+            "label": "喜欢这首歌",
+            "caption": "点爱心：填色回弹，喜欢计数 +1。"
+          }
+        ]
+      },
+      "a11y": "播放键 label 随状态切换;进度条 role=\"progressbar\" 的 aria-valuenow 每秒更新;喜欢按钮自带 aria-pressed。",
+      "reducedMotion": "唱片、均衡器与图标不做循环或弹簧动画;进度条仍按时间更新但不带流光。",
+      "source": "原创组合;组件本身(均衡器、唱片、按钮)都在本库内可单独复用。"
+    },
+    {
+      "id": "music-playpause",
+      "name": "播放 / 暂停切换",
+      "category": "music",
+      "categoryLabel": "音乐播放器",
+      "folder": "动效/音乐播放器/music-playpause",
+      "readme": "动效/音乐播放器/music-playpause/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点一下切换",
+      "size": "sm",
+      "summary": "播放三角与暂停双柱在弹簧里交替位置,大小和角度一起呼吸,一次点击就有回应。",
+      "bestFor": [
+        "音频、视频播放器的播放键",
+        "语音消息、播客控制条",
+        "任何播放/暂停切换按钮"
+      ],
+      "tags": [
+        "音乐",
+        "music",
+        "play",
+        "pause",
+        "播放",
+        "暂停",
+        "button",
+        "toggle"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/music-playpause.html",
+      "preview": "index.html#music-playpause",
+      "html": "<button class=\"ml-playpause\" type=\"button\" aria-pressed=\"false\" aria-label=\"播放\" data-ml-player-toggle data-ml-label-play=\"播放\" data-ml-label-pause=\"暂停\">\n  <span class=\"ml-playpause__glyph\" aria-hidden=\"true\">\n        <span class=\"ml-playpause__play\"></span>\n        <span class=\"ml-playpause__bars\"><i></i><i></i></span>\n      </span>\n</button>",
+      "params": [
+        {
+          "name": "--ml-playpause-size",
+          "default": "56px",
+          "desc": "按钮直径。"
+        },
+        {
+          "name": "--ml-playpause-bg",
+          "default": "var(--ml-color-primary)",
+          "desc": "按钮底色。"
+        },
+        {
+          "name": "--ml-playpause-fg",
+          "default": "var(--ml-color-on-primary)",
+          "desc": "图标颜色。"
+        }
+      ],
+      "extras": [
+        "单独使用时点击会切换自己的 aria-pressed、图标和 aria-label。",
+        "放进 [data-ml-player] 容器后,点击会切换播放器的 data-ml-playing,并同步所有播放键。"
+      ],
+      "visual": {
+        "poster": "动效/音乐播放器/music-playpause/preview/poster.png",
+        "storyboard": "动效/音乐播放器/music-playpause/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "播放 · 默认",
+            "caption": "三角播放图标与「播放」标签。"
+          },
+          {
+            "label": "已切换为暂停",
+            "caption": "点击：三角与双柱在弹簧里交替，标签变为「暂停」。"
+          },
+          {
+            "label": "再切回播放",
+            "caption": "再点一下回到播放。"
+          }
+        ]
+      },
+      "a11y": "原生 button + aria-pressed;data-ml-label-play / data-ml-label-pause 让 aria-label 在「播放」「暂停」间切换。",
+      "reducedMotion": "图标瞬切,不做旋转与缩放过渡。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "music-vinyl",
+      "name": "黑胶唱片",
+      "category": "music",
+      "categoryLabel": "音乐播放器",
+      "folder": "动效/音乐播放器/music-vinyl",
+      "readme": "动效/音乐播放器/music-vinyl/README.md",
+      "style": null,
+      "script": null,
+      "hint": "播放时旋转，暂停时停住",
+      "size": "sm",
+      "summary": "唱片匀速旋转,唱臂在播放时轻轻落到盘面,暂停时留在一个自然的半途。",
+      "bestFor": [
+        "音乐播放器的封面区",
+        "播客、电台类产品",
+        "唱片、专辑主题的活动页面"
+      ],
+      "tags": [
+        "音乐",
+        "music",
+        "vinyl",
+        "黑胶",
+        "唱片",
+        "专辑",
+        "旋转",
+        "唱臂"
+      ],
+      "needsJs": false,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/music-vinyl.html",
+      "preview": "index.html#music-vinyl",
+      "html": "<div class=\"ml-vinyl\" role=\"img\" aria-label=\"旋转的黑胶唱片\" data-ml-playing=\"true\">\n  <span class=\"ml-vinyl__disc\"><span class=\"ml-vinyl__label\"></span></span>\n  <span class=\"ml-vinyl__arm\"></span>\n</div>",
+      "params": [
+        {
+          "name": "--ml-vinyl-size",
+          "default": "180px",
+          "desc": "唱片直径。"
+        },
+        {
+          "name": "--ml-vinyl-duration",
+          "default": "16s",
+          "desc": "旋转一圈的时间。"
+        },
+        {
+          "name": "--ml-vinyl-label",
+          "default": "内置眩彩渐变",
+          "desc": "唱片中心的标签配色,可换成单色或渐变。"
+        },
+        {
+          "name": "--ml-vinyl-arm-rest / --ml-vinyl-arm-play",
+          "default": "-34deg / -8deg",
+          "desc": "唱臂停靠与播放角度。"
+        }
+      ],
+      "extras": [
+        "纯 CSS。data-ml-playing=\"true\" 时旋转并放下唱臂;改成 \"false\" 暂停。",
+        "在 .ml-player 里由父级 data-ml-playing 同步控制,无需自己的属性。",
+        "把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label。"
+      ],
+      "visual": {
+        "poster": "动效/音乐播放器/music-vinyl/preview/poster.png",
+        "storyboard": "动效/音乐播放器/music-vinyl/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "黑胶 · 第一拍",
+            "caption": "唱片在转，唱臂落在盘面。"
+          },
+          {
+            "label": "黑胶 · 第二拍",
+            "caption": "唱片标签与高光转过一个角度。"
+          },
+          {
+            "label": "黑胶 · 第三拍",
+            "caption": "继续匀速旋转。"
+          }
+        ]
+      },
+      "a11y": "独立使用时 role=\"img\" + aria-label;装饰性场景可改为 aria-hidden=\"true\"。",
+      "reducedMotion": "唱片不旋转,唱臂不做过渡。",
+      "source": "原创配方。"
+    },
+    {
+      "id": "fluent-theme-switch",
+      "name": "Fluent 明暗切换 · 云母过渡",
+      "category": "theme",
+      "categoryLabel": "主题",
+      "folder": "动效/主题/fluent-theme-switch",
+      "readme": "动效/主题/fluent-theme-switch/README.md",
+      "style": "动效/主题/fluent-theme-switch/style.css",
+      "script": "动效/主题/fluent-theme-switch/script.js",
+      "hint": "点右下角开关，昼夜交替",
+      "size": "md",
+      "summary": "整块昼夜场景就是按钮：点击后蓝粉白昼渐变为深蓝紫夜空，星点浮现、月牙轻落到位，右下角迷你开关同步滑到右侧；原创 Fluent 风格，非微软官方动画。",
+      "bestFor": [
+        "想用克制过渡替代主题闪切的 Web 应用",
+        "需要展示浅色 / 深色外观切换的演示或设置面板",
+        "想要独立自包含的 Fluent 2 风格主题切换组件"
+      ],
+      "tags": [
+        "主题",
+        "theme",
+        "theme switch",
+        "dark mode",
+        "light mode",
+        "深色模式",
+        "明暗切换",
+        "暗色",
+        "云母",
+        "Fluent 2",
+        "Fluent",
+        "微软",
+        "Windows 11",
+        "原创动画"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css",
+          "动效/主题/fluent-theme-switch/style.css"
+        ],
+        "js": [
+          "motion/motion.js",
+          "动效/主题/fluent-theme-switch/script.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/fluent-theme-switch.html",
+      "preview": "index.html#fluent-theme-switch",
+      "html": "<div class=\"ftheme\" data-ftheme data-mode=\"light\" data-ftheme-motion=\"on\" style=\"--ftheme-accent:#0078d4\">\n  <button class=\"ftheme__switch\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"深色模式\" data-ftheme-switch>\n    <span class=\"ftheme__scene ftheme__scene--day\" aria-hidden=\"true\"></span>\n    <span class=\"ftheme__scene ftheme__scene--night\" aria-hidden=\"true\">\n      <span class=\"ftheme__moon\"></span>\n      <span class=\"ftheme__stars\"></span>\n    </span>\n    <span class=\"ftheme__badge\" data-ftheme-badge aria-hidden=\"true\">浅色模式</span>\n    <span class=\"ftheme__track\" aria-hidden=\"true\"><span class=\"ftheme__thumb\"></span></span>\n  </button>\n</div>",
+      "params": [
+        {
+          "name": "--ftheme-accent",
+          "default": "#0078d4",
+          "desc": "开关开启时的强调色。"
+        },
+        {
+          "name": "--ftheme-max-width",
+          "default": "460px",
+          "desc": "卡片最大宽度；更窄时随容器收缩，≤380px 进入紧凑排版。"
+        },
+        {
+          "name": "--ftheme-duration",
+          "default": "320ms",
+          "desc": "整卡夜色遮罩、夜幕、月牙、文字与边框的过渡时长。"
+        },
+        {
+          "name": "--ftheme-switch-duration",
+          "default": "200ms",
+          "desc": "开关 thumb 位移与轨道颜色时长。"
+        },
+        {
+          "name": "data-ftheme-motion",
+          "default": "on",
+          "desc": "设为 off 时所有过渡立即完成。"
+        }
+      ],
+      "extras": [
+        "根容器 [data-ftheme]；aria-checked 是唯一状态源，脚本据此同步 data-mode（light/dark）与预览角标；无固定 id，可同页多实例。",
+        "组件只切换自身卡片的明暗，不改 html 的 data-theme，也不影响宿主其他区域；接入真实站点时请在自己的状态回调里同步全局主题。",
+        "原创动画声明：公开 Fluent 2 文档与 Windows 11 常规行为中没有可核实的官方深色切换过渡；本组件为原创 Fluent 风格实现，不是微软官方动画或复刻。",
+        "静态初始化后自动运行所有实例，动态插入可调用 window.FluentThemeSwitch.init()；深色模式颜色不依赖宿主 data-theme，由根容器 data-mode 控制。"
+      ],
+      "visual": {
+        "poster": "动效/主题/fluent-theme-switch/preview/poster.png",
+        "storyboard": "动效/主题/fluent-theme-switch/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "白昼 · 默认",
+            "caption": "蓝粉渐变的白昼场景，右下角开关在左侧。"
+          },
+          {
+            "label": "点击后",
+            "caption": "开关拨向右侧；天空从蓝粉过渡到深蓝紫，星点出现。"
+          },
+          {
+            "label": "再点回到白昼",
+            "caption": "渐变反向，月牙退场、白昼重现。"
+          }
+        ]
+      },
+      "a11y": "开关是原生 button[role=switch] 并带 aria-label=\"深色模式\"，aria-checked 实时同步；Enter / Space 原生触发；预览、花瓣、星月、角标整体 aria-hidden；2px 强调色焦点外框（开关有独立 44×36 点击框）；昼夜文字均使用高对比中性色并通过 320ms 颜色过渡衔接。",
+      "reducedMotion": "prefers-reduced-motion: reduce 时所有颜色、透明度与位移过渡都压缩到 0.001ms，夜色与白昼直接切换、月牙即现，状态与角标仍正确；根容器 data-ftheme-motion=\"off\" 同样即时。",
+      "source": "原创 Fluent 2 风格明暗切换动画，非微软官方，未复制 Fluent UI / Windows 源码；公开 Fluent 2 文档未见官方深色切换过渡规范。320ms 为配方自选，200ms/150ms 与曲线参考 Fluent UI React v9 motion tokens 与 Fluent 2 Design。"
+    },
+    {
+      "id": "theme-toggle",
+      "name": "明暗主题 · 圆形揭示",
+      "category": "theme",
+      "categoryLabel": "主题",
+      "folder": "动效/主题/theme-toggle",
+      "readme": "动效/主题/theme-toggle/README.md",
+      "style": null,
+      "script": null,
+      "hint": "点一下，让整个页面换季",
+      "size": "lg",
+      "summary": "太阳与月亮在按钮里弹簧交替;整个页面从点击位置圆形揭开新主题,像拉开一扇窗。",
+      "bestFor": [
+        "站点或应用的深色/浅色切换",
+        "设置页的主题开关",
+        "想给换肤一点仪式感的场景"
+      ],
+      "tags": [
+        "主题",
+        "theme",
+        "dark",
+        "light",
+        "暗色",
+        "深色",
+        "浅色",
+        "明暗",
+        "view-transition",
+        "圆形揭示",
+        "toggle"
+      ],
+      "needsJs": true,
+      "dependencies": {
+        "css": [
+          "motion/tokens.css",
+          "motion/motion.css"
+        ],
+        "js": [
+          "motion/motion.js"
+        ],
+        "note": "motion/tokens.css 会自动 @import 同目录的 spring-tokens.css。"
+      },
+      "snippet": "snippets/theme-toggle.html",
+      "preview": "index.html#theme-toggle",
+      "html": "<button class=\"ml-theme-toggle\" type=\"button\" data-ml-theme-toggle aria-pressed=\"false\" aria-label=\"切换深浅色主题\">\n    <svg class=\"ml-theme-toggle__icon ml-theme-toggle__icon--sun\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n      <circle cx=\"12\" cy=\"12\" r=\"4.3\"></circle>\n      <g class=\"ml-theme-toggle__rays\">\n        <path d=\"M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6\"></path>\n      </g>\n    </svg>\n    <svg class=\"ml-theme-toggle__icon ml-theme-toggle__icon--moon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n      <path d=\"M20.3 14.4A8.6 8.6 0 0 1 9.6 3.7a8.6 8.6 0 1 0 10.7 10.7Z\"></path>\n    </svg>\n</button>",
+      "params": [
+        {
+          "name": "--ml-theme-toggle-size",
+          "default": "46px",
+          "desc": "按钮直径。"
+        },
+        {
+          "name": "--ml-ease-emphasized",
+          "default": "cubic-bezier(0.2, 0, 0, 1)",
+          "desc": "圆形揭示的缓动。"
+        }
+      ],
+      "extras": [
+        "点击后脚本把 <html> 的 data-theme 设成 dark 或 light;请用 [data-theme=\"dark\"] 定义你的暗色变量,本库默认调色板已内置一套。",
+        "想记住用户选择:在任意一个开关上加 data-ml-theme-persist;脚本会读写 localStorage 的 ml-theme 键。",
+        "圆形揭示使用 View Transitions API;不支持或 prefers-reduced-motion 时直接切换主题。"
+      ],
+      "visual": {
+        "poster": "动效/主题/theme-toggle/preview/poster.png",
+        "storyboard": "动效/主题/theme-toggle/preview/storyboard.png",
+        "posterFrame": 2,
+        "frames": [
+          {
+            "label": "浅色 · 默认",
+            "caption": "太阳图标、浅色页面。"
+          },
+          {
+            "label": "切到深色",
+            "caption": "点击后从按钮位置圆形揭示出深色主题；月亮接替太阳。"
+          },
+          {
+            "label": "切回浅色",
+            "caption": "再点一下，圆形揭示反向收回浅色主题。"
+          }
+        ]
+      },
+      "a11y": "aria-pressed 随主题同步;aria-label 使用静态的「切换深浅色主题」;日月图标 aria-hidden。",
+      "reducedMotion": "跳过 View Transition 与旋转缩放,直接切换主题和图标。",
+      "source": "原创配方;View Transitions API 圆形揭示为通用 Web 技术,Material 3 的 easing token 用于曲线。"
+    }
+  ]
+}

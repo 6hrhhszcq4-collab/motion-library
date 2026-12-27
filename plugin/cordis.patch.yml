@@ -1,0 +1,12 @@
+# 动效库 · DeepSeek Harness 插件
+# 宿主入口 index.js 注册：
+#   - 三个 Agent 工具：motion_search / motion_get / motion_add
+#   - 只读数据路由 /api/motion-library/data（侧边栏画廊）
+#   - motion-library 技能
+# 客户端入口 client.js 注册左侧「动效库」入口（order 30，代码评审与演示文稿之间）
+# 和同名 main 面板。libraryRoot 用相对插件目录的路径：这里插件位于仓库的 plugin/，动效库就是仓库根目录。
+- insert:
+    - id: motion-library
+      name: 'dsh-motion-library'
+      config:
+        libraryRoot: '..'

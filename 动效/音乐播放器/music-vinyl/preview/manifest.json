@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:38.455Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 252
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1118
+  },
+  "frames": [
+    {
+      "label": "黑胶 · 第一拍",
+      "caption": "唱片在转，唱臂落在盘面。"
+    },
+    {
+      "label": "黑胶 · 第二拍",
+      "caption": "唱片标签与高光转过一个角度。"
+    },
+    {
+      "label": "黑胶 · 第三拍",
+      "caption": "继续匀速旋转。"
+    }
+  ]
+}

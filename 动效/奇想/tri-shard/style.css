@@ -1,0 +1,189 @@
+/* 奇想 · 三角裂幕 / tri-shard */
+
+.ml-tri {
+  position: relative;
+  width: 100%;
+  color: var(--ml-color-ink);
+  font-family: var(--ml-font-sans);
+}
+
+.ml-tri__stage {
+  position: relative;
+  width: 100%;
+  height: var(--ml-tri-height, clamp(235px, 27vw, 300px));
+  overflow: hidden;
+  border-radius: var(--ml-tri-radius, 22px);
+  background: #090b19;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 22px 50px -30px rgba(7, 10, 40, 0.75);
+}
+
+.ml-tri__content {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 26px 28px 62px;
+  background:
+    radial-gradient(ellipse 55% 80% at 88% 0%, var(--ml-color-primary-soft), transparent 62%),
+    radial-gradient(ellipse 50% 80% at 0% 100%, var(--ml-color-accent-soft), transparent 62%),
+    var(--ml-color-bg);
+}
+
+.ml-tri__eyebrow {
+  margin: 0;
+  color: var(--ml-color-primary);
+  font-family: var(--ml-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+}
+
+.ml-tri__title {
+  margin: 0;
+  font-family: var(--ml-font-display);
+  font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+  font-weight: 790;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.ml-tri__lead {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--ml-color-ink-2);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ml-tri__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 140% at 26% 14%, #272b66 0%, #111431 48%, #090b19 100%);
+}
+
+.ml-tri__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ml-tri__controls {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ml-tri__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(10, 12, 26, 0.62);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform var(--ml-spring-expressive-fast-spatial-duration) var(--ml-spring-expressive-fast-spatial-ease),
+    background-color 180ms var(--ml-ease-standard);
+}
+
+.ml-tri__btn:hover {
+  background: rgba(16, 19, 42, 0.88);
+  transform: translateY(-1px);
+}
+
+.ml-tri__btn:active {
+  transform: scale(0.95);
+}
+
+.ml-tri__btn:focus-visible {
+  outline: 2px solid #ffd28c;
+  outline-offset: 2px;
+}
+
+.ml-tri__btn--ghost {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(10, 12, 26, 0.42);
+}
+
+.ml-tri__btn--ghost:hover {
+  background: rgba(10, 12, 26, 0.72);
+}
+
+/* 全屏拉开时临时挂在 body 上的遮罩 */
+.ml-tri-lock {
+  overflow: hidden;
+}
+
+.ml-tri-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  overflow: hidden;
+}
+
+.ml-tri-veil__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 140% at 26% 14%, #272b66 0%, #111431 48%, #090b19 100%);
+}
+
+.ml-tri-veil__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 600px) {
+  .ml-tri__stage {
+    height: var(--ml-tri-height-mobile, 265px);
+  }
+
+  .ml-tri__content {
+    padding: 22px 20px 66px;
+  }
+
+  .ml-tri__lead {
+    max-width: 30ch;
+    font-size: 12px;
+  }
+
+  .ml-tri__title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-tri__btn {
+    transition-duration: 1ms !important;
+  }
+}

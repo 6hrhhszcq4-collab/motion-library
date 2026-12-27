@@ -1,0 +1,53 @@
+{
+  "name": "黑胶唱片",
+  "summary": "唱片匀速旋转,唱臂在播放时轻轻落到盘面,暂停时留在一个自然的半途。",
+  "size": "sm",
+  "order": 2,
+  "hint": "播放时旋转，暂停时停住",
+  "bestFor": [
+    "音乐播放器的封面区",
+    "播客、电台类产品",
+    "唱片、专辑主题的活动页面"
+  ],
+  "tags": [
+    "音乐",
+    "music",
+    "vinyl",
+    "黑胶",
+    "唱片",
+    "专辑",
+    "旋转",
+    "唱臂"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-vinyl-size",
+      "default": "180px",
+      "desc": "唱片直径。"
+    },
+    {
+      "name": "--ml-vinyl-duration",
+      "default": "16s",
+      "desc": "旋转一圈的时间。"
+    },
+    {
+      "name": "--ml-vinyl-label",
+      "default": "内置眩彩渐变",
+      "desc": "唱片中心的标签配色,可换成单色或渐变。"
+    },
+    {
+      "name": "--ml-vinyl-arm-rest / --ml-vinyl-arm-play",
+      "default": "-34deg / -8deg",
+      "desc": "唱臂停靠与播放角度。"
+    }
+  ],
+  "extras": [
+    "纯 CSS。data-ml-playing=\"true\" 时旋转并放下唱臂;改成 \"false\" 暂停。",
+    "在 .ml-player 里由父级 data-ml-playing 同步控制,无需自己的属性。",
+    "把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label。"
+  ],
+  "a11y": "独立使用时 role=\"img\" + aria-label;装饰性场景可改为 aria-hidden=\"true\"。",
+  "reduced": "唱片不旋转,唱臂不做过渡。",
+  "source": "原创配方。"
+}

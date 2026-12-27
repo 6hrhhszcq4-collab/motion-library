@@ -1,0 +1,51 @@
+{
+  "name": "Fluent 滑块 · 界面缩放",
+  "summary": "一个 Fluent 2 风格的滑块：强调色进度条随原生 range 拖动实时填充，thumb 在悬停与拖动时放大并浮出一圈柔光，数值输出同步更新。",
+  "size": "md",
+  "order": 2,
+  "hint": "拖动滑块，或按 ← →",
+  "bestFor": [
+    "界面缩放、音量、亮度等连续数值设置",
+    "需要原生 range 可访问性与 Fluent 2 风格进度的滑块"
+  ],
+  "tags": [
+    "表单",
+    "滑块",
+    "slider",
+    "range",
+    "拖动",
+    "progress",
+    "界面缩放",
+    "音量",
+    "Fluent 2",
+    "Fluent",
+    "Windows 11",
+    "输入"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--fsl-accent",
+      "default": "#0078d4",
+      "desc": "进度段、thumb 环与焦点外框的强调色。"
+    },
+    {
+      "name": "--fsl-width",
+      "default": "300px",
+      "desc": "滑块整体最大宽度。"
+    },
+    {
+      "name": "--fsl-value",
+      "default": "50%",
+      "desc": "由脚本根据当前值写入的进度百分比（0–100%），一般不用手改。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-fsl]；无需 id 与关联 for，同页可多个实例；动态插入可调用 window.FluentSlider.init()。",
+    "原生 input[type=range]：拖动、点击轨道、←→↑↓、Home / End 全部原生可用；input 事件只负责同步 --fsl-value 与右上角百分比输出。",
+    "Windows 11 / Fluent 2 风格：4px 圆角轨道，18px 强调色环 thumb；悬停 scale 1.12 并浮出 5px 柔光，拖动时 scale 1.22 与 7px 柔光。"
+  ],
+  "a11y": "原生 input[type=range]，aria-label=\"界面缩放\"，min 75 / max 175 / step 5 / value 125；键盘方向键、PageUp / PageDown、Home / End 均为浏览器原生行为；可见的标签与值由 aria-hidden 避免重复，读屏直接从 range 获得名称与当前值；2px 强调色 focus-visible 外框；无跳焦或自定义拖拽劫持。",
+  "reduced": "prefers-reduced-motion: reduce 时 thumb 的放大与柔光过渡压缩为即时，拖动与数值同步不受影响。",
+  "source": "原创 Fluent 2 / Windows 11 风格滑块，非微软官方；4px 轨道、强调色环 thumb、悬停与拖动放大节奏参考 Fluent UI React v9 Slider 与 Windows 11 控件观感，时长取自 durationFast 150ms 与 durationNormal 180ms。"
+}

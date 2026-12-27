@@ -1,0 +1,33 @@
+{
+  "name": "点赞按钮",
+  "summary": "心心填色、轻轻回弹,再扩散一圈细环;计数自动 +1 / -1,取消时也收得干净。",
+  "size": "sm",
+  "order": 3,
+  "hint": "点一下喜欢",
+  "bestFor": [
+    "内容点赞、收藏",
+    "音乐播放器里的「喜欢」",
+    "需要即时情绪反馈的开关"
+  ],
+  "tags": [
+    "按钮",
+    "button",
+    "like",
+    "点赞",
+    "喜欢",
+    "heart",
+    "收藏",
+    "toggle"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ml-like-color",
+      "default": "var(--ml-like-color)",
+      "desc": "已喜欢状态的颜色。"
+    }
+  ],
+  "a11y": "aria-pressed 表达开关状态;aria-label=\"喜欢\";数字来自可见文本,自动递增/递减。可在按钮文案里提供具体对象名。",
+  "reduced": "不播放回弹与圆环,只切换填充色、aria-pressed 和计数。",
+  "source": "原创配方。"
+}

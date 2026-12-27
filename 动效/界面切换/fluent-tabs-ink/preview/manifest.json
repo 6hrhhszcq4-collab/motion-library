@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:09.587Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 290
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 980
+  },
+  "frames": [
+    {
+      "label": "概览 · 默认",
+      "caption": "短墨条位于「概览」下方。"
+    },
+    {
+      "label": "切换中",
+      "caption": "点「活动」：墨条开始滑向新标签，旧面板快退。"
+    },
+    {
+      "label": "活动标签",
+      "caption": "墨条停在新位置，新面板内容淡入。"
+    },
+    {
+      "label": "文件标签",
+      "caption": "再点「文件」：墨条继续滑动。"
+    }
+  ]
+}

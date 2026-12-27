@@ -1,0 +1,52 @@
+{
+  "name": "Fluent 文本框 · 浮动标签",
+  "summary": "一个 Fluent 2 风格单行文本框：聚焦时标签上浮，底部强调色线从中心展开；有内容时淡入清除按钮，删除时线收回、标签落回。",
+  "size": "md",
+  "order": 1,
+  "hint": "点输入框并输入文字",
+  "bestFor": [
+    "登录、设置、邀请等单行输入框",
+    "需要浮动标签与聚焦强调线的 Fluent 2 风格表单控件"
+  ],
+  "tags": [
+    "表单",
+    "输入",
+    "文本框",
+    "textbox",
+    "text field",
+    "input",
+    "浮动标签",
+    "floating label",
+    "清除",
+    "Fluent 2",
+    "Fluent",
+    "Windows 11",
+    "聚焦"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ftb-accent",
+      "default": "#0078d4",
+      "desc": "聚焦时强调线、浮动标签与光标的强调色。"
+    },
+    {
+      "name": "--ftb-width",
+      "default": "280px",
+      "desc": "文本框最大宽度。"
+    },
+    {
+      "name": "--ftb-duration",
+      "default": "180ms",
+      "desc": "标签上浮、下划线与清除按钮的出现时长。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-ftb]；有内容时 data-filled=true，清除按钮显示并可 Tab 聚焦；动态插入可调用 window.FluentTextbox.init()。",
+    "聚焦时标签上浮 + 底部 2px 强调线从中心 scaleX(0→1) 展开；有内容时清除按钮以 scale(.6→1) 淡入。",
+    "多个实例时需修改 label 的 for 与 input 的 id（示例 ftb-input）保持唯一；输入事件使用委托，不依赖固定 id。"
+  ],
+  "a11y": "原生 input + 可见 label（for/id 绑定），聚焦时标签上浮且变强调色，下划线扩展作为清晰焦点指示；清除按钮是原生 button、aria-label=\"清除输入\"，空值时 tabindex=-1 且不可点，有值时进入 Tab 顺序；清除后输入框重新获得焦点；装饰性下划线与图标 aria-hidden。",
+  "reduced": "prefers-reduced-motion: reduce 时标签上浮、下划线展开与清除按钮的过渡即时完成，功能与焦点行为不变。",
+  "source": "原创 Fluent 2 风格单行文本框，非微软官方；浮动标签、聚焦强调线与清除按钮的动效节奏参考 Fluent 2 表单控件与 Fluent UI React v9 motion tokens（durationFast–Normal，curveDecelerateMax/Mid）。"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "环形加载",
+  "summary": "Material 3 风格的不确定进度环:整体旋转,弧线同时伸缩,像一次平稳的呼吸。",
+  "size": "sm",
+  "order": 1,
+  "bestFor": [
+    "页面、卡片的短时加载",
+    "按钮内加载状态",
+    "不确定何时结束的等待"
+  ],
+  "tags": [
+    "加载",
+    "loading",
+    "spinner",
+    "转圈",
+    "进度环",
+    "等待"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-spinner-size",
+      "default": "44px",
+      "desc": "整体直径。"
+    },
+    {
+      "name": "--ml-spinner-width",
+      "default": "4",
+      "desc": "SVG 描边宽度。"
+    },
+    {
+      "name": "--ml-spinner-color",
+      "default": "var(--ml-color-primary)",
+      "desc": "圆环颜色。"
+    },
+    {
+      "name": "--ml-spinner-duration",
+      "default": "1.4s",
+      "desc": "旋转一圈与弧线伸缩的周期。"
+    }
+  ],
+  "a11y": "SVG 带 role=\"progressbar\" 与 aria-label=\"加载中\";请按场景换成更具体的文案。",
+  "reduced": "停止旋转,弧线改为 2.4s 的明暗呼吸,加载状态仍然可见。",
+  "source": "原创实现,样式参考 Material 3 CircularProgressIndicator 的旋转 + 伸缩结构。"
+}

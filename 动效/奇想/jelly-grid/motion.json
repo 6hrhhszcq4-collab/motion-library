@@ -1,0 +1,40 @@
+{
+  "name": "果冻方格",
+  "summary": "一块彩色软糖方格。指针滑过时，附近的格子会被吸过去、鼓起、轻轻旋转；按一下，一圈波浪从落点弹开。",
+  "size": "md",
+  "order": 3,
+  "hint": "把鼠标移上去；按一下，会弹一圈波浪",
+  "bestFor": [
+    "作品集、工作室首页的交互背景",
+    "404 / 空状态，让人愿意多停两秒",
+    "产品发布页上的「摸一下」彩蛋"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "果冻",
+    "jelly",
+    "方格",
+    "grid",
+    "指针",
+    "pointer",
+    "交互",
+    "弹跳",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-jelly-c1", "default": "var(--ml-color-primary)", "desc": "蓝色系格子。" },
+    { "name": "--ml-jelly-c2", "default": "var(--ml-color-accent)", "desc": "橙色系格子。" },
+    { "name": "--ml-jelly-c3", "default": "#ffd06b", "desc": "黄色系格子。" },
+    { "name": "--ml-jelly-c4", "default": "var(--ml-color-mint)", "desc": "绿色系格子。" }
+  ],
+  "extras": [
+    "data-cols / data-rows 控制网格尺寸（默认 9 × 5），格子由脚本生成，不需要手写 45 个元素。",
+    "指针移动用 requestAnimationFrame 合并；transform 使用 --ml-spring-expressive-fast-spatial-* 的弹簧回弹。",
+    "触摸屏上按一下同样会弹起波浪；简单点击不会产生任何业务副作用。"
+  ],
+  "a11y": "容器 role=\"img\" + aria-label 描述这块方格的交互；纯装饰性的格子本身 aria-hidden，不进入 Tab 顺序，也不会劫持键盘。",
+  "reduced": "所有指针跟随与波浪动画停用，只留下一张静止的彩色方格图。",
+  "source": "原创配方；DOM 网格 + CSS transform + 指针对应的 rAF 合并。"
+}

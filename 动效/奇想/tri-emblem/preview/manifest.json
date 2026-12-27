@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:53.722Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 395,
+    "height": 269
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1118
+  },
+  "frames": [
+    {
+      "label": "徽记循环 · 第一拍",
+      "caption": "36 个小三角在飞回、拼合、呼吸、散开之间循环（3 秒一轮）；这是循环中的一帧。"
+    },
+    {
+      "label": "徽记循环 · 第二拍",
+      "caption": "观察碎片的位置与整体三角徽记的大小变化。"
+    },
+    {
+      "label": "徽记循环 · 第三拍",
+      "caption": "呼吸时徽记整体有节奏地放大缩小；散开时碎片向四周离开。"
+    },
+    {
+      "label": "徽记循环 · 第四拍",
+      "caption": "然后再次飞回拼合。它是一个不太安静的加载指示器。"
+    }
+  ]
+}

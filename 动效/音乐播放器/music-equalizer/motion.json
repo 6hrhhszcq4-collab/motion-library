@@ -1,0 +1,46 @@
+{
+  "name": "均衡器律动",
+  "summary": "四根小柱各自呼吸,安静地告诉眼睛「此刻正在播放」。",
+  "size": "sm",
+  "order": 1,
+  "hint": "播放时轻跳，暂停时归位",
+  "bestFor": [
+    "播放器中的播放指示",
+    "歌单里正在播放的那一行",
+    "声音类产品的状态装饰"
+  ],
+  "tags": [
+    "音乐",
+    "music",
+    "equalizer",
+    "均衡器",
+    "EQ",
+    "播放中",
+    "音频"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-eq-height",
+      "default": "24px",
+      "desc": "整体高度。"
+    },
+    {
+      "name": "--ml-eq-bar-width",
+      "default": "4px",
+      "desc": "单柱宽度。"
+    },
+    {
+      "name": "--ml-eq-color",
+      "default": "var(--ml-color-primary)",
+      "desc": "柱体颜色。"
+    }
+  ],
+  "extras": [
+    "纯 CSS。把 data-ml-playing 改成 \"false\" 即可暂停并收回低柱。",
+    "在 .ml-player 里不需要自己的 data-ml-playing,父级播放状态会自动控制。"
+  ],
+  "a11y": "独立使用时 role=\"img\" + aria-label;装饰性场景请把 aria-label 去掉并加 aria-hidden=\"true\"。",
+  "reduced": "静止为高低错落的几根柱,不循环跳动;暂停时更低。",
+  "source": "原创配方。"
+}

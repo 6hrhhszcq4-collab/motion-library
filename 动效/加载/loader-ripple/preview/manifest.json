@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:52.407Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1048
+  },
+  "frames": [
+    {
+      "label": "涟漪 · 第一拍",
+      "caption": "三圈同心圆从中心扩散。"
+    },
+    {
+      "label": "涟漪 · 第二拍",
+      "caption": "外圈变大、变淡。"
+    },
+    {
+      "label": "涟漪 · 第三拍",
+      "caption": "内圈接上，像声纳一样循环。"
+    }
+  ]
+}

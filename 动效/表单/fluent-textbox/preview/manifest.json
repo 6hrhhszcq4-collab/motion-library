@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:34.133Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "空 · 静息",
+      "caption": "标签停在输入框内，底线收起。"
+    },
+    {
+      "label": "聚焦",
+      "caption": "点输入框：标签上浮，强调色底线从中心展开。"
+    },
+    {
+      "label": "输入内容",
+      "caption": "输入邮箱后文字出现，右侧淡入清除按钮。"
+    },
+    {
+      "label": "清除",
+      "caption": "点清除：文字消失，清除按钮淡出，底线收回。"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+/* Fluent 文本框 · 浮动标签（fluent-textbox）— 单个输入控件，无外层托盘 */
+.ftb {
+  --ftb-accent: #0078d4;
+  --ftb-width: 280px;
+  --ftb-duration: 180ms;
+  --ftb-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ftb-ease-mid: cubic-bezier(0, 0, 0, 1);
+  --ftb-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --ftb-ink: #1b1b1b;
+  --ftb-ink-2: #565656;
+  --ftb-field: rgba(255, 255, 255, 0.8);
+  --ftb-line: rgba(0, 0, 0, 0.16);
+  --ftb-hover: rgba(0, 0, 0, 0.055);
+  --ftb-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: var(--ftb-width);
+  height: 48px;
+  margin: 0 auto;
+  color: var(--ftb-ink);
+  font-family: var(--ftb-font);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] .ftb,
+.ftb[data-theme="dark"] {
+  --ftb-ink: #f5f5f5;
+  --ftb-ink-2: #b8b9be;
+  --ftb-field: rgba(255, 255, 255, 0.065);
+  --ftb-line: rgba(255, 255, 255, 0.22);
+  --ftb-hover: rgba(255, 255, 255, 0.08);
+  --ftb-shadow: none;
+}
+.ftb, .ftb * { box-sizing: border-box; }
+.ftb__input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 19px 38px 5px 12px;
+  border: 1px solid var(--ftb-line);
+  border-bottom-color: transparent;
+  border-radius: 4px;
+  background: var(--ftb-field);
+  box-shadow: var(--ftb-shadow);
+  color: var(--ftb-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  caret-color: var(--ftb-accent);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 160ms var(--ftb-ease-mid), border-color 160ms var(--ftb-ease-mid);
+}
+.ftb__input:hover { border-color: color-mix(in srgb, var(--ftb-ink-2) 70%, transparent); border-bottom-color: transparent; }
+.ftb__input:focus { border-color: color-mix(in srgb, var(--ftb-accent) 42%, var(--ftb-line)); border-bottom-color: transparent; }
+.ftb__input::placeholder { color: transparent; }
+.ftb__label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  right: 38px;
+  color: var(--ftb-ink-2);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: top var(--ftb-duration) var(--ftb-ease), transform var(--ftb-duration) var(--ftb-ease), font-size var(--ftb-duration) var(--ftb-ease), color var(--ftb-duration) var(--ftb-ease-mid);
+}
+.ftb[data-filled="true"] .ftb__label,
+.ftb__input:focus + .ftb__label {
+  top: 7px;
+  transform: translateY(0);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.ftb__input:focus + .ftb__label { color: var(--ftb-accent); }
+.ftb__line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: var(--ftb-accent);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--ftb-duration) var(--ftb-ease);
+}
+.ftb__input:focus ~ .ftb__line { transform: scaleX(1); }
+.ftb__clear {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ftb-ink-2);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.6);
+  transition: opacity 160ms var(--ftb-ease-mid), transform 180ms var(--ftb-ease), background-color 150ms var(--ftb-ease-mid), color 150ms var(--ftb-ease-mid);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ftb[data-filled="true"] .ftb__clear { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+.ftb__clear svg { display: block; width: 14px; height: 14px; }
+.ftb__clear:hover { background: var(--ftb-hover); color: var(--ftb-ink); }
+.ftb__clear:active { transform: translateY(-50%) scale(0.88); }
+.ftb__clear:focus-visible { outline: 2px solid var(--ftb-accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .ftb, .ftb * { transition-duration: 0.001ms !important; }
+}

@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:28.820Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 405
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1142
+  },
+  "frames": [
+    {
+      "label": "初始 · 学务总览",
+      "caption": "摆锤整条线停在画面外，当前只显示暖色界面 A。"
+    },
+    {
+      "label": "摆入中 · 右→左",
+      "caption": "点击：一条长线从右上方顶边进入，圆锤挂在靠下处；线的左边仍是 A，右边已露出 B。"
+    },
+    {
+      "label": "扫过舞台中段",
+      "caption": "线继续向左：左侧保留原画面，右侧新画面继续扩大。"
+    },
+    {
+      "label": "摆出后 · 夜间实验场",
+      "caption": "线从左上方离开，B 完整显示；下一次点击会用同一条线从左往右摆回 A。"
+    }
+  ]
+}

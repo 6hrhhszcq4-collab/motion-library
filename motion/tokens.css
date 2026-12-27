@@ -1,0 +1,97 @@
+/* 动效库 · 设计 token
+ * 1. 弹簧 token 由 tools/generate-tokens.mjs 生成到 spring-tokens.css。
+ * 2. 缓动/时长原始值来自 Material Web v0_192,见 tokens/material-easing-duration.json。
+ * 3. 颜色是动效库自带的默认调色板,可按需在 :root 或组件上覆盖。
+ */
+@import url("./spring-tokens.css");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Material 3 曲线动效: easing ---- */
+  --ml-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ml-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ml-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ml-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ml-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --ml-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ml-ease-legacy: cubic-bezier(0.4, 0, 0.2, 1);
+  --ml-ease-legacy-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ml-ease-legacy-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ml-ease-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ---- Material 3 曲线动效: duration ---- */
+  --ml-duration-short1: 50ms;
+  --ml-duration-short2: 100ms;
+  --ml-duration-short3: 150ms;
+  --ml-duration-short4: 200ms;
+  --ml-duration-medium1: 250ms;
+  --ml-duration-medium2: 300ms;
+  --ml-duration-medium3: 350ms;
+  --ml-duration-medium4: 400ms;
+  --ml-duration-long1: 450ms;
+  --ml-duration-long2: 500ms;
+  --ml-duration-long3: 550ms;
+  --ml-duration-long4: 600ms;
+  --ml-duration-extra-long1: 700ms;
+  --ml-duration-extra-long2: 800ms;
+  --ml-duration-extra-long3: 900ms;
+  --ml-duration-extra-long4: 1000ms;
+
+  /* ---- 默认调色板 · 浅色 ---- */
+  --ml-color-bg: #f3f1ec;
+  --ml-color-surface: #fcfbf8;
+  --ml-color-surface-2: #eae7df;
+  --ml-color-surface-3: #ddd9ce;
+  --ml-color-ink: #15161a;
+  --ml-color-ink-2: #52545f;
+  --ml-color-ink-3: #5f626e;
+  --ml-color-line: rgba(21, 22, 26, 0.11);
+  --ml-color-primary: #3f4ce0;
+  --ml-color-on-primary: #ffffff;
+  --ml-color-primary-soft: rgba(63, 76, 224, 0.11);
+  --ml-color-accent: #f0683f;
+  --ml-color-accent-soft: rgba(240, 104, 63, 0.13);
+  --ml-color-mint: #0e9d7c;
+  --ml-color-pink: #dd4885;
+  --ml-color-amber: #c98818;
+  --ml-color-focus: #2c3bd2;
+  --ml-like-color: #e63e78;
+  --ml-ripple-light: rgba(255, 255, 255, 0.6);
+
+  --ml-font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --ml-font-display: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --ml-font-mono: "Cascadia Code", "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+
+  --ml-shadow-1: 0 1px 2px rgba(25, 21, 12, 0.05), 0 10px 30px -18px rgba(25, 21, 12, 0.22);
+  --ml-shadow-2: 0 2px 4px rgba(25, 21, 12, 0.06), 0 24px 60px -28px rgba(25, 21, 12, 0.28);
+  --ml-shadow-3: 0 40px 100px -34px rgba(10, 12, 28, 0.5);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ml-color-bg: #0d0f13;
+  --ml-color-surface: #171a21;
+  --ml-color-surface-2: #20242d;
+  --ml-color-surface-3: #2b303c;
+  --ml-color-ink: #f5f1e8;
+  --ml-color-ink-2: #b9bdca;
+  --ml-color-ink-3: #8e94a4;
+  --ml-color-line: rgba(245, 241, 232, 0.12);
+  --ml-color-primary: #9aa7ff;
+  --ml-color-on-primary: #10132a;
+  --ml-color-primary-soft: rgba(154, 167, 255, 0.14);
+  --ml-color-accent: #ff8a69;
+  --ml-color-accent-soft: rgba(255, 138, 105, 0.14);
+  --ml-color-mint: #4ad6b0;
+  --ml-color-pink: #ff7fb2;
+  --ml-color-amber: #f4bc58;
+  --ml-color-focus: #b6c0ff;
+  --ml-like-color: #ff6f9f;
+  --ml-ripple-light: rgba(255, 255, 255, 0.35);
+
+  --ml-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 34px -18px rgba(0, 0, 0, 0.6);
+  --ml-shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 28px 70px -30px rgba(0, 0, 0, 0.72);
+  --ml-shadow-3: 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+}

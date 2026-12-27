@@ -1,0 +1,40 @@
+{
+  "name": "不确定进度条",
+  "summary": "两段光条在轨道里错峰穿行,不知道要等多久时,先让人知道系统在动。",
+  "size": "md",
+  "order": 4,
+  "bestFor": [
+    "页面顶部或卡片顶部的加载指示",
+    "列表刷新",
+    "文件处理等不确定任务"
+  ],
+  "tags": [
+    "加载",
+    "loading",
+    "progress",
+    "进度条",
+    "线性",
+    "不确定进度"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-linear-width",
+      "default": "240px",
+      "desc": "轨道宽度。"
+    },
+    {
+      "name": "--ml-linear-height",
+      "default": "4px",
+      "desc": "轨道高度。"
+    },
+    {
+      "name": "--ml-linear-color",
+      "default": "var(--ml-color-primary)",
+      "desc": "进度条颜色。"
+    }
+  ],
+  "a11y": "role=\"progressbar\" + aria-label=\"加载中\";确定进度时请改用原生 <progress> 或设置 aria-valuenow。",
+  "reduced": "停用循环动画,两段光条静止成一个稳定的进度占位。",
+  "source": "原创实现,结构参考 Material LinearProgressIndicator 的不确定性进度条。"
+}

@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:29.311Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "开启",
+      "caption": "胶囊轨道为强调色，thumb 在右侧，状态「已开启」。"
+    },
+    {
+      "label": "切换中",
+      "caption": "点击整行：thumb 沿轨道滑向另一侧。"
+    },
+    {
+      "label": "关闭",
+      "caption": "轨道变中性色，thumb 到左侧，状态「已关闭」。"
+    },
+    {
+      "label": "再次开启",
+      "caption": "再点一下，200ms 后回到开启状态。"
+    }
+  ]
+}

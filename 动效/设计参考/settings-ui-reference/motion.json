@@ -1,0 +1,63 @@
+{
+  "name": "设置 · UI 设计参考",
+  "summary": "整套 Windows 11 / Fluent 2 风格的设置界面参考：云母侧栏与滑动选中指示块、云母桌面预览、五色主题色板、透明与动画效果开关、动效规格页都在一张可操作的卡片里。",
+  "size": "lg",
+  "order": 1,
+  "hint": "点分区切换，再试色板和开关",
+  "bestFor": [
+    "设计评审时演示 Windows 11 / Fluent 2 风格的设置界面质感",
+    "需要整页布局、主题色板、开关与分区页签的综合动效参考",
+    "参考云母材质、浅深色变量与 Fluent UI motion token 的落地方式"
+  ],
+  "tags": [
+    "设计参考",
+    "UI 设计参考",
+    "设置",
+    "Settings",
+    "Fluent 2",
+    "Fluent",
+    "微软",
+    "Windows 11",
+    "云母",
+    "Mica",
+    "亚克力",
+    "主题色",
+    "色板",
+    "开关",
+    "标签页",
+    "动效规范"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--f2-accent",
+      "default": "#0078d4",
+      "desc": "强调色：选中短杠、开关开启色、状态点、桌面预览与头像渐变跟随；可点色板或用内联 style 修改。"
+    },
+    {
+      "name": "--f2-max-width",
+      "default": "900px",
+      "desc": "参考卡最大宽度；低于它时随容器流式收缩。"
+    },
+    {
+      "name": "data-f2sp-motion",
+      "default": "on",
+      "desc": "设为 off 时指示块、面板、色板、开关过渡全部即时完成，对应动画效果开关关闭。"
+    },
+    {
+      "name": "data-f2sp-translucency",
+      "default": "on",
+      "desc": "设为 off 时隐藏云母底纹、内容层改纯色底面并移除 backdrop-filter，对应透明效果开关关闭。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-f2sp] 即整张参考卡；设计为单页一个实例，复制多份时必须改所有 f2sp-* id 与 aria-controls / aria-labelledby。",
+    "脚本加载后自动初始化页面内所有实例，动态插入后可调用 window.Fluent2Settings.init()；动画效果与透明效果开关会同步根容器 data 属性。",
+    "主题色用注册的 @property --f2-accent 平滑过渡 250ms；色板蓝 / 紫 / 青 / 绿 / 玫红，键盘方向键与 Home / End 循环。",
+    "指示块 300ms 滑移；旧面板 100ms 退出后新面板 250ms 进入；连点用 token 取消旧计时器；ResizeObserver 只在当前 tab 的几何变化时重排。",
+    "示例身份“林夏 / 本地账户”为虚构数据；三个分区中的开关只影响组件自身状态，不写入系统设置、不联网。"
+  ],
+  "a11y": "完整 tablist / tab / tabpanel 语义与 roving tabindex，←→↑↓ 循环、Home / End，焦点随选中移动。主题色为 radiogroup / radio，方向键循环，选中项 tabindex=0，键盘焦点用墨色外框。两个设置项为原生 button[role=switch]，aria-checked 同步；隐藏的 role=status 区域播报动画效果状态，并跟随系统 prefers-reduced-motion。装饰性预览、头像、图标、指示块均 aria-hidden；非活动面板用 hidden 移出 Tab 顺序。",
+  "reduced": "prefers-reduced-motion: reduce 时所有过渡压缩到 0.001ms、面板进退场动画禁用；脚本实时检测偏好并直接 settle。应用内关闭动画效果同样即时且取消挂起计时器；关闭透明效果只淡出云母底纹并移除 backdrop-filter。",
+  "source": "原创 Fluent 2 风格设置界面参考，非微软官方 Windows 设置应用，未复制其源码、壁纸或图标；时长与缓动参考 Fluent UI React v9 motion tokens 与 Fluent 2 Design。示例身份与数据均为虚构。"
+}

@@ -1,0 +1,31 @@
+/* 把 ml-my-effect 换成你自己的前缀，避免与库里其他样式冲突。 */
+.ml-my-effect {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ml-my-size, 120px);
+  height: var(--ml-my-size, 120px);
+  border-radius: 24px;
+  background: var(--ml-color-primary-soft);
+}
+
+.ml-my-effect__dot {
+  display: block;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ml-color-primary);
+  animation: ml-my-pulse 1.4s var(--ml-ease-emphasized) infinite alternate;
+}
+
+@keyframes ml-my-pulse {
+  to {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-my-effect__dot {
+    animation: none;
+  }
+}

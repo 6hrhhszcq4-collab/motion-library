@@ -1,0 +1,20 @@
+<!-- 动效库 · fluent-command-bar · Fluent 命令栏 · 溢出展开
+     依赖: motion/tokens.css + motion/motion.css + 动效/按钮/fluent-command-bar/style.css + motion/motion.js + 动效/按钮/fluent-command-bar/script.js
+     一个可展开的 Fluent 2 命令栏：点 ⋯ 后，复制、固定、删除三个命令依次滑出，按钮错峰淡入；再点收起，只留下一个更多按钮。
+-->
+<div class="fcb" data-fcb data-open="false" style="--fcb-accent:#0078d4">
+  <button class="fcb__more" type="button" aria-expanded="false" aria-controls="fcb-actions" aria-label="更多命令" data-fcb-toggle>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>
+  </button>
+  <div class="fcb__actions" id="fcb-actions" inert data-fcb-actions>
+    <button class="fcb__item" type="button" data-fcb-item style="--i:0" aria-label="复制">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>复制</span>
+    </button>
+    <button class="fcb__item" type="button" data-fcb-item style="--i:1" aria-label="固定">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/></svg><span>固定</span>
+    </button>
+    <button class="fcb__item fcb__item--danger" type="button" data-fcb-item style="--i:2" aria-label="删除">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V5h6v2M6 7l1 12h10l1-12M10 11v5M14 11v5"/></svg><span>删除</span>
+    </button>
+  </div>
+</div>

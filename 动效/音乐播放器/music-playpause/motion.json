@@ -1,0 +1,47 @@
+{
+  "name": "播放 / 暂停切换",
+  "summary": "播放三角与暂停双柱在弹簧里交替位置,大小和角度一起呼吸,一次点击就有回应。",
+  "size": "sm",
+  "order": 3,
+  "hint": "点一下切换",
+  "bestFor": [
+    "音频、视频播放器的播放键",
+    "语音消息、播客控制条",
+    "任何播放/暂停切换按钮"
+  ],
+  "tags": [
+    "音乐",
+    "music",
+    "play",
+    "pause",
+    "播放",
+    "暂停",
+    "button",
+    "toggle"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ml-playpause-size",
+      "default": "56px",
+      "desc": "按钮直径。"
+    },
+    {
+      "name": "--ml-playpause-bg",
+      "default": "var(--ml-color-primary)",
+      "desc": "按钮底色。"
+    },
+    {
+      "name": "--ml-playpause-fg",
+      "default": "var(--ml-color-on-primary)",
+      "desc": "图标颜色。"
+    }
+  ],
+  "extras": [
+    "单独使用时点击会切换自己的 aria-pressed、图标和 aria-label。",
+    "放进 [data-ml-player] 容器后,点击会切换播放器的 data-ml-playing,并同步所有播放键。"
+  ],
+  "a11y": "原生 button + aria-pressed;data-ml-label-play / data-ml-label-pause 让 aria-label 在「播放」「暂停」间切换。",
+  "reduced": "图标瞬切,不做旋转与缩放过渡。",
+  "source": "原创配方。"
+}

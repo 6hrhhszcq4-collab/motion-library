@@ -1,0 +1,17 @@
+{
+  "name": "我的动效",
+  "summary": "一句话说清它长什么样、怎么动。",
+  "size": "md",
+  "order": 99,
+  "hint": "点一下试试",
+  "bestFor": ["写一个适合它的场景"],
+  "tags": ["奇想", "my-effect", "关键词"],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-my-size", "default": "120px", "desc": "这个参数的用途。" }
+  ],
+  "extras": ["实现细节或接入说明。"],
+  "a11y": "装饰部分 aria-hidden；交互控件用原生 button 并带文字。",
+  "reduced": "prefers-reduced-motion: reduce 时停用循环，显示静态结果。",
+  "source": "原创配方"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "卡片展开 · 容器变换",
+  "summary": "一张卡片在点击后展开成详情层:同一个小卡片变成大面板,内容位置连续,视线不用重新寻找。",
+  "size": "lg",
+  "order": 3,
+  "hint": "点「展开卡片」",
+  "bestFor": [
+    "列表卡片 → 详情页",
+    "专辑封面 → 播放详情",
+    "任何「从这一块展开」的体验"
+  ],
+  "tags": [
+    "界面切换",
+    "transition",
+    "container transform",
+    "容器变换",
+    "shared element",
+    "卡片展开",
+    "详情",
+    "view-transition",
+    "modal"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ml-ease-emphasized",
+      "default": "cubic-bezier(0.2, 0, 0, 1)",
+      "desc": "容器形变的缓动。"
+    }
+  ],
+  "extras": [
+    "data-ml-expand-open=\"<详情容器 id>\" 指向要展开的详情层;data-ml-expand-card 是形态的起点,data-ml-expand-panel 是终点。",
+    "优先用 View Transitions API 让卡片快照形变到面板;不支持时降级为从下向上的弹簧淡入。",
+    "同页面需要多个可展开卡片时,请复制片段并保证每个详情层的 id 唯一。"
+  ],
+  "a11y": "详情层 role=\"dialog\" + aria-modal=\"true\" + aria-labelledby;打开后聚焦面板,Tab 在面板内循环,Esc / 点击遮罩 / 关闭按钮都可关闭,关闭后焦点回到触发按钮。",
+  "reduced": "跳过形变与淡入,立即显示或隐藏详情层。",
+  "source": "原创网页实现,思路参考 Material 3 的 container transform 模式;形变使用浏览器原生 View Transitions API。"
+}

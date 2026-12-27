@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:15.567Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 321
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1041
+  },
+  "frames": [
+    {
+      "label": "标签 1 · 默认",
+      "caption": "第一页内容可见。"
+    },
+    {
+      "label": "前进",
+      "caption": "点第二个标签：新页从右滑入，旧页向左退场。"
+    },
+    {
+      "label": "继续前进",
+      "caption": "点第三个标签，继续沿同一条轴向前。"
+    },
+    {
+      "label": "返回",
+      "caption": "点回第一个标签：方向反过来。"
+    }
+  ]
+}

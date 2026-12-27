@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:12.738Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 321
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1041
+  },
+  "frames": [
+    {
+      "label": "标签 1 · 默认",
+      "caption": "第一页内容可见。"
+    },
+    {
+      "label": "离场",
+      "caption": "点第二个标签：旧内容先淡出并缩小。"
+    },
+    {
+      "label": "新内容登场",
+      "caption": "新内容再淡入放大，两者不同时出现。"
+    },
+    {
+      "label": "第三个标签",
+      "caption": "再切到第三页：同样先退后进。"
+    }
+  ]
+}

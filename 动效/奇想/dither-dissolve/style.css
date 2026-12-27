@@ -1,0 +1,111 @@
+/* 奇想 · 像素溶解 / dither-dissolve */
+
+.ml-dither {
+  width: 100%;
+  color: var(--ml-color-ink);
+  font-family: var(--ml-font-sans);
+}
+
+.ml-dither__frame {
+  position: relative;
+  width: 100%;
+  height: var(--ml-dither-height, 250px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #080d1a;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 22px 48px -30px rgba(10, 14, 40, 0.7);
+}
+
+.ml-dither__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.ml-dither__bar {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  left: 13px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ml-dither__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(8, 13, 26, 0.6);
+  color: #ffffff;
+  font-family: var(--ml-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.ml-dither__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(8, 13, 26, 0.66);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform var(--ml-spring-expressive-fast-spatial-duration) var(--ml-spring-expressive-fast-spatial-ease),
+    background-color 180ms var(--ml-ease-standard);
+}
+
+.ml-dither__btn:hover {
+  background: rgba(8, 13, 26, 0.9);
+  transform: translateY(-1px);
+}
+
+.ml-dither__btn:active {
+  transform: scale(0.96);
+}
+
+.ml-dither__btn:focus-visible {
+  outline: 2px solid #ffd27a;
+  outline-offset: 3px;
+}
+
+.ml-dither__btn:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+@media (max-width: 600px) {
+  .ml-dither__frame {
+    height: var(--ml-dither-height-mobile, 268px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-dither__btn {
+    transition-duration: 1ms !important;
+  }
+}

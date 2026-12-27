@@ -1,0 +1,56 @@
+{
+  "name": "Fluent 加载按钮 · 保存状态",
+  "summary": "一个 Fluent 2 风格的主按钮状态机：点击保存后图标变成旋转细环与「正在保存…」，约 1.2 秒后变绿显示对勾与「已保存」，再自动回到空闲；含读屏状态与减弱动效。",
+  "size": "md",
+  "order": 6,
+  "hint": "点按钮，模拟一次保存",
+  "bestFor": [
+    "提交表单 / 保存设置的主操作按钮",
+    "用单个按钮呈现默认、忙碌、成功三态的 Fluent 2 风格反馈",
+    "需要 aria-busy、role=status 与加载期间不丢焦点的按钮"
+  ],
+  "tags": [
+    "加载",
+    "loading",
+    "button",
+    "按钮",
+    "loading button",
+    "提交",
+    "保存",
+    "成功",
+    "spinner",
+    "Fluent 2",
+    "Fluent",
+    "微软",
+    "Windows 11",
+    "云母"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--flb-accent",
+      "default": "#0078d4",
+      "desc": "空闲 / 加载中的按钮填充色，也用于托盘底纹。"
+    },
+    {
+      "name": "--flb-ok",
+      "default": "#107c10",
+      "desc": "成功状态的语义绿。"
+    },
+    {
+      "name": "--flb-min-width",
+      "default": "172px",
+      "desc": "按钮最小宽度；给最长文案留出稳定空间，避免状态切换时跳宽。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-flb]，状态由 data-flb-state 的 idle / loading / success 驱动；脚本自动初始化所有实例，动态插入后可调用 window.FluentLoadingButton.init()。",
+    "加载与成功为本地定时模拟（LOADING_MS = 1200、SUCCESS_MS = 1400，可在 script.js 顶部修改），不发送网络请求、不保存数据。",
+    "忙碌与成功使用 aria-disabled 而非原生 disabled，保持键盘焦点；脚本会忽略忙碌 / 成功期间的再次点击。",
+    "带视觉隐藏的 role=status 区域播报状态；未使用固定 id，同页可多实例，每个实例计时器独立。",
+    "若接入真实异步请求，可保留 CSS，自行管理 data-flb-state、文案与 ARIA，再用自己的 Promise 驱动状态切换。"
+  ],
+  "a11y": "原生 button[type=button] 支持 Enter / Space，完整文案为可访问名称；loading 时 aria-busy=true，忙碌与成功使用 aria-disabled=true 保留焦点并拦截重复点击；隐藏 role=status aria-live=polite 播报正在保存与已保存；2px 主题对比焦点外框；图标与 spinner 对读屏隐藏。",
+  "reduced": "prefers-reduced-motion: reduce 时按钮 / 图标 / spinner 过渡压缩到 0.001ms，按下不再位移，spinner 停止旋转（保留静态细环），状态文字与读屏播报继续推进；本地加载 / 成功计时保留。",
+  "source": "原创 Fluent 2 风格加载按钮，非微软官方，未复制 Fluent UI 源码；按钮比例、状态反馈与时长参考 Fluent 2 Design 与 Fluent UI React v9 motion tokens。加载 / 成功仅为本地状态演示，不代表真实网络请求。"
+}

@@ -1,0 +1,24 @@
+name: Recipe idea / submission
+description: Propose a new motion recipe, or offer to contribute one.
+labels: [recipe]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name / id
+      placeholder: e.g. 「书页翻转」 / page-turn
+  - type: textarea
+    id: idea
+    attributes:
+      label: What does it look like and how does it move?
+      description: What problem is it good for, what interactions trigger it, and how is it different from existing recipes?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting a PR
+      options:
+        - label: I will use original code/art/text (or compatible licensed assets with attribution) and fictitious demo data.
+        - label: I will handle prefers-reduced-motion and keyboard/ARIA accessibility.
+        - label: I will add motion.json, README.md and a real preview (capture-previews.mjs).

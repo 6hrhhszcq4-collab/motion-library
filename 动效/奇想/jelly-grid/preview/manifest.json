@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:25.496Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 340
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1078
+  },
+  "frames": [
+    {
+      "label": "静息",
+      "caption": "9×5 彩色果冻方格。"
+    },
+    {
+      "label": "指针靠近",
+      "caption": "指针滑到中间：附近格子被吸过去，鼓起、旋转，颜色交错。"
+    },
+    {
+      "label": "按一下",
+      "caption": "点击：从落点弹出一圈波浪。"
+    },
+    {
+      "label": "波浪扩散",
+      "caption": "外圈格子依次回弹。"
+    }
+  ]
+}

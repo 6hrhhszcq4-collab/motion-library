@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:33.758Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 252
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1118
+  },
+  "frames": [
+    {
+      "label": "播放 · 默认",
+      "caption": "三角播放图标与「播放」标签。"
+    },
+    {
+      "label": "已切换为暂停",
+      "caption": "点击：三角与双柱在弹簧里交替，标签变为「暂停」。"
+    },
+    {
+      "label": "再切回播放",
+      "caption": "再点一下回到播放。"
+    }
+  ]
+}

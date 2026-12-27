@@ -1,0 +1,42 @@
+{
+  "name": "TUI 溶解",
+  "summary": "一块浅色的「学务工作台」图形界面，按你选的方向（从下到上 / 从上到下）像像素粉尘一样逐渐溶解，露出底下的青禾学务台 TUI 终端。还能再溶回来。",
+  "size": "lg",
+  "order": 7,
+  "hint": "先选方向，再点「溶解，露出 TUI」；底下是原创的 80×24 终端示例快照",
+  "bestFor": [
+    "给 CLI / TUI / 极客工具切换「普通界面」模式",
+    "终端主题产品、开发者工具的彩蛋式过渡",
+    "把 boring 的「切换视图」做成一个记得住的瞬间"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "TUI",
+    "终端",
+    "terminal",
+    "溶解",
+    "dissolve",
+    "像素",
+    "pixel",
+    "方向",
+    "canvas",
+    "终端快照",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-tuid-height", "default": "clamp(360px, 37vw, 430px)", "desc": "舞台高度（终端画面与 GUI 都画在这里面）。" },
+    { "name": "--ml-tuid-height-mobile", "default": "330px", "desc": "≤700px 宽时的舞台高度。" }
+  ],
+  "extras": [
+    "data-direction 可取 up（从下到上溶解，底部先露出 TUI）或 down（从上到下）；舞台上的按钮也可以实时切换。",
+    "底层 TUI 是一段 80×24 的原创虚构终端示例，由 tools/make-tui-snapshot.mjs 生成；所有姓名、课程与数字均为本项目演示数据。",
+    "前景 GUI 是 Canvas 手绘的「学务总览」工作台：侧边栏、三张 KPI 卡、柱状图与动态列表，全部是程序绘制。",
+    "溶解算法：以 9px 方块为单位，按方向给每一行一个位置偏置，加上 8×8 Bayer 阈值和少量哈希抖动；progress 达到阈值就清除该块 GUI。反向恢复时按相反顺序重新出现。",
+    "想换成自己的界面：保留 .ml-tuid__stage / .ml-tuid__tui / .ml-tuid__gui / 控制按钮的结构即可；把你的真实页面截图或 DOM 画面作为前景，把这个机制套上去。"
+  ],
+  "a11y": "画布和 TUI 快照都 aria-hidden；状态用 .ml-tuid__sr（aria-live=polite）通过文字描述「当前是 GUI / TUI」以及方向，按钮文字同步变化；两个按钮都是原生 button，带 focus-visible，切换时按钮会禁用防止连点。",
+  "reduced": "不播放逐帧溶解：点切换立即显示目标状态，文字与 aria-live 同步更新。",
+  "source": "原创配方；前景 GUI 绘制、Bayer 阈值擦除、方向切换与 80×24 终端示例快照都是本项目原创实现，快照数据全部虚构。"
+}

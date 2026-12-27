@@ -1,0 +1,45 @@
+{
+  "name": "三点脉冲",
+  "summary": "三个圆点错峰上浮,轻盈、紧凑,适合空间很小的加载提示。",
+  "size": "sm",
+  "order": 2,
+  "bestFor": [
+    "小按钮、输入框内的等待",
+    "聊天里「正在输入」",
+    "与其他文案并排的轻量加载"
+  ],
+  "tags": [
+    "加载",
+    "loading",
+    "dots",
+    "三点",
+    "脉冲",
+    "等待"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-dots-size",
+      "default": "10px",
+      "desc": "单个圆点的直径。"
+    },
+    {
+      "name": "--ml-dots-gap",
+      "default": "6px",
+      "desc": "圆点间距。"
+    },
+    {
+      "name": "--ml-dots-color",
+      "default": "var(--ml-color-primary)",
+      "desc": "圆点颜色。"
+    },
+    {
+      "name": "--ml-dots-duration",
+      "default": "1.05s",
+      "desc": "单次脉冲周期。"
+    }
+  ],
+  "a11y": "role=\"status\" + aria-label=\"加载中\";若旁边已有可见的加载文案,可把 aria-label 改成相同文字。",
+  "reduced": "停止上浮,三点以较低亮度静态显示。",
+  "source": "原创配方。"
+}

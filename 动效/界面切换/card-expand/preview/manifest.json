@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:04.303Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 572,
+    "height": 548
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 904
+  },
+  "frames": [
+    {
+      "label": "卡片",
+      "caption": "一张「夜航电台」推荐卡，带「展开卡片」按钮。"
+    },
+    {
+      "label": "展开后",
+      "caption": "点击：小卡片连续放大成居中的详情面板，背景变暗、焦点移入面板。"
+    },
+    {
+      "label": "Esc 关闭",
+      "caption": "按 Esc：详情收回卡片，焦点回到触发按钮。"
+    }
+  ]
+}

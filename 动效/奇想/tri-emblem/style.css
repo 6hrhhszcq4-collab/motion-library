@@ -1,0 +1,29 @@
+/* 奇想 · 三角徽记 / tri-emblem */
+
+.ml-emblem {
+  --ml-emblem-c1: var(--ml-color-primary);
+  --ml-emblem-c2: var(--ml-color-accent);
+  --ml-emblem-c3: #ffd27a;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--ml-color-ink);
+  font-family: var(--ml-font-sans);
+}
+
+.ml-emblem__canvas {
+  display: block;
+  width: var(--ml-emblem-size, 170px);
+  height: var(--ml-emblem-size, 170px);
+  max-width: 100%;
+}
+
+.ml-emblem__label {
+  color: var(--ml-color-ink-3);
+  font-family: var(--ml-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}

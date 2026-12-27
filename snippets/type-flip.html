@@ -1,0 +1,9 @@
+<!-- 动效库 · type-flip · 活字翻牌
+     依赖: motion/tokens.css + motion/motion.css + 动效/奇想/type-flip/style.css + motion/motion.js + 动效/奇想/type-flip/script.js
+     把一句标题拆成一块块活字字砖：入场时依次从背面翻出来，悬停时当前字砖抬起、邻居跟着点头；按「翻一句」，整排翻走再翻出下一句。
+-->
+<div class="ml-typeflip" data-ml-typeflip data-phrases="动效，要有脾气。|把字翻个面。|灵感，翻页就来。" role="group" aria-label="活字翻牌标题示例">
+  <p class="ml-typeflip__sr">动效，要有脾气。</p>
+  <div class="ml-typeflip__tiles" aria-hidden="true"></div>
+  <button class="ml-typeflip__btn" type="button" data-typeflip-next>翻一句</button>
+</div>

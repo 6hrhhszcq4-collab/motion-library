@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:43.197Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1048
+  },
+  "frames": [
+    {
+      "label": "三点 · 第一拍",
+      "caption": "三个圆点错峰上浮，第一个最先抬起。"
+    },
+    {
+      "label": "三点 · 第二拍",
+      "caption": "波峰依次向右传递，弧线轻起轻落。"
+    },
+    {
+      "label": "三点 · 第三拍",
+      "caption": "循环回到起点。"
+    }
+  ]
+}

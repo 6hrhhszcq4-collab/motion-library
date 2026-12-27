@@ -1,0 +1,42 @@
+{
+  "name": "Fluent 命令栏 · 溢出展开",
+  "summary": "一个可展开的 Fluent 2 命令栏：点 ⋯ 后，复制、固定、删除三个命令依次滑出，按钮错峰淡入；再点收起，只留下一个更多按钮。",
+  "size": "md",
+  "order": 5,
+  "hint": "点 ⋯ 展开命令",
+  "bestFor": [
+    "工具栏里的次要命令收纳",
+    "列表项 / 卡片的行内操作：复制、固定、删除"
+  ],
+  "tags": [
+    "按钮",
+    "command bar",
+    "commandbar",
+    "命令栏",
+    "工具栏",
+    "溢出",
+    "更多",
+    "操作",
+    "Fluent 2",
+    "Fluent",
+    "Windows 11",
+    "展开",
+    "stagger"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--fcb-accent",
+      "default": "#0078d4",
+      "desc": "更多按钮展开时的强调色与焦点外框。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-fcb]；aria-expanded / data-open 同步，actions 关闭时 inert；动态插入可调用 window.FluentCommandBar.init()。",
+    "点 ⋯ 展开：宽度 260ms，命令按钮错峰（每项 45ms）滑入淡入；再点、Esc、点击外部或点任一命令都会收起。",
+    "多个实例时请修改 aria-controls 与 actions 的 id（示例 fcb-actions）避免重复。"
+  ],
+  "a11y": "原生 button；更多按钮带 aria-expanded、aria-controls、aria-label=\"更多命令\"；命令按钮带可见文案与可访问名称；方向键/Enter/Space 为原生按钮行为，Tab 可依次访问；关闭时 actions 为 inert；Esc 关闭并把焦点还给更多按钮；2px 强调色焦点外框；图标 aria-hidden。",
+  "reduced": "prefers-reduced-motion: reduce 或 data-fcb-motion=\"off\" 时宽度、位移、透明度与错峰延迟都压到即时；命令照常显示 / 隐藏，ARIA 与 inert 状态不变。",
+  "source": "原创 Fluent 2 风格命令栏，非微软官方；展开节奏、圆角与错峰动画参考 Fluent 2 与 Fluent UI React v9 motion tokens（200–300ms curveDecelerateMax）。"
+}

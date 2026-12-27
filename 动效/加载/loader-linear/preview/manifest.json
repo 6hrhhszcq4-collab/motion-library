@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:47.742Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 204
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "进度条 · 第一拍",
+      "caption": "两段光条在轨道里错峰穿行。"
+    },
+    {
+      "label": "进度条 · 第二拍",
+      "caption": "光条向右滑动并错开。"
+    },
+    {
+      "label": "进度条 · 第三拍",
+      "caption": "左端重新进入下一轮。"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "迷你音乐播放器",
+  "summary": "把黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放,它们一起醒来。",
+  "size": "lg",
+  "order": 4,
+  "hint": "点播放，让整张卡片醒来",
+  "bestFor": [
+    "完整展示一组音乐播放器动效",
+    "音乐 App、播客、电台的「正在播放」卡片",
+    "作为组合其他单件的参考样板"
+  ],
+  "tags": [
+    "音乐",
+    "music",
+    "player",
+    "播放器",
+    "迷你播放器",
+    "正在播放",
+    "now playing",
+    "进度条"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "data-ml-duration",
+      "default": "42",
+      "desc": "模拟进度条总时长(秒)。"
+    },
+    {
+      "name": "data-ml-progress",
+      "default": "0",
+      "desc": "模拟进度初始位置(秒)。"
+    },
+    {
+      "name": "--ml-player-fill",
+      "default": "0%",
+      "desc": "由脚本写入的进度填充比例。"
+    }
+  ],
+  "extras": [
+    "点击播放键后,根节点 data-ml-playing 变为 true,唱片旋转、均衡器跳动、进度与时间前进。",
+    "当前是视觉演示用的模拟时间线;接入真实音频时,在 audio 的 play/pause/timeupdate 事件里同步 data-ml-playing 与 --ml-player-fill 即可。",
+    "按钮和进度条的可访问名称、aria-pressed、aria-valuenow 由脚本同步。"
+  ],
+  "a11y": "播放键 label 随状态切换;进度条 role=\"progressbar\" 的 aria-valuenow 每秒更新;喜欢按钮自带 aria-pressed。",
+  "reduced": "唱片、均衡器与图标不做循环或弹簧动画;进度条仍按时间更新但不带流光。",
+  "source": "原创组合;组件本身(均衡器、唱片、按钮)都在本库内可单独复用。"
+}

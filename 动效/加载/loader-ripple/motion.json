@@ -1,0 +1,36 @@
+{
+  "name": "涟漪加载",
+  "summary": "三圈同心涟漪依次扩散,像声纳,也像一次安静的思考。",
+  "size": "sm",
+  "order": 3,
+  "bestFor": [
+    "AI 思考、语音输入等待",
+    "需要更柔和气质的加载场景",
+    "较大的空状态占位"
+  ],
+  "tags": [
+    "加载",
+    "loading",
+    "ripple",
+    "涟漪",
+    "声纳",
+    "AI",
+    "等待"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-ripple-loader-size",
+      "default": "72px",
+      "desc": "外圈直径。"
+    },
+    {
+      "name": "--ml-ripple-loader-color",
+      "default": "var(--ml-color-primary)",
+      "desc": "涟漪颜色。"
+    }
+  ],
+  "a11y": "role=\"status\" + aria-label=\"加载中\"。",
+  "reduced": "涟漪改为三圈静态的同心环,不扩散。",
+  "source": "原创配方。"
+}

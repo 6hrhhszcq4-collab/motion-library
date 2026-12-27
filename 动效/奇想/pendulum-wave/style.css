@@ -1,0 +1,26 @@
+/* 奇想 · 钟摆波 / pendulum-wave */
+
+.ml-pendulum {
+  --ml-pendulum-c1: var(--ml-color-primary);
+  --ml-pendulum-c2: var(--ml-color-accent);
+  --ml-pendulum-c3: var(--ml-color-mint);
+  --ml-pendulum-c4: #ffd27a;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 75% 85% at 50% 105%, var(--ml-color-primary-soft), transparent 68%),
+    radial-gradient(ellipse 55% 70% at 100% 0%, var(--ml-color-accent-soft), transparent 68%);
+}
+
+.ml-pendulum__canvas {
+  display: block;
+  width: 100%;
+  height: var(--ml-pendulum-height, 232px);
+}
+
+@media (max-width: 600px) {
+  .ml-pendulum__canvas {
+    height: var(--ml-pendulum-height-mobile, 210px);
+  }
+}

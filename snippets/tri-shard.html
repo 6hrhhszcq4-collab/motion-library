@@ -1,0 +1,19 @@
+<!-- 动效库 · tri-shard · 三角裂幕
+     依赖: motion/tokens.css + motion/motion.css + 动效/奇想/tri-shard/style.css + motion/motion.js + 动效/奇想/tri-shard/script.js
+     一整面彩色玻璃被切成三角色块：先让碎片飞回来拼好，再从中心把整面玻璃向外抽拉、撕开，露出下面的内容。
+-->
+<div class="ml-tri" data-ml-trishard data-palette="prism" data-seed="11">
+  <div class="ml-tri__stage">
+    <div class="ml-tri__content">
+      <p class="ml-tri__eyebrow">TRI-SHARD · PLAYGROUND 01</p>
+      <h4 class="ml-tri__title">三角裂幕</h4>
+      <p class="ml-tri__lead">一整面彩色玻璃，被一条看不见的裂缝重新排好，再一把拉开。</p>
+    </div>
+    <div class="ml-tri__backdrop" aria-hidden="true"></div>
+    <canvas class="ml-tri__canvas" aria-hidden="true"></canvas>
+    <div class="ml-tri__controls">
+      <button class="ml-tri__btn" type="button" data-trishard-replay>重播</button>
+      <button class="ml-tri__btn ml-tri__btn--ghost" type="button" data-trishard-full>全屏拉开</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+{
+  "name": "motion-library",
+  "version": "1.1.0",
+  "private": true,
+  "description": "AI-readable web motion library: 35 recipes, real keyframe storyboards for every one, and an optional DeepSeek Harness plugin.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "preview": "node tools/serve.mjs 8765",
+    "capture": "node tools/capture-previews.mjs",
+    "test:plugin": "node tests/plugin-tools.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "test": "npm run check && npm run test:plugin && npm run test:smoke"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

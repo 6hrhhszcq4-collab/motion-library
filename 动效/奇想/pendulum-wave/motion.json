@@ -1,0 +1,39 @@
+{
+  "name": "钟摆波",
+  "summary": "15 个长度略有不同的彩色钟摆从同一起点甩出。因为周期各不相同，它们慢慢错开、排出一道没有人指挥的波。",
+  "size": "md",
+  "order": 8,
+  "hint": "让它们自己摆一会儿，波会慢慢散出来",
+  "bestFor": [
+    "创作者主页、播客片尾的「放空」装饰",
+    "数据/物理主题的可视化章节头",
+    "给长时间停留的页面一块活的背景"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "钟摆",
+    "pendulum",
+    "波",
+    "wave",
+    "物理",
+    "physics",
+    "canvas",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-pendulum-height", "default": "232px", "desc": "画布高度。" },
+    { "name": "--ml-pendulum-height-mobile", "default": "210px", "desc": "≤600px 宽时的高度。" },
+    { "name": "--ml-pendulum-c1 ~ c4", "default": "primary / accent / mint / #ffd27a", "desc": "四个摆球的颜色，按索引循环。" }
+  ],
+  "extras": [
+    "data-count 控制钟摆数量（默认 15，范围 5–25）；每增加一个，摆会变细、间距变窄。",
+    "每个摆的绳长依次缩短（Lmax 的 86% → 70%），角频率 ω = 2.35·√(Lmax/L)，振幅 0.34 rad；从同一相位出发，波是它们自己走出来的，不是画出来的。",
+    "只在进入视口时用 requestAnimationFrame 摆动；离开视口就暂停在那一帧，不耗电。",
+    "换主题时会重新读取 --ml-pendulum-c* 与 --ml-color-ink 并重绘。"
+  ],
+  "a11y": "容器 role=\"img\" + aria-label 描述这是「一排周期不同的钟摆」；画布 aria-hidden，纯装饰，不进入 Tab 顺序。",
+  "reduced": "不摆动：直接画一个已经错开的中段静态帧（约 4.5 秒处）。",
+  "source": "原创配方；Canvas 2D 单摆小角度近似 + IntersectionObserver。"
+}

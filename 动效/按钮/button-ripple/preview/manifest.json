@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:24.857Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1048
+  },
+  "frames": [
+    {
+      "label": "初始",
+      "caption": "一枚普通主按钮。"
+    },
+    {
+      "label": "刚点击",
+      "caption": "涟漪从指针落点生成，按钮同时轻微回缩。"
+    },
+    {
+      "label": "涟漪扩散",
+      "caption": "圆形光晕向外扩张。"
+    },
+    {
+      "label": "结束",
+      "caption": "涟漪淡出，按钮回弹归位。"
+    }
+  ]
+}

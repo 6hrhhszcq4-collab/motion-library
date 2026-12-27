@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:08.032Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "入场 · 翻牌",
+      "caption": "标题拆成字砖：从背面依次翻入，「翻一句」按钮在下方。"
+    },
+    {
+      "label": "悬停 · 字砖抬起",
+      "caption": "鼠标划过字砖：当前抬起，邻居跟着点头。"
+    },
+    {
+      "label": "翻走",
+      "caption": "点「翻一句」：整排字砖依次翻转离场。"
+    },
+    {
+      "label": "下一句",
+      "caption": "新一句逐字翻入、停稳。"
+    }
+  ]
+}

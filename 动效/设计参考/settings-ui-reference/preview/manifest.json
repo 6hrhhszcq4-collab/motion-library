@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:19.383Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 1236,
+    "height": 492
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "个人设置 · 默认",
+      "caption": "Windows 11 / Fluent 2 风格：云母侧栏、滑动选中指示块、主题色与设置内容。"
+    },
+    {
+      "label": "主题色：紫",
+      "caption": "点紫色色板：强调色与选中的指示块同步变为紫色。"
+    },
+    {
+      "label": "辅助功能页",
+      "caption": "点侧栏「辅助功能」：选中指示块滑到新项，右侧内容切换。"
+    },
+    {
+      "label": "关于页",
+      "caption": "点侧栏「关于」：新的设置分区与动效规格内容。"
+    }
+  ]
+}

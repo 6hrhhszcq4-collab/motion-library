@@ -1,0 +1,79 @@
+{
+  "name": "Material 3 Expressive motion springs",
+  "officialName": "Motion physics system (M3 Expressive)",
+  "mass": 1,
+  "units": {
+    "damping": "阻尼比,无量纲。1.0 = 临界阻尼,不会过冲;小于 1 = 欠阻尼,会回弹。",
+    "stiffness": "弹簧刚度(Android SpringForce / Compose spring 的单位,mass 固定为 1)。"
+  },
+  "notes": [
+    "12 组弹簧数值逐项抄自 androidx.compose.material3 的 ExpressiveMotionTokens 与 StandardMotionTokens(VERSION 41.1.19)。",
+    "expressive 是 M3 Expressive 推荐的动效方案,用于大多数场景,尤其是关键交互和主角时刻;standard 更克制,用于实用型、重复出现的交互。",
+    "Spatial 用于位置、尺寸、圆角、形状等会改变边界或形状的属性;Effects 用于颜色、透明度等不改变边界的属性。",
+    "两套方案的 Effects 阻尼比都是 1.0,不会过冲;expressive 的 Spatial 阻尼比是 0.6 / 0.8 / 0.8,standard 的 Spatial 阻尼比统一为 0.9。",
+    "弹簧本身没有固定时长。本库用单位阶跃响应推导出等效时长与 CSS linear() 曲线,推导方式见 docs/material-motion.md,派生值见 tokens/spring-curves.json,不是 Google 官方数值。"
+  ],
+  "sources": [
+    {
+      "title": "androidx/androidx — ExpressiveMotionTokens.kt (Expressive scheme)",
+      "version": "41.1.19",
+      "url": "https://github.com/androidx/androidx/blob/76990c62ac531d3642e624e35eeadfe2298505b7/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt",
+      "commit": "76990c62ac531d3642e624e35eeadfe2298505b7",
+      "license": "Apache-2.0"
+    },
+    {
+      "title": "androidx/androidx — StandardMotionTokens.kt (Standard scheme)",
+      "version": "41.1.19",
+      "url": "https://github.com/androidx/androidx/blob/76990c62ac531d3642e624e35eeadfe2298505b7/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StandardMotionTokens.kt",
+      "commit": "76990c62ac531d3642e624e35eeadfe2298505b7",
+      "license": "Apache-2.0"
+    },
+    {
+      "title": "androidx/androidx — MotionScheme.kt (scheme semantics)",
+      "url": "https://github.com/androidx/androidx/blob/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MotionScheme.kt",
+      "commit": "160825094a81825468a95b115bfb1b541e549856",
+      "license": "Apache-2.0"
+    },
+    {
+      "title": "material-components-android — docs/theming/Motion.md (usage guidance)",
+      "url": "https://github.com/material-components/material-components-android/blob/ed6c81bd5a5cbdfc0374725ac1b8a37850969bf9/docs/theming/Motion.md",
+      "commit": "ed6c81bd5a5cbdfc0374725ac1b8a37850969bf9",
+      "license": "Apache-2.0"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "expressive",
+      "label": "Expressive · 表达性",
+      "summary": "推荐默认。更活泼、有弹性:关键交互、主角时刻、导航转场。"
+    },
+    {
+      "id": "standard",
+      "label": "Standard · 标准",
+      "summary": "克制、线性感更强。实用型组件与会反复出现的交互。"
+    }
+  ],
+  "speeds": [
+    { "id": "fast", "label": "Fast", "useCase": "小组件:开关、按钮等局部交互。" },
+    { "id": "default", "label": "Default", "useCase": "最常用。常规组件、局部覆盖与中等面积转场。" },
+    { "id": "slow", "label": "Slow", "useCase": "大面积变化与全屏转场。" }
+  ],
+  "types": [
+    { "id": "spatial", "label": "Spatial · 空间", "useCase": "位置、尺寸、圆角、形状等会改变边界或形状的属性。" },
+    { "id": "effects", "label": "Effects · 效果", "useCase": "颜色、透明度等不影响边界与形状的属性。" }
+  ],
+  "springs": [
+    { "id": "expressive-fast-spatial", "scheme": "expressive", "speed": "fast", "type": "spatial", "damping": 0.6, "stiffness": 800, "composeToken": "SpringFastSpatial" },
+    { "id": "expressive-fast-effects", "scheme": "expressive", "speed": "fast", "type": "effects", "damping": 1.0, "stiffness": 3800, "composeToken": "SpringFastEffects" },
+    { "id": "expressive-default-spatial", "scheme": "expressive", "speed": "default", "type": "spatial", "damping": 0.8, "stiffness": 380, "composeToken": "SpringDefaultSpatial" },
+    { "id": "expressive-default-effects", "scheme": "expressive", "speed": "default", "type": "effects", "damping": 1.0, "stiffness": 1600, "composeToken": "SpringDefaultEffects" },
+    { "id": "expressive-slow-spatial", "scheme": "expressive", "speed": "slow", "type": "spatial", "damping": 0.8, "stiffness": 200, "composeToken": "SpringSlowSpatial" },
+    { "id": "expressive-slow-effects", "scheme": "expressive", "speed": "slow", "type": "effects", "damping": 1.0, "stiffness": 800, "composeToken": "SpringSlowEffects" },
+    { "id": "standard-fast-spatial", "scheme": "standard", "speed": "fast", "type": "spatial", "damping": 0.9, "stiffness": 1400, "composeToken": "SpringFastSpatial" },
+    { "id": "standard-fast-effects", "scheme": "standard", "speed": "fast", "type": "effects", "damping": 1.0, "stiffness": 3800, "composeToken": "SpringFastEffects" },
+    { "id": "standard-default-spatial", "scheme": "standard", "speed": "default", "type": "spatial", "damping": 0.9, "stiffness": 700, "composeToken": "SpringDefaultSpatial" },
+    { "id": "standard-default-effects", "scheme": "standard", "speed": "default", "type": "effects", "damping": 1.0, "stiffness": 1600, "composeToken": "SpringDefaultEffects" },
+    { "id": "standard-slow-spatial", "scheme": "standard", "speed": "slow", "type": "spatial", "damping": 0.9, "stiffness": 300, "composeToken": "SpringSlowSpatial" },
+    { "id": "standard-slow-effects", "scheme": "standard", "speed": "slow", "type": "effects", "damping": 1.0, "stiffness": 800, "composeToken": "SpringSlowEffects" }
+  ]
+}

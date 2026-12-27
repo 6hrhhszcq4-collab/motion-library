@@ -1,0 +1,65 @@
+{
+  "name": "Fluent 明暗切换 · 云母过渡",
+  "summary": "整块昼夜场景就是按钮：点击后蓝粉白昼渐变为深蓝紫夜空，星点浮现、月牙轻落到位，右下角迷你开关同步滑到右侧；原创 Fluent 风格，非微软官方动画。",
+  "size": "md",
+  "order": 2,
+  "hint": "点右下角开关，昼夜交替",
+  "bestFor": [
+    "想用克制过渡替代主题闪切的 Web 应用",
+    "需要展示浅色 / 深色外观切换的演示或设置面板",
+    "想要独立自包含的 Fluent 2 风格主题切换组件"
+  ],
+  "tags": [
+    "主题",
+    "theme",
+    "theme switch",
+    "dark mode",
+    "light mode",
+    "深色模式",
+    "明暗切换",
+    "暗色",
+    "云母",
+    "Fluent 2",
+    "Fluent",
+    "微软",
+    "Windows 11",
+    "原创动画"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ftheme-accent",
+      "default": "#0078d4",
+      "desc": "开关开启时的强调色。"
+    },
+    {
+      "name": "--ftheme-max-width",
+      "default": "460px",
+      "desc": "卡片最大宽度；更窄时随容器收缩，≤380px 进入紧凑排版。"
+    },
+    {
+      "name": "--ftheme-duration",
+      "default": "320ms",
+      "desc": "整卡夜色遮罩、夜幕、月牙、文字与边框的过渡时长。"
+    },
+    {
+      "name": "--ftheme-switch-duration",
+      "default": "200ms",
+      "desc": "开关 thumb 位移与轨道颜色时长。"
+    },
+    {
+      "name": "data-ftheme-motion",
+      "default": "on",
+      "desc": "设为 off 时所有过渡立即完成。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-ftheme]；aria-checked 是唯一状态源，脚本据此同步 data-mode（light/dark）与预览角标；无固定 id，可同页多实例。",
+    "组件只切换自身卡片的明暗，不改 html 的 data-theme，也不影响宿主其他区域；接入真实站点时请在自己的状态回调里同步全局主题。",
+    "原创动画声明：公开 Fluent 2 文档与 Windows 11 常规行为中没有可核实的官方深色切换过渡；本组件为原创 Fluent 风格实现，不是微软官方动画或复刻。",
+    "静态初始化后自动运行所有实例，动态插入可调用 window.FluentThemeSwitch.init()；深色模式颜色不依赖宿主 data-theme，由根容器 data-mode 控制。"
+  ],
+  "a11y": "开关是原生 button[role=switch] 并带 aria-label=\"深色模式\"，aria-checked 实时同步；Enter / Space 原生触发；预览、花瓣、星月、角标整体 aria-hidden；2px 强调色焦点外框（开关有独立 44×36 点击框）；昼夜文字均使用高对比中性色并通过 320ms 颜色过渡衔接。",
+  "reduced": "prefers-reduced-motion: reduce 时所有颜色、透明度与位移过渡都压缩到 0.001ms，夜色与白昼直接切换、月牙即现，状态与角标仍正确；根容器 data-ftheme-motion=\"off\" 同样即时。",
+  "source": "原创 Fluent 2 风格明暗切换动画，非微软官方，未复制 Fluent UI / Windows 源码；公开 Fluent 2 文档未见官方深色切换过渡规范。320ms 为配方自选，200ms/150ms 与曲线参考 Fluent UI React v9 motion tokens 与 Fluent 2 Design。"
+}

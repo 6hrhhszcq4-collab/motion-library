@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:31.304Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 1236,
+    "height": 330
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "静息",
+      "caption": "黑胶停着，均衡器静止，进度 0:00。"
+    },
+    {
+      "label": "播放中",
+      "caption": "点播放：黑胶转起来、均衡器跳动、播放键变为暂停，进度开始前进。"
+    },
+    {
+      "label": "进度前进",
+      "caption": "时间与进度条继续推进。"
+    },
+    {
+      "label": "喜欢这首歌",
+      "caption": "点爱心：填色回弹，喜欢计数 +1。"
+    }
+  ]
+}

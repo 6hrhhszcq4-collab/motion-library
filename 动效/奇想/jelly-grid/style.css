@@ -1,0 +1,96 @@
+/* 奇想 · 果冻方格 / jelly-grid */
+
+.ml-jelly {
+  --ml-jelly-c1: var(--ml-color-primary);
+  --ml-jelly-c2: var(--ml-color-accent);
+  --ml-jelly-c3: #ffd06b;
+  --ml-jelly-c4: var(--ml-color-mint);
+  width: 100%;
+  max-width: 480px;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.ml-jelly__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--jelly-cols, 9), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--jelly-rows, 5), auto);
+  gap: clamp(4px, 1vw, 8px);
+  width: 100%;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.ml-jelly__cell {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 29%;
+  background: var(--ml-jelly-c1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.1),
+    0 4px 9px -5px rgba(20, 18, 40, 0.4);
+  transform-origin: center;
+  will-change: transform;
+  transition:
+    transform var(--ml-spring-expressive-fast-spatial-duration, 390ms) var(--ml-spring-expressive-fast-spatial-ease, ease),
+    box-shadow 220ms var(--ml-ease-standard);
+}
+
+.ml-jelly__cell[data-tone="0"] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ml-jelly-c1) 76%, #ffffff), var(--ml-jelly-c1));
+}
+
+.ml-jelly__cell[data-tone="1"] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ml-jelly-c4) 76%, #ffffff), var(--ml-jelly-c4));
+}
+
+.ml-jelly__cell[data-tone="2"] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ml-jelly-c3) 76%, #ffffff), var(--ml-jelly-c3));
+}
+
+.ml-jelly__cell[data-tone="3"] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ml-jelly-c2) 76%, #ffffff), var(--ml-jelly-c2));
+}
+
+.ml-jelly__grid.is-waving .ml-jelly__cell {
+  animation: ml-jelly-pop 620ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--jelly-delay, 0ms) both;
+}
+
+@keyframes ml-jelly-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  36% {
+    transform: scale(1.22) rotate(var(--jelly-rot, 4deg));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -4px 8px rgba(0, 0, 0, 0.12),
+      0 12px 16px -8px rgba(20, 18, 40, 0.42);
+  }
+  68% {
+    transform: scale(0.92) rotate(calc(var(--jelly-rot, 4deg) * -0.55));
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .ml-jelly {
+    max-width: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-jelly__cell {
+    transition-duration: 1ms !important;
+  }
+
+  .ml-jelly__grid.is-waving .ml-jelly__cell {
+    animation: none;
+  }
+}

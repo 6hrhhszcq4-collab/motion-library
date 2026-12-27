@@ -1,0 +1,230 @@
+/* 奇想 · TUI 溶解 / tui-dissolve */
+
+.ml-tuid {
+  width: 100%;
+  color: var(--ml-color-ink);
+  font-family: var(--ml-font-sans);
+}
+
+.ml-tuid__stage {
+  position: relative;
+  width: 100%;
+  height: var(--ml-tuid-height, clamp(360px, 37vw, 430px));
+  overflow: hidden;
+  border-radius: 22px;
+  background: #050c0a;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 55px -30px rgba(3, 16, 14, 0.65);
+  container-type: inline-size;
+}
+
+.ml-tuid__tui {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 12px 58px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 90% at 50% 0%, rgba(27, 86, 69, 0.42), transparent 68%),
+    radial-gradient(ellipse 70% 80% at 100% 100%, rgba(48, 56, 110, 0.24), transparent 65%),
+    #050d0b;
+  color: #c9f4df;
+}
+
+.ml-tuid__tui::before {
+  content: "tty0 · QINGHE DESK · 80×24";
+  position: absolute;
+  top: 13px;
+  left: 16px;
+  z-index: 2;
+  color: rgba(164, 243, 209, 0.45);
+  font-family: var(--ml-font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.ml-tuid__tui::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+.ml-tuid__screen {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: #c9f4df;
+  font-family: "Cascadia Mono", "Cascadia Code", Consolas, "NSimSun", "SimSun", monospace;
+  font-size: 10px;
+  font-size: clamp(4.6px, 0.95cqw, 10.5px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 7px rgba(127, 255, 204, 0.22),
+    0 0 1px rgba(201, 244, 223, 0.8);
+  white-space: pre;
+  font-variant-ligatures: none;
+  tab-size: 2;
+}
+
+.ml-tuid__gui {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ml-tuid__bar {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  left: 13px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ml-tuid__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(9, 15, 23, 0.66);
+  color: #ffffff;
+  font-family: var(--ml-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+.ml-tuid__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ml-tuid__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(9, 15, 23, 0.66);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform var(--ml-spring-expressive-fast-spatial-duration) var(--ml-spring-expressive-fast-spatial-ease),
+    background-color 180ms var(--ml-ease-standard);
+}
+
+.ml-tuid__btn:hover {
+  background: rgba(9, 15, 23, 0.9);
+  transform: translateY(-1px);
+}
+
+.ml-tuid__btn:active {
+  transform: scale(0.96);
+}
+
+.ml-tuid__btn:focus-visible {
+  outline: 2px solid #8ff2cd;
+  outline-offset: 2px;
+}
+
+.ml-tuid__btn:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.ml-tuid__btn--primary {
+  border-color: rgba(143, 242, 205, 0.45);
+  background: rgba(23, 57, 47, 0.88);
+}
+
+.ml-tuid__btn--primary:hover {
+  background: rgba(34, 86, 69, 0.98);
+}
+
+.ml-tuid__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .ml-tuid__stage {
+    height: var(--ml-tuid-height-mobile, 330px);
+  }
+
+  .ml-tuid__tui {
+    padding: 34px 8px 58px;
+  }
+
+  .ml-tuid__bar {
+    align-items: flex-end;
+  }
+
+  .ml-tuid__label {
+    display: none;
+  }
+
+  .ml-tuid__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-tuid__btn {
+    transition-duration: 1ms !important;
+  }
+}

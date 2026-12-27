@@ -1,0 +1,40 @@
+{
+  "name": "三角徽记",
+  "summary": "36 个小三角形从四周飞回，拼成一个会呼吸、会闪光的大三角徽记，停一会儿又散开——一个不太安分的加载指示器。",
+  "size": "sm",
+  "order": 2,
+  "hint": "小三角形飞回 → 拼合呼吸 → 散开，循环",
+  "bestFor": [
+    "奇思妙想的独立产品加载页",
+    "AI 生成、渲染等待时的居中指示",
+    "把「加载」当作品牌记忆点的小彩蛋"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "三角",
+    "triangle",
+    "加载",
+    "loading",
+    "spinner",
+    "徽记",
+    "拼合",
+    "canvas",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-emblem-size", "default": "170px", "desc": "徽记画布的边长。" },
+    { "name": "--ml-emblem-c1", "default": "var(--ml-color-primary)", "desc": "主色：中段三角形。" },
+    { "name": "--ml-emblem-c2", "default": "var(--ml-color-accent)", "desc": "辅色：底部三角形。" },
+    { "name": "--ml-emblem-c3", "default": "#ffd27a", "desc": "亮色：顶部三片三角形。" }
+  ],
+  "extras": [
+    "几何结构是 6 阶三角网格：21 个正三角 + 15 个倒三角，共 36 个小三角形。",
+    "只在进入视口时循环播放；离开视口自动暂停，不浪费电量。",
+    "换主题时脚本会读取新的 --ml-emblem-c* 并立即重绘。"
+  ],
+  "a11y": "容器 role=\"status\"，画布 aria-hidden=\"true\"，旁边有可见的文字「加载中…」供读屏器读出。",
+  "reduced": "不循环播放：只画好一个静态的拼合态徽记，文字保持可读。",
+  "source": "原创配方；Canvas 2D 三角网格 + 视口 IntersectionObserver。"
+}

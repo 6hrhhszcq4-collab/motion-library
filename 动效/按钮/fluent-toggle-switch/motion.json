@@ -1,0 +1,59 @@
+{
+  "name": "Fluent 开关 · ToggleSwitch",
+  "summary": "一个 Fluent 2 风格的设置行开关：整行可点，胶囊轨道与 12px thumb 在 200ms 内滑到另一侧，状态文字同步切换；支持键盘与减弱动效。",
+  "size": "md",
+  "order": 4,
+  "hint": "点整行，或按 Space 切换",
+  "bestFor": [
+    "设置列表里的即时布尔开关",
+    "专注模式 / 自动更新 / 透明效果等开关项",
+    "需要完整 role=switch 语义与键盘操作的 Fluent 2 风格控件"
+  ],
+  "tags": [
+    "按钮",
+    "button",
+    "switch",
+    "toggle",
+    "toggleswitch",
+    "Fluent 2",
+    "Fluent",
+    "微软",
+    "Windows 11",
+    "开关",
+    "切换",
+    "滑动",
+    "云母"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ftsw-accent",
+      "default": "#0078d4",
+      "desc": "开启状态与状态点使用的强调色。"
+    },
+    {
+      "name": "--ftsw-max-width",
+      "default": "440px",
+      "desc": "整行卡片的宽度上限；空间不足时随容器流式收缩。"
+    },
+    {
+      "name": "--ftsw-duration",
+      "default": "200ms",
+      "desc": "thumb 位移与颜色过渡时长。"
+    },
+    {
+      "name": "data-ftsw-motion",
+      "default": "on",
+      "desc": "设为 off 时 CSS 层的过渡全部即时完成。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-ftsw] 即全部范围；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentSwitch.init()。",
+    "aria-checked 是唯一状态源：初始化时脚本据此同步可见的状态文字（已开启 / 已关闭）。",
+    "支持同页多个实例：无固定 id，每个实例独立切换；深色模式用祖先或根容器的 data-theme=dark。",
+    "动画完全由 CSS 承担（200ms thumb 位移、颜色与状态点同步），脚本只负责状态与文案；不需要计时器。"
+  ],
+  "a11y": "整行是原生 button[role=switch] 并带 aria-label；aria-checked 实时同步；Enter / Space 原生触发；可见状态文字为 aria-hidden 避免重复播报；2px 强调色焦点外框；装饰性轨道与圆点隐藏。",
+  "reduced": "prefers-reduced-motion: reduce 时过渡时长压到 0.001ms，thumb 立即到位，状态切换仍正确；根容器 data-ftsw-motion=\"off\" 也可强制即时。",
+  "source": "原创 Fluent 2 风格开关，非微软官方，未复制 Fluent UI 源码；40×20 轨道、12px thumb 与 durationNormal 200ms / curveDecelerateMax 等节奏参考 Fluent UI React v9 与 Fluent 2 设计资料。"
+}

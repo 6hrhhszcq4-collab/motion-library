@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:22.979Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 605,
+    "height": 325
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1049
+  },
+  "frames": [
+    {
+      "label": "DUSK · A",
+      "caption": "暖色黄昏：渐变天空、太阳、山丘与星星，由代码绘制。"
+    },
+    {
+      "label": "溶解中 · 抖动",
+      "caption": "点按钮：8×8 Bayer 有序抖动的像素块开始吞噬画面。"
+    },
+    {
+      "label": "溶解中段",
+      "caption": "DUSK 与 TIDE 的像素块交错。"
+    },
+    {
+      "label": "TIDE · B",
+      "caption": "冷色夜潮：月亮、海浪与星点完整出现；再点可溶回。"
+    }
+  ]
+}

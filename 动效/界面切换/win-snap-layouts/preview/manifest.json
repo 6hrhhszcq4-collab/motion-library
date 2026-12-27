@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:19.866Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 275
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 950
+  },
+  "frames": [
+    {
+      "label": "初始 · 叠放",
+      "caption": "三扇小窗错落叠在一块小桌面上。"
+    },
+    {
+      "label": "选择布局",
+      "caption": "点右上角贴靠按钮：弹出毛玻璃布局选择器，有三栏并排 / 一主两副 / 还原叠放。"
+    },
+    {
+      "label": "三栏并排",
+      "caption": "选「三栏并排」：三扇窗平滑归位到等宽三栏。"
+    },
+    {
+      "label": "一主两副",
+      "caption": "再选「一主两副」：左侧大窗 + 右侧上下两小窗。"
+    }
+  ]
+}

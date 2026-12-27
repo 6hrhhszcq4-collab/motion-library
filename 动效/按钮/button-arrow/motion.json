@@ -1,0 +1,38 @@
+{
+  "name": "箭头滑移按钮",
+  "summary": "悬停或聚焦时,旧箭头滑出、新箭头从另一侧滑入,暗示「继续前进」。",
+  "size": "sm",
+  "order": 2,
+  "hint": "悬停或聚焦按钮",
+  "bestFor": [
+    "查看详情、下一步、阅读全文",
+    "卡片或首屏的行动号召",
+    "悬停细节的轻量加分项"
+  ],
+  "tags": [
+    "按钮",
+    "button",
+    "arrow",
+    "箭头",
+    "悬停",
+    "hover",
+    "滑移",
+    "CTA"
+  ],
+  "needsJs": false,
+  "params": [
+    {
+      "name": "--ml-button-bg",
+      "default": "var(--ml-color-surface)",
+      "desc": "按钮底色。"
+    },
+    {
+      "name": "--ml-button-fg",
+      "default": "var(--ml-color-ink)",
+      "desc": "文字与箭头颜色。"
+    }
+  ],
+  "a11y": "两层箭头都在 aria-hidden 容器内,读屏只读按钮文字;悬停效果在 focus-visible 时同样触发。",
+  "reduced": "所有过渡缩短为 1ms,箭头直接切换位置。",
+  "source": "原创配方。"
+}

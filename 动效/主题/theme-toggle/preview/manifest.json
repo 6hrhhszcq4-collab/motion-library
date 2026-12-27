@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:46.784Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 1236,
+    "height": 292
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "浅色 · 默认",
+      "caption": "太阳图标、浅色页面。"
+    },
+    {
+      "label": "切到深色",
+      "caption": "点击后从按钮位置圆形揭示出深色主题；月亮接替太阳。"
+    },
+    {
+      "label": "切回浅色",
+      "caption": "再点一下，圆形揭示反向收回浅色主题。"
+    }
+  ]
+}

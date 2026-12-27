@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:41.075Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 292
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 984
+  },
+  "frames": [
+    {
+      "label": "白昼 · 默认",
+      "caption": "蓝粉渐变的白昼场景，右下角开关在左侧。"
+    },
+    {
+      "label": "点击后",
+      "caption": "开关拨向右侧；天空从蓝粉过渡到深蓝紫，星点出现。"
+    },
+    {
+      "label": "再点回到白昼",
+      "caption": "渐变反向，月牙退场、白昼重现。"
+    }
+  ]
+}

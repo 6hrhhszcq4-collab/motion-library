@@ -1,0 +1,28 @@
+<!-- 动效库 · tabs-fade-through · 淡出淡入切换
+     依赖: motion/tokens.css + motion/motion.css + motion/motion.js
+     离场的内容先淡出并缩小,新内容再淡入放大登场。两者不同时出现,适合没有强关联的页面。
+-->
+<div class="ml-tabs" data-ml-tabs data-ml-transition="fade-through">
+  <div class="ml-tabs__list" role="tablist" aria-label="界面切换示例">
+    <button class="ml-tab" type="button" role="tab" id="ft-tab-1" aria-selected="true" aria-controls="ft-panel-1" tabindex="0">发现</button>
+    <button class="ml-tab" type="button" role="tab" id="ft-tab-2" aria-selected="false" aria-controls="ft-panel-2" tabindex="-1">动态</button>
+    <button class="ml-tab" type="button" role="tab" id="ft-tab-3" aria-selected="false" aria-controls="ft-panel-3" tabindex="-1">收藏</button>
+  </div>
+  <div class="ml-tabs__panels">
+    <section class="ml-tab-panel" id="ft-panel-1" role="tabpanel" aria-labelledby="ft-tab-1">
+      <p class="ml-panel-kicker">01 · 发现</p>
+      <h3>今天,换一种节奏</h3>
+      <p>从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。</p>
+    </section>
+    <section class="ml-tab-panel" id="ft-panel-2" role="tabpanel" aria-labelledby="ft-tab-2" data-tone="amber" hidden>
+      <p class="ml-panel-kicker">02 · 动态</p>
+      <h3>新声音,刚刚抵达</h3>
+      <p>你关注的 3 位音乐人发布了新作品,第一首已经在路上。</p>
+    </section>
+    <section class="ml-tab-panel" id="ft-panel-3" role="tabpanel" aria-labelledby="ft-tab-3" data-tone="mint" hidden>
+      <p class="ml-panel-kicker">03 · 收藏</p>
+      <h3>把喜欢的留在这里</h3>
+      <p>收藏、下载和最近播放,都在这一屏里安静地排好队。</p>
+    </section>
+  </div>
+</div>

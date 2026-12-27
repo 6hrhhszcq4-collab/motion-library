@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:47.969Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 327
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1053
+  },
+  "frames": [
+    {
+      "label": "封着",
+      "caption": "暖色便笺盖住底下内容，右下角有可拖动的圆扣。"
+    },
+    {
+      "label": "拖动中",
+      "caption": "抓住圆扣往左上拖：纸角折回来，底下深色内容露出一角。"
+    },
+    {
+      "label": "松手撕开",
+      "caption": "拖过一半松手：整张纸继续撕走，露出完整底层内容与「贴回去」按钮。"
+    }
+  ]
+}

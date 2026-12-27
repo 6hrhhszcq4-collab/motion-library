@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:57.060Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 204
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "骨架屏 · 第一拍",
+      "caption": "几条灰色占位块，内容尚未到达。"
+    },
+    {
+      "label": "骨架屏 · 第二拍",
+      "caption": "一抹高光从左侧扫入。"
+    },
+    {
+      "label": "骨架屏 · 第三拍",
+      "caption": "高光扫向右侧，保持版面稳定。"
+    }
+  ]
+}

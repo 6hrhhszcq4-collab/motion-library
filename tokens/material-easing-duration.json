@@ -1,0 +1,60 @@
+{
+  "name": "Material 3 curve motion tokens (easing & duration)",
+  "status": "legacy / fallback curve system",
+  "notes": [
+    "缓动与时长数值逐项抄自 material-components/material-web 的 tokens/versions/v0_192/_md-sys-motion.scss。",
+    "这套曲线系统仍可使用,官方说明它作为 fallback,并继续用于部分转场;M3 Expressive 的物理动效见 material-springs.json。",
+    "Android material-components 的 Motion.md 中,部分同名属性的默认曲线与 Web token 不同(例如 emphasized 在 Android 使用 path 曲线,standard 默认是 FastOutSlowIn)。本库统一采用 Material Web v0_192 的 CSS 值,不混用 Android 属性默认值。",
+    "时长的一般规律:动效跨越的面积越大,时长应越长。"
+  ],
+  "sources": [
+    {
+      "title": "material-components/material-web — _md-sys-motion.scss (v0_192)",
+      "url": "https://github.com/material-components/material-web/blob/60c0cfa58ad135c189cb0fa95c5f2744499f0327/tokens/versions/v0_192/_md-sys-motion.scss",
+      "commit": "60c0cfa58ad135c189cb0fa95c5f2744499f0327",
+      "license": "Apache-2.0"
+    },
+    {
+      "title": "material-components/material-web — _md-sys-motion.scss (version pointer)",
+      "url": "https://github.com/material-components/material-web/blob/fb6798bc02409eb79b0f8f988825efe570f803bc/tokens/_md-sys-motion.scss",
+      "commit": "fb6798bc02409eb79b0f8f988825efe570f803bc",
+      "license": "Apache-2.0"
+    },
+    {
+      "title": "material-components-android — docs/theming/Motion.md (curve system overview)",
+      "url": "https://github.com/material-components/material-components-android/blob/ed6c81bd5a5cbdfc0374725ac1b8a37850969bf9/docs/theming/Motion.md",
+      "commit": "ed6c81bd5a5cbdfc0374725ac1b8a37850969bf9",
+      "license": "Apache-2.0"
+    }
+  ],
+  "easings": [
+    { "id": "emphasized", "materialToken": "md.sys.motion.easing.emphasized", "cssVar": "--ml-ease-emphasized", "value": "cubic-bezier(0.2, 0, 0, 1)", "use": "通用强调曲线,起止都在屏内的重要动效。" },
+    { "id": "emphasized-accelerate", "materialToken": "md.sys.motion.easing.emphasized.accelerate", "cssVar": "--ml-ease-emphasized-accelerate", "value": "cubic-bezier(0.3, 0, 0.8, 0.15)", "use": "强调型退场:元素离开屏幕或消失。" },
+    { "id": "emphasized-decelerate", "materialToken": "md.sys.motion.easing.emphasized.decelerate", "cssVar": "--ml-ease-emphasized-decelerate", "value": "cubic-bezier(0.05, 0.7, 0.1, 1)", "use": "强调型入场:元素进入屏幕或出现。" },
+    { "id": "standard", "materialToken": "md.sys.motion.easing.standard", "cssVar": "--ml-ease-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "use": "实用型动效,起止都在屏内。" },
+    { "id": "standard-accelerate", "materialToken": "md.sys.motion.easing.standard.accelerate", "cssVar": "--ml-ease-standard-accelerate", "value": "cubic-bezier(0.3, 0, 1, 1)", "use": "实用型退场。" },
+    { "id": "standard-decelerate", "materialToken": "md.sys.motion.easing.standard.decelerate", "cssVar": "--ml-ease-standard-decelerate", "value": "cubic-bezier(0, 0, 0, 1)", "use": "实用型入场。" },
+    { "id": "legacy", "materialToken": "md.sys.motion.easing.legacy", "cssVar": "--ml-ease-legacy", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "use": "旧版 FastOutSlowIn,兼容旧实现时使用。" },
+    { "id": "legacy-accelerate", "materialToken": "md.sys.motion.easing.legacy.accelerate", "cssVar": "--ml-ease-legacy-accelerate", "value": "cubic-bezier(0.4, 0, 1, 1)", "use": "旧版退场曲线。" },
+    { "id": "legacy-decelerate", "materialToken": "md.sys.motion.easing.legacy.decelerate", "cssVar": "--ml-ease-legacy-decelerate", "value": "cubic-bezier(0, 0, 0.2, 1)", "use": "旧版入场曲线。" },
+    { "id": "linear", "materialToken": "md.sys.motion.easing.linear", "cssVar": "--ml-ease-linear", "value": "cubic-bezier(0, 0, 1, 1)", "use": "匀速运动:加载、进度、持续的循环动效。" }
+  ],
+  "durations": [
+    { "id": "short1", "materialToken": "md.sys.motion.duration.short1", "cssVar": "--ml-duration-short1", "ms": 50 },
+    { "id": "short2", "materialToken": "md.sys.motion.duration.short2", "cssVar": "--ml-duration-short2", "ms": 100 },
+    { "id": "short3", "materialToken": "md.sys.motion.duration.short3", "cssVar": "--ml-duration-short3", "ms": 150 },
+    { "id": "short4", "materialToken": "md.sys.motion.duration.short4", "cssVar": "--ml-duration-short4", "ms": 200 },
+    { "id": "medium1", "materialToken": "md.sys.motion.duration.medium1", "cssVar": "--ml-duration-medium1", "ms": 250 },
+    { "id": "medium2", "materialToken": "md.sys.motion.duration.medium2", "cssVar": "--ml-duration-medium2", "ms": 300 },
+    { "id": "medium3", "materialToken": "md.sys.motion.duration.medium3", "cssVar": "--ml-duration-medium3", "ms": 350 },
+    { "id": "medium4", "materialToken": "md.sys.motion.duration.medium4", "cssVar": "--ml-duration-medium4", "ms": 400 },
+    { "id": "long1", "materialToken": "md.sys.motion.duration.long1", "cssVar": "--ml-duration-long1", "ms": 450 },
+    { "id": "long2", "materialToken": "md.sys.motion.duration.long2", "cssVar": "--ml-duration-long2", "ms": 500 },
+    { "id": "long3", "materialToken": "md.sys.motion.duration.long3", "cssVar": "--ml-duration-long3", "ms": 550 },
+    { "id": "long4", "materialToken": "md.sys.motion.duration.long4", "cssVar": "--ml-duration-long4", "ms": 600 },
+    { "id": "extra-long1", "materialToken": "md.sys.motion.duration.extra-long1", "cssVar": "--ml-duration-extra-long1", "ms": 700 },
+    { "id": "extra-long2", "materialToken": "md.sys.motion.duration.extra-long2", "cssVar": "--ml-duration-extra-long2", "ms": 800 },
+    { "id": "extra-long3", "materialToken": "md.sys.motion.duration.extra-long3", "cssVar": "--ml-duration-extra-long3", "ms": 900 },
+    { "id": "extra-long4", "materialToken": "md.sys.motion.duration.extra-long4", "cssVar": "--ml-duration-extra-long4", "ms": 1000 }
+  ]
+}

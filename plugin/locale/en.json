@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Motion library",
+    "description": "Open the local motion gallery from the “Motion library” entry in the sidebar: filter categories, preview recipes live, and copy recipe code. Agents can look up recipes with motion_search / motion_get and import new motions with motion_add, which rebuilds and verifies the library. Reads the local 动效库/ folder (location set by libraryRoot) and uploads nothing; disabling the plugin removes the entry and three tools while leaving library files untouched."
+  }
+}

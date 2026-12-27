@@ -1,0 +1,42 @@
+{
+  "name": "涟漪按钮",
+  "summary": "从指尖落下的位置扩散出一圈光,配合按下时的弹簧回缩,把点击做实。",
+  "size": "sm",
+  "order": 1,
+  "hint": "点一下，从落点看涟漪",
+  "bestFor": [
+    "主要操作按钮",
+    "表单提交",
+    "任何需要明确按压反馈的按钮"
+  ],
+  "tags": [
+    "按钮",
+    "button",
+    "ripple",
+    "涟漪",
+    "点击",
+    "按压",
+    "反馈"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ml-button-bg",
+      "default": "var(--ml-color-primary)",
+      "desc": "按钮底色。"
+    },
+    {
+      "name": "--ml-button-fg",
+      "default": "var(--ml-color-on-primary)",
+      "desc": "文字与图标颜色。"
+    },
+    {
+      "name": "--ml-ripple-color",
+      "default": "currentColor",
+      "desc": "涟漪颜色。"
+    }
+  ],
+  "a11y": "保留原生 <button> 与可见文字;有 focus-visible 焦点圈;涟漪容器带 aria-hidden。",
+  "reduced": "不生成涟漪,保留按下回缩与焦点样式。",
+  "source": "原创实现,参考 Material Ripple / state layer 的按压反馈思路。"
+}

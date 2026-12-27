@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T08:25:07.406Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 1236,
+    "height": 517
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 907
+  },
+  "frames": [
+    {
+      "label": "GUI · 学务工作台",
+      "caption": "浅色的「学务工作台」界面：侧栏、KPI 与柱状图。底下藏着 TUI。"
+    },
+    {
+      "label": "溶解中 · 前段",
+      "caption": "点「溶解，露出 TUI」：从下到上，像素块开始消失。"
+    },
+    {
+      "label": "溶解中 · 后段",
+      "caption": "更多的浅色 GUI 变成像素粉尘，底下的终端文字露出来。"
+    },
+    {
+      "label": "TUI · 青禾学务台",
+      "caption": "完整露出深色终端：原创的 80×24 虚构示例快照；再点可恢复 GUI。"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "三角裂幕",
+  "summary": "一整面彩色玻璃被切成三角色块：先让碎片飞回来拼好，再从中心把整面玻璃向外抽拉、撕开，露出下面的内容。",
+  "size": "lg",
+  "order": 1,
+  "hint": "点「重播」看拼合后被拉开，或「全屏拉开」遮住整个页面",
+  "bestFor": [
+    "落地页 / 产品发布的整屏开场",
+    "把「加载完成 → 进入内容」做成一个有仪式感的瞬间",
+    "作品集、活动页、主题章节的入口"
+  ],
+  "tags": [
+    "奇想",
+    "playground",
+    "三角",
+    "triangle",
+    "碎片",
+    "shard",
+    "拼合",
+    "加载",
+    "入场",
+    "全屏过渡",
+    "canvas",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    { "name": "--ml-tri-height", "default": "clamp(235px, 27vw, 300px)", "desc": "预览舞台高度。" },
+    { "name": "--ml-tri-height-mobile", "default": "265px", "desc": "≤600px 宽时的舞台高度。" },
+    { "name": "--ml-tri-radius", "default": "22px", "desc": "舞台圆角。" }
+  ],
+  "extras": [
+    "data-palette 可选 prism / ocean / ember；data-seed 是随机种子。",
+    "「全屏拉开」会在 body 上临时创建 .ml-tri-veil 遮罩，拼合 → 短停 → 整个抽开；完成后自动移除并解除滚动锁定。",
+    "Canvas 只在动画期间 requestAnimationFrame；静止时是一张画好的马赛克，离开视口不会耗电。",
+    "每个三角形都用同一个抖动的三角网格生成，所以色块是严丝合缝拼接的，不是散落的随机三角形。",
+    "要当整屏入场遮罩用：把 .ml-tri__stage 换成 position:fixed; inset:0; z-index 高的容器，或直接用「全屏拉开」模式。"
+  ],
+  "a11y": "画布 aria-hidden；揭示后的标题、说明和按钮都是真实 DOM 文本；两个操作是原生 button 并有 focus-visible 焦点圈。静态马赛克不承载信息，文字始终在读屏树里。",
+  "reduced": "不绘制、不播放任何三角动画：隐藏画布即显示内容；全屏拉开不执行。按钮保留，可直接看到结果内容。",
+  "source": "原创实现：抖动的三角网格 + Canvas 2D 物理轨迹。没有使用 Material 参数，也没有外部依赖。"
+}

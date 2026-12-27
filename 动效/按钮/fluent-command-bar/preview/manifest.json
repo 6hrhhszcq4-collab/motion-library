@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:27.023Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "收起",
+      "caption": "命令栏只剩一个「⋯」更多按钮。"
+    },
+    {
+      "label": "展开",
+      "caption": "点 ⋯：复制、固定、删除三个命令错峰滑出。"
+    },
+    {
+      "label": "悬停命令",
+      "caption": "鼠标移到命令上，出现 Fluent 的高亮底板。"
+    }
+  ]
+}

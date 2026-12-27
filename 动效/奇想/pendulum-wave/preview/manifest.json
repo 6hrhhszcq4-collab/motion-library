@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:34.245Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 307
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1013
+  },
+  "frames": [
+    {
+      "label": "钟摆波 · 第一拍",
+      "caption": "15 个彩色钟摆从同一起点甩出。"
+    },
+    {
+      "label": "钟摆波 · 第二拍",
+      "caption": "周期不同，摆动开始错开。"
+    },
+    {
+      "label": "钟摆波 · 第三拍",
+      "caption": "错开越来越明显，形成波浪。"
+    },
+    {
+      "label": "钟摆波 · 第四拍",
+      "caption": "波峰与波谷沿着一排钟摆流动。"
+    }
+  ]
+}

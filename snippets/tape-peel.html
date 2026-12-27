@@ -1,0 +1,22 @@
+<!-- 动效库 · tape-peel · 胶带撕开
+     依赖: motion/tokens.css + motion/motion.css + 动效/奇想/tape-peel/style.css + motion/motion.js + 动效/奇想/tape-peel/script.js
+     一张暖色便笺盖住下面的内容。抓住右下角的圆扣往左上拖，纸角会折回来、露出底下的一角；松手过了一半，整张纸就被撕走。
+-->
+<div class="ml-tape" data-ml-tape>
+  <div class="ml-tape__stage">
+    <div class="ml-tape__under">
+      <p class="ml-tape__kicker">UNDER THE TAPE</p>
+      <h4 class="ml-tape__title">被你发现了。</h4>
+      <p class="ml-tape__text">胶带撕开，底下是另一张纸：一句没来得及说出口的话，或者一个藏着的小彩蛋。</p>
+    </div>
+    <div class="ml-tape__sheet">
+      <span class="ml-tape__tape-strip" aria-hidden="true"></span>
+      <p class="ml-tape__kicker">STICKY NOTE · 01</p>
+      <h4 class="ml-tape__title">别急着读完。</h4>
+      <p class="ml-tape__text">右下角有一枚圆扣。抓住它，往左上拖，把这张纸角掀起来。</p>
+    </div>
+    <div class="ml-tape__fold" aria-hidden="true"></div>
+    <button class="ml-tape__handle" type="button" aria-label="拖住右下角，撕开便笺">撕开</button>
+    <button class="ml-tape__toggle" type="button" data-ml-tape-toggle>撕开看看</button>
+  </div>
+</div>

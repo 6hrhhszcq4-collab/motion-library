@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:38.801Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "空闲",
+      "caption": "「保存更改」主按钮，等待点击。"
+    },
+    {
+      "label": "正在保存",
+      "caption": "点击后图标变为旋转细环，副文案「正在保存，请稍候」。"
+    },
+    {
+      "label": "已保存",
+      "caption": "约 1.2 秒后变为绿色对勾与「已保存」。"
+    },
+    {
+      "label": "自动回到空闲",
+      "caption": "再停留一会儿自动复原，可再次保存。"
+    }
+  ]
+}

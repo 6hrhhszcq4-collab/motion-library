@@ -1,0 +1,37 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:57.430Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 1,
+    "width": 1236,
+    "height": 387
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1073
+  },
+  "frames": [
+    {
+      "label": "初始 · 马赛克",
+      "caption": "一整面彩色玻璃三角拼图，由抖动的三角网格组成。"
+    },
+    {
+      "label": "飞回拼合",
+      "caption": "点「重播」：碎片从四周飞回、严丝合缝地拼好。"
+    },
+    {
+      "label": "绷住",
+      "caption": "拼合完成后短暂停留，蓄力。"
+    },
+    {
+      "label": "向外抽拉",
+      "caption": "从中心把整面玻璃向外抽拉、撕开，露出下面的内容。"
+    },
+    {
+      "label": "打开完成",
+      "caption": "玻璃完全抽走，底层界面可见；点「全屏拉开」可在整个页面再做一次。"
+    }
+  ]
+}

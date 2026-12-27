@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:33:06.864Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 3,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "收起",
+      "caption": "标题行 + chevron 向下，详情隐藏。"
+    },
+    {
+      "label": "展开中",
+      "caption": "点击标题：chevron 翻转，内容从 0 高度平滑展开。"
+    },
+    {
+      "label": "已展开",
+      "caption": "详情完整显示并淡入。"
+    },
+    {
+      "label": "再次收起",
+      "caption": "再点一次平滑收起。"
+    }
+  ]
+}

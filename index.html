@@ -1,0 +1,2456 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>动效库 · Motion Library</title>
+  <meta name="description" content="一套给 AI 直接复用的网页动效库：Material 3 动效规范为底，包含加载、按钮、主题切换、界面切换与音乐播放器动画。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="motion/tokens.css">
+  <link rel="stylesheet" href="motion/motion.css">
+  <link rel="stylesheet" href="动效/按钮/fluent-command-bar/style.css">
+  <link rel="stylesheet" href="动效/按钮/fluent-toggle-switch/style.css">
+  <link rel="stylesheet" href="动效/表单/fluent-slider/style.css">
+  <link rel="stylesheet" href="动效/表单/fluent-textbox/style.css">
+  <link rel="stylesheet" href="动效/加载/fluent-loading-button/style.css">
+  <link rel="stylesheet" href="动效/界面切换/fluent-expander/style.css">
+  <link rel="stylesheet" href="动效/界面切换/fluent-tabs-ink/style.css">
+  <link rel="stylesheet" href="动效/界面切换/win-snap-layouts/style.css">
+  <link rel="stylesheet" href="动效/奇想/dither-dissolve/style.css">
+  <link rel="stylesheet" href="动效/奇想/jelly-grid/style.css">
+  <link rel="stylesheet" href="动效/奇想/pendulum-switch/style.css">
+  <link rel="stylesheet" href="动效/奇想/pendulum-wave/style.css">
+  <link rel="stylesheet" href="动效/奇想/tape-peel/style.css">
+  <link rel="stylesheet" href="动效/奇想/tri-emblem/style.css">
+  <link rel="stylesheet" href="动效/奇想/tri-shard/style.css">
+  <link rel="stylesheet" href="动效/奇想/tui-dissolve/style.css">
+  <link rel="stylesheet" href="动效/奇想/type-flip/style.css">
+  <link rel="stylesheet" href="动效/设计参考/settings-ui-reference/style.css">
+  <link rel="stylesheet" href="动效/主题/fluent-theme-switch/style.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ml-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <script src="motion/motion.js" defer></script>
+  <script src="动效/按钮/fluent-command-bar/script.js" defer></script>
+  <script src="动效/按钮/fluent-toggle-switch/script.js" defer></script>
+  <script src="动效/表单/fluent-slider/script.js" defer></script>
+  <script src="动效/表单/fluent-textbox/script.js" defer></script>
+  <script src="动效/加载/fluent-loading-button/script.js" defer></script>
+  <script src="动效/界面切换/fluent-expander/script.js" defer></script>
+  <script src="动效/界面切换/fluent-tabs-ink/script.js" defer></script>
+  <script src="动效/界面切换/win-snap-layouts/script.js" defer></script>
+  <script src="动效/奇想/dither-dissolve/script.js" defer></script>
+  <script src="动效/奇想/jelly-grid/script.js" defer></script>
+  <script src="动效/奇想/pendulum-switch/script.js" defer></script>
+  <script src="动效/奇想/pendulum-wave/script.js" defer></script>
+  <script src="动效/奇想/tape-peel/script.js" defer></script>
+  <script src="动效/奇想/tri-emblem/script.js" defer></script>
+  <script src="动效/奇想/tri-shard/script.js" defer></script>
+  <script src="动效/奇想/tui-dissolve/script.js" defer></script>
+  <script src="动效/奇想/type-flip/script.js" defer></script>
+  <script src="动效/设计参考/settings-ui-reference/script.js" defer></script>
+  <script src="动效/主题/fluent-theme-switch/script.js" defer></script>
+  <script src="assets/gallery.js" defer></script>
+</head>
+<body class="g-body g-home">
+  <a class="g-skip" href="#main">跳到内容</a>
+
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="index.html" aria-label="动效库首页">
+        <span class="g-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="10.5"></circle>
+            <path d="M16 5.5c5.8 0 10.5 4.7 10.5 10.5"></path>
+            <circle class="g-brand__dot" cx="16" cy="16" r="3.4"></circle>
+          </svg>
+        </span>
+        <span class="g-brand__text"><strong>动效库</strong><span>Motion Library</span></span>
+      </a>
+      <nav class="g-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">动效</a>
+        <a href="material.html">Material 规范</a>
+      </nav>
+      <div class="g-header__tools">
+        <button class="ml-theme-toggle" type="button" data-ml-theme-toggle data-ml-theme-persist aria-pressed="false" aria-label="切换深浅色主题">
+          <svg class="ml-theme-toggle__icon ml-theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.3"></circle>
+      <g class="ml-theme-toggle__rays">
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+      </g>
+    </svg>
+          <svg class="ml-theme-toggle__icon ml-theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.3 14.4A8.6 8.6 0 0 1 9.6 3.7a8.6 8.6 0 1 0 10.7 10.7Z"></path>
+    </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="g-hero" aria-labelledby="hero-title">
+      <div class="g-hero__copy">
+        <p class="g-eyebrow"><span class="g-eyebrow__dot"></span> MOTION LIBRARY <span class="g-eyebrow__ver">v1.1.0</span></p>
+        <h1 id="hero-title">让界面，<br><span class="g-hero__accent">动得恰到好处。</span></h1>
+        <p class="g-hero__lead">一份写给 AI 的网页动效说明书。Material 3 的物理动效基因，加上每天都能直接复用的加载、按钮、主题、转场、音乐播放器，以及一组不按常理出牌的「奇想」实验。</p>
+        <div class="g-hero__actions">
+          <a class="g-cta g-cta--primary" href="#catalog">
+            浏览 35 个动效
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"></path></svg>
+          </a>
+          <a class="g-cta" href="material.html">Material 规范与参数</a>
+        </div>
+        <dl class="g-stats">
+          <div><dt>35</dt><dd>可复用配方</dd></div>
+          <div><dt>8</dt><dd>分类文件夹</dd></div>
+          <div><dt>12</dt><dd>组官方弹簧</dd></div>
+          <div><dt>0</dt><dd>第三方依赖</dd></div>
+        </dl>
+      </div>
+
+      <div class="g-hero__visual" aria-hidden="true">
+        <div class="g-specimen">
+          <div class="g-specimen__glow"></div>
+          <div class="g-specimen__head">
+            <span>SPRING STUDY</span>
+            <span class="g-specimen__chip"><i></i> expressive · default spatial</span>
+          </div>
+          <div class="g-specimen__stage">
+            <svg class="g-specimen__curve" viewBox="0 0 520 300" fill="none">
+              <defs>
+                <linearGradient id="curve-grad" x1="24" y1="230" x2="500" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8fa0ff"/>
+                  <stop offset=".55" stop-color="#d7c4ff"/>
+                  <stop offset="1" stop-color="#ffb08a"/>
+                </linearGradient>
+                <filter id="dot-glow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <line x1="24" y1="236" x2="500" y2="236" class="g-specimen__axis"/>
+              <line x1="24" y1="80" x2="500" y2="80" class="g-specimen__axis g-specimen__axis--target"/>
+              <text x="24" y="66" class="g-specimen__label">target · 1.0</text>
+              <path class="g-specimen__path" pathLength="1" d="M24 236 C 62 236, 86 120, 128 86 C 160 58, 184 62, 208 96 C 230 128, 246 174, 274 160 C 298 148, 312 92, 344 98 C 370 103, 388 118, 414 112 C 446 105, 462 82, 500 80"/>
+              <circle cx="24" cy="236" r="5" fill="#fff"/>
+              <circle class="g-specimen__dot" r="7" fill="#ffbe98" filter="url(#dot-glow)">
+                <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto" path="M24 236 C 62 236, 86 120, 128 86 C 160 58, 184 62, 208 96 C 230 128, 246 174, 274 160 C 298 148, 312 92, 344 98 C 370 103, 388 118, 414 112 C 446 105, 462 82, 500 80"/>
+              </circle>
+            </svg>
+            <div class="g-specimen__badge g-specimen__badge--a"><span>damping</span><strong>0.8</strong></div>
+            <div class="g-specimen__badge g-specimen__badge--b"><span>stiffness</span><strong>380</strong></div>
+            <div class="g-specimen__badge g-specimen__badge--c"><span>derived</span><strong>460ms</strong></div>
+          </div>
+          <div class="g-specimen__foot">
+            <span>Material 3 Expressive</span>
+            <span>mass 1 · unit step response</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-catalog" id="catalog" aria-label="动效目录">
+      <div class="g-toolbar">
+        <div class="g-chips" role="group" aria-label="按分类筛选动效">
+          <button class="g-chip" type="button" data-filter="all" aria-pressed="true">全部 <span>35</span></button>
+          <button class="g-chip" type="button" data-filter="loading" aria-pressed="false">加载 <span>6</span></button>
+          <button class="g-chip" type="button" data-filter="buttons" aria-pressed="false">按钮 <span>5</span></button>
+          <button class="g-chip" type="button" data-filter="theme" aria-pressed="false">主题 <span>2</span></button>
+          <button class="g-chip" type="button" data-filter="transitions" aria-pressed="false">界面切换 <span>6</span></button>
+          <button class="g-chip" type="button" data-filter="music" aria-pressed="false">音乐播放器 <span>4</span></button>
+          <button class="g-chip" type="button" data-filter="playground" aria-pressed="false">奇想 <span>9</span></button>
+          <button class="g-chip" type="button" data-filter="reference" aria-pressed="false">设计参考 <span>1</span></button>
+          <button class="g-chip" type="button" data-filter="forms" aria-pressed="false">表单 <span>2</span></button>
+        </div>
+        <p class="g-toolbar__hint" id="filter-status" role="status" aria-live="polite">共 35 个配方 · 纯 CSS 与原生 JS，无依赖</p>
+      </div>
+      <div id="catalog-list">
+        <section class="cat cat--loading" id="cat-loading" data-category="loading" aria-labelledby="cat-title-loading">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">01</span>
+    <div class="cat__intro">
+      <p class="cat__en">Loading</p>
+      <h2 class="cat__title" id="cat-title-loading">等待,也可以有节奏。</h2>
+      <p class="cat__desc">环形、点阵、进度条、骨架屏与扩散涟漪。给不确定的等待一个清晰的进行时。</p>
+    </div>
+    <span class="cat__count"><strong>06</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--md recipe--loading" id="fluent-loading-button" data-recipe="fluent-loading-button" data-category="loading">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点按钮，模拟一次保存</p>
+    <div class="flb" data-flb data-flb-state="idle" style="--flb-accent:#0078d4">
+  <button class="flb__button" type="button" data-flb-button aria-busy="false">
+    <span class="flb__icon" aria-hidden="true">
+      <svg class="flb__glyph flb__glyph--save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 4.5h11.3L20 8.2v11.3H5Z"/><path d="M8.2 4.5v5.2h7V4.5M8.2 19.5v-5.7h7.6v5.7"/></svg>
+      <span class="flb__spinner"></span>
+      <svg class="flb__glyph flb__glyph--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.6l4.3 4.3L19 7.2"/></svg>
+    </span>
+    <span class="flb__label" data-flb-label>保存更改</span>
+  </button>
+  <p class="flb__sr" role="status" aria-live="polite" data-flb-status></p>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-loading-button</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 加载按钮 · 保存状态</h3>
+    <p class="recipe__summary">一个 Fluent 2 风格的主按钮状态机：点击保存后图标变成旋转细环与「正在保存…」，约 1.2 秒后变绿显示对勾与「已保存」，再自动回到空闲；含读屏状态与减弱动效。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-loading-button" aria-label="复制Fluent 加载按钮 · 保存状态的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/加载/fluent-loading-button/style.css + motion/motion.js + 动效/加载/fluent-loading-button/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-loading-button">&lt;div class="flb" data-flb data-flb-state="idle" style="--flb-accent:#0078d4"&gt;
+  &lt;button class="flb__button" type="button" data-flb-button aria-busy="false"&gt;
+    &lt;span class="flb__icon" aria-hidden="true"&gt;
+      &lt;svg class="flb__glyph flb__glyph--save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"&gt;&lt;path d="M5 4.5h11.3L20 8.2v11.3H5Z"/&gt;&lt;path d="M8.2 4.5v5.2h7V4.5M8.2 19.5v-5.7h7.6v5.7"/&gt;&lt;/svg&gt;
+      &lt;span class="flb__spinner"&gt;&lt;/span&gt;
+      &lt;svg class="flb__glyph flb__glyph--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"&gt;&lt;path d="M5 12.6l4.3 4.3L19 7.2"/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class="flb__label" data-flb-label&gt;保存更改&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;p class="flb__sr" role="status" aria-live="polite" data-flb-status&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--flb-accent</code><span class="param-list__default">#0078d4</span><p>空闲 / 加载中的按钮填充色，也用于托盘底纹。</p></li><li><code>--flb-ok</code><span class="param-list__default">#107c10</span><p>成功状态的语义绿。</p></li><li><code>--flb-min-width</code><span class="param-list__default">172px</span><p>按钮最小宽度；给最长文案留出稳定空间，避免状态切换时跳宽。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-flb]，状态由 data-flb-state 的 idle / loading / success 驱动；脚本自动初始化所有实例，动态插入后可调用 window.FluentLoadingButton.init()。</li><li>加载与成功为本地定时模拟（LOADING_MS = 1200、SUCCESS_MS = 1400，可在 script.js 顶部修改），不发送网络请求、不保存数据。</li><li>忙碌与成功使用 aria-disabled 而非原生 disabled，保持键盘焦点；脚本会忽略忙碌 / 成功期间的再次点击。</li><li>带视觉隐藏的 role=status 区域播报状态；未使用固定 id，同页可多实例，每个实例计时器独立。</li><li>若接入真实异步请求，可保留 CSS，自行管理 data-flb-state、文案与 ARIA，再用自己的 Promise 驱动状态切换。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格加载按钮，非微软官方，未复制 Fluent UI 源码；按钮比例、状态反馈与时长参考 Fluent 2 Design 与 Fluent UI React v9 motion tokens。加载 / 成功仅为本地状态演示，不代表真实网络请求。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--loading" id="loader-dots" data-recipe="loader-dots" data-category="loading">
+  <div class="recipe__stage">
+    
+    <span class="ml-dots" role="status" aria-label="加载中">
+  <i></i><i></i><i></i>
+</span>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">loader-dots</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">三点脉冲</h3>
+    <p class="recipe__summary">三个圆点错峰上浮,轻盈、紧凑,适合空间很小的加载提示。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="loader-dots" aria-label="复制三点脉冲的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-loader-dots">&lt;span class="ml-dots" role="status" aria-label="加载中"&gt;
+  &lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;
+&lt;/span&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-dots-size</code><span class="param-list__default">10px</span><p>单个圆点的直径。</p></li><li><code>--ml-dots-gap</code><span class="param-list__default">6px</span><p>圆点间距。</p></li><li><code>--ml-dots-color</code><span class="param-list__default">var(--ml-color-primary)</span><p>圆点颜色。</p></li><li><code>--ml-dots-duration</code><span class="param-list__default">1.05s</span><p>单次脉冲周期。</p></li></ul>
+          
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--loading" id="loader-linear" data-recipe="loader-linear" data-category="loading">
+  <div class="recipe__stage">
+    
+    <div class="ml-linear-progress" role="progressbar" aria-label="加载中"></div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">loader-linear</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">不确定进度条</h3>
+    <p class="recipe__summary">两段光条在轨道里错峰穿行,不知道要等多久时,先让人知道系统在动。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="loader-linear" aria-label="复制不确定进度条的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-loader-linear">&lt;div class="ml-linear-progress" role="progressbar" aria-label="加载中"&gt;&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-linear-width</code><span class="param-list__default">240px</span><p>轨道宽度。</p></li><li><code>--ml-linear-height</code><span class="param-list__default">4px</span><p>轨道高度。</p></li><li><code>--ml-linear-color</code><span class="param-list__default">var(--ml-color-primary)</span><p>进度条颜色。</p></li></ul>
+          
+          <p class="recipe__source">原创实现,结构参考 Material LinearProgressIndicator 的不确定性进度条。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--loading" id="loader-ripple" data-recipe="loader-ripple" data-category="loading">
+  <div class="recipe__stage">
+    
+    <span class="ml-ripple-loader" role="status" aria-label="加载中">
+  <i></i><i></i><i></i>
+</span>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">loader-ripple</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">涟漪加载</h3>
+    <p class="recipe__summary">三圈同心涟漪依次扩散,像声纳,也像一次安静的思考。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="loader-ripple" aria-label="复制涟漪加载的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-loader-ripple">&lt;span class="ml-ripple-loader" role="status" aria-label="加载中"&gt;
+  &lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;
+&lt;/span&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-ripple-loader-size</code><span class="param-list__default">72px</span><p>外圈直径。</p></li><li><code>--ml-ripple-loader-color</code><span class="param-list__default">var(--ml-color-primary)</span><p>涟漪颜色。</p></li></ul>
+          
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--loading" id="loader-skeleton" data-recipe="loader-skeleton" data-category="loading">
+  <div class="recipe__stage">
+    
+    <div class="ml-skeleton" role="status" aria-label="内容加载中">
+  <span class="ml-skeleton__line ml-skeleton__line--title"></span>
+  <span class="ml-skeleton__line"></span>
+  <span class="ml-skeleton__line" style="width: 92%"></span>
+  <span class="ml-skeleton__line ml-skeleton__line--short"></span>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">loader-skeleton</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">骨架屏微光</h3>
+    <p class="recipe__summary">几条灰色占位块上,一抹微光缓缓扫过。内容还没到,布局已经先站好了。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="loader-skeleton" aria-label="复制骨架屏微光的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-loader-skeleton">&lt;div class="ml-skeleton" role="status" aria-label="内容加载中"&gt;
+  &lt;span class="ml-skeleton__line ml-skeleton__line--title"&gt;&lt;/span&gt;
+  &lt;span class="ml-skeleton__line"&gt;&lt;/span&gt;
+  &lt;span class="ml-skeleton__line" style="width: 92%"&gt;&lt;/span&gt;
+  &lt;span class="ml-skeleton__line ml-skeleton__line--short"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-skeleton-width</code><span class="param-list__default">280px</span><p>骨架屏最大宽度。</p></li><li><code>--ml-skeleton-gap</code><span class="param-list__default">10px</span><p>行间距。</p></li><li><code>--ml-skeleton-line-height</code><span class="param-list__default">12px</span><p>普通行高。</p></li></ul>
+          
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--loading" id="loader-spinner" data-recipe="loader-spinner" data-category="loading">
+  <div class="recipe__stage">
+    
+    <svg class="ml-spinner" viewBox="0 0 48 48" role="progressbar" aria-label="加载中">
+  <circle class="ml-spinner__track" cx="24" cy="24" r="20"></circle>
+  <circle class="ml-spinner__arc" cx="24" cy="24" r="20"></circle>
+</svg>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">loader-spinner</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">环形加载</h3>
+    <p class="recipe__summary">Material 3 风格的不确定进度环:整体旋转,弧线同时伸缩,像一次平稳的呼吸。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="loader-spinner" aria-label="复制环形加载的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-loader-spinner">&lt;svg class="ml-spinner" viewBox="0 0 48 48" role="progressbar" aria-label="加载中"&gt;
+  &lt;circle class="ml-spinner__track" cx="24" cy="24" r="20"&gt;&lt;/circle&gt;
+  &lt;circle class="ml-spinner__arc" cx="24" cy="24" r="20"&gt;&lt;/circle&gt;
+&lt;/svg&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-spinner-size</code><span class="param-list__default">44px</span><p>整体直径。</p></li><li><code>--ml-spinner-width</code><span class="param-list__default">4</span><p>SVG 描边宽度。</p></li><li><code>--ml-spinner-color</code><span class="param-list__default">var(--ml-color-primary)</span><p>圆环颜色。</p></li><li><code>--ml-spinner-duration</code><span class="param-list__default">1.4s</span><p>旋转一圈与弧线伸缩的周期。</p></li></ul>
+          
+          <p class="recipe__source">原创实现,样式参考 Material 3 CircularProgressIndicator 的旋转 + 伸缩结构。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--buttons" id="cat-buttons" data-category="buttons" aria-labelledby="cat-title-buttons">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">02</span>
+    <div class="cat__intro">
+      <p class="cat__en">Buttons</p>
+      <h2 class="cat__title" id="cat-title-buttons">每一次点击,都有回应。</h2>
+      <p class="cat__desc">按压涟漪、箭头滑移、点赞回弹。反馈明确,但不过分抢戏。</p>
+    </div>
+    <span class="cat__count"><strong>05</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--sm recipe--buttons" id="button-arrow" data-recipe="button-arrow" data-category="buttons">
+  <div class="recipe__stage">
+    <p class="recipe__hint">悬停或聚焦按钮</p>
+    <button class="ml-button ml-button--outline ml-arrow-button" type="button">
+  <span>查看详情</span>
+  <span class="ml-arrow-button__icons" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"></path></svg>
+    <svg viewBox="0 0 20 20"><path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"></path></svg>
+  </span>
+</button>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">button-arrow</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">箭头滑移按钮</h3>
+    <p class="recipe__summary">悬停或聚焦时,旧箭头滑出、新箭头从另一侧滑入,暗示「继续前进」。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="button-arrow" aria-label="复制箭头滑移按钮的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-button-arrow">&lt;button class="ml-button ml-button--outline ml-arrow-button" type="button"&gt;
+  &lt;span&gt;查看详情&lt;/span&gt;
+  &lt;span class="ml-arrow-button__icons" aria-hidden="true"&gt;
+    &lt;svg viewBox="0 0 20 20"&gt;&lt;path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"&gt;&lt;/path&gt;&lt;/svg&gt;
+    &lt;svg viewBox="0 0 20 20"&gt;&lt;path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"&gt;&lt;/path&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-button-bg</code><span class="param-list__default">var(--ml-color-surface)</span><p>按钮底色。</p></li><li><code>--ml-button-fg</code><span class="param-list__default">var(--ml-color-ink)</span><p>文字与箭头颜色。</p></li></ul>
+          
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--buttons" id="button-like" data-recipe="button-like" data-category="buttons">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点一下喜欢</p>
+    <button class="ml-like" type="button" aria-pressed="false" aria-label="喜欢" data-ml-like>
+  <span class="ml-like__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z"></path></svg>
+  </span>
+  <span class="ml-like__count" data-ml-like-count>128</span>
+</button>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">button-like</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">点赞按钮</h3>
+    <p class="recipe__summary">心心填色、轻轻回弹,再扩散一圈细环;计数自动 +1 / -1,取消时也收得干净。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="button-like" aria-label="复制点赞按钮的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-button-like">&lt;button class="ml-like" type="button" aria-pressed="false" aria-label="喜欢" data-ml-like&gt;
+  &lt;span class="ml-like__icon" aria-hidden="true"&gt;
+    &lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z"&gt;&lt;/path&gt;&lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;span class="ml-like__count" data-ml-like-count&gt;128&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-like-color</code><span class="param-list__default">var(--ml-like-color)</span><p>已喜欢状态的颜色。</p></li></ul>
+          
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--buttons" id="button-ripple" data-recipe="button-ripple" data-category="buttons">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点一下，从落点看涟漪</p>
+    <button class="ml-button" type="button" data-ml-ripple>开始创作</button>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">button-ripple</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">涟漪按钮</h3>
+    <p class="recipe__summary">从指尖落下的位置扩散出一圈光,配合按下时的弹簧回缩,把点击做实。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="button-ripple" aria-label="复制涟漪按钮的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-button-ripple">&lt;button class="ml-button" type="button" data-ml-ripple&gt;开始创作&lt;/button&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-button-bg</code><span class="param-list__default">var(--ml-color-primary)</span><p>按钮底色。</p></li><li><code>--ml-button-fg</code><span class="param-list__default">var(--ml-color-on-primary)</span><p>文字与图标颜色。</p></li><li><code>--ml-ripple-color</code><span class="param-list__default">currentColor</span><p>涟漪颜色。</p></li></ul>
+          
+          <p class="recipe__source">原创实现,参考 Material Ripple / state layer 的按压反馈思路。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--buttons" id="fluent-command-bar" data-recipe="fluent-command-bar" data-category="buttons">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点 ⋯ 展开命令</p>
+    <div class="fcb" data-fcb data-open="false" style="--fcb-accent:#0078d4">
+  <button class="fcb__more" type="button" aria-expanded="false" aria-controls="fcb-actions" aria-label="更多命令" data-fcb-toggle>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>
+  </button>
+  <div class="fcb__actions" id="fcb-actions" inert data-fcb-actions>
+    <button class="fcb__item" type="button" data-fcb-item style="--i:0" aria-label="复制">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>复制</span>
+    </button>
+    <button class="fcb__item" type="button" data-fcb-item style="--i:1" aria-label="固定">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/></svg><span>固定</span>
+    </button>
+    <button class="fcb__item fcb__item--danger" type="button" data-fcb-item style="--i:2" aria-label="删除">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V5h6v2M6 7l1 12h10l1-12M10 11v5M14 11v5"/></svg><span>删除</span>
+    </button>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-command-bar</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 命令栏 · 溢出展开</h3>
+    <p class="recipe__summary">一个可展开的 Fluent 2 命令栏：点 ⋯ 后，复制、固定、删除三个命令依次滑出，按钮错峰淡入；再点收起，只留下一个更多按钮。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-command-bar" aria-label="复制Fluent 命令栏 · 溢出展开的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/按钮/fluent-command-bar/style.css + motion/motion.js + 动效/按钮/fluent-command-bar/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-command-bar">&lt;div class="fcb" data-fcb data-open="false" style="--fcb-accent:#0078d4"&gt;
+  &lt;button class="fcb__more" type="button" aria-expanded="false" aria-controls="fcb-actions" aria-label="更多命令" data-fcb-toggle&gt;
+    &lt;svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;circle cx="6" cy="12" r="1.6" fill="currentColor"/&gt;&lt;circle cx="12" cy="12" r="1.6" fill="currentColor"/&gt;&lt;circle cx="18" cy="12" r="1.6" fill="currentColor"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="fcb__actions" id="fcb-actions" inert data-fcb-actions&gt;
+    &lt;button class="fcb__item" type="button" data-fcb-item style="--i:0" aria-label="复制"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;rect x="9" y="9" width="10" height="10" rx="2"/&gt;&lt;path d="M5 15V6a2 2 0 0 1 2-2h9"/&gt;&lt;/svg&gt;&lt;span&gt;复制&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="fcb__item" type="button" data-fcb-item style="--i:1" aria-label="固定"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/&gt;&lt;path d="M12 13v7"/&gt;&lt;/svg&gt;&lt;span&gt;固定&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="fcb__item fcb__item--danger" type="button" data-fcb-item style="--i:2" aria-label="删除"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M4 7h16M9 7V5h6v2M6 7l1 12h10l1-12M10 11v5M14 11v5"/&gt;&lt;/svg&gt;&lt;span&gt;删除&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--fcb-accent</code><span class="param-list__default">#0078d4</span><p>更多按钮展开时的强调色与焦点外框。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-fcb]；aria-expanded / data-open 同步，actions 关闭时 inert；动态插入可调用 window.FluentCommandBar.init()。</li><li>点 ⋯ 展开：宽度 260ms，命令按钮错峰（每项 45ms）滑入淡入；再点、Esc、点击外部或点任一命令都会收起。</li><li>多个实例时请修改 aria-controls 与 actions 的 id（示例 fcb-actions）避免重复。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格命令栏，非微软官方；展开节奏、圆角与错峰动画参考 Fluent 2 与 Fluent UI React v9 motion tokens（200–300ms curveDecelerateMax）。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--buttons" id="fluent-toggle-switch" data-recipe="fluent-toggle-switch" data-category="buttons">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点整行，或按 Space 切换</p>
+    <div class="ftsw" data-ftsw data-ftsw-motion="on" style="--ftsw-accent:#0078d4">
+  <button class="ftsw__control" type="button" role="switch" aria-checked="true" aria-label="专注模式" data-ftsw-control>
+    <span class="ftsw__label">专注模式</span>
+    <span class="ftsw__track" aria-hidden="true"><span class="ftsw__thumb"></span></span>
+  </button>
+  <span class="ftsw__sr" role="status" data-ftsw-state>已开启</span>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-toggle-switch</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 开关 · ToggleSwitch</h3>
+    <p class="recipe__summary">一个 Fluent 2 风格的设置行开关：整行可点，胶囊轨道与 12px thumb 在 200ms 内滑到另一侧，状态文字同步切换；支持键盘与减弱动效。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-toggle-switch" aria-label="复制Fluent 开关 · ToggleSwitch的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/按钮/fluent-toggle-switch/style.css + motion/motion.js + 动效/按钮/fluent-toggle-switch/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-toggle-switch">&lt;div class="ftsw" data-ftsw data-ftsw-motion="on" style="--ftsw-accent:#0078d4"&gt;
+  &lt;button class="ftsw__control" type="button" role="switch" aria-checked="true" aria-label="专注模式" data-ftsw-control&gt;
+    &lt;span class="ftsw__label"&gt;专注模式&lt;/span&gt;
+    &lt;span class="ftsw__track" aria-hidden="true"&gt;&lt;span class="ftsw__thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;span class="ftsw__sr" role="status" data-ftsw-state&gt;已开启&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ftsw-accent</code><span class="param-list__default">#0078d4</span><p>开启状态与状态点使用的强调色。</p></li><li><code>--ftsw-max-width</code><span class="param-list__default">440px</span><p>整行卡片的宽度上限；空间不足时随容器流式收缩。</p></li><li><code>--ftsw-duration</code><span class="param-list__default">200ms</span><p>thumb 位移与颜色过渡时长。</p></li><li><code>data-ftsw-motion</code><span class="param-list__default">on</span><p>设为 off 时 CSS 层的过渡全部即时完成。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-ftsw] 即全部范围；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentSwitch.init()。</li><li>aria-checked 是唯一状态源：初始化时脚本据此同步可见的状态文字（已开启 / 已关闭）。</li><li>支持同页多个实例：无固定 id，每个实例独立切换；深色模式用祖先或根容器的 data-theme=dark。</li><li>动画完全由 CSS 承担（200ms thumb 位移、颜色与状态点同步），脚本只负责状态与文案；不需要计时器。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格开关，非微软官方，未复制 Fluent UI 源码；40×20 轨道、12px thumb 与 durationNormal 200ms / curveDecelerateMax 等节奏参考 Fluent UI React v9 与 Fluent 2 设计资料。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--theme" id="cat-theme" data-category="theme" aria-labelledby="cat-title-theme">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">03</span>
+    <div class="cat__intro">
+      <p class="cat__en">Theme</p>
+      <h2 class="cat__title" id="cat-title-theme">从白昼,滑入夜色。</h2>
+      <p class="cat__desc">日月图标弹簧切换,再加一个从指尖扩散的圆形揭示,让换肤成为值得期待的小事。</p>
+    </div>
+    <span class="cat__count"><strong>02</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--md recipe--theme" id="fluent-theme-switch" data-recipe="fluent-theme-switch" data-category="theme">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点右下角开关，昼夜交替</p>
+    <div class="ftheme" data-ftheme data-mode="light" data-ftheme-motion="on" style="--ftheme-accent:#0078d4">
+  <button class="ftheme__switch" type="button" role="switch" aria-checked="false" aria-label="深色模式" data-ftheme-switch>
+    <span class="ftheme__scene ftheme__scene--day" aria-hidden="true"></span>
+    <span class="ftheme__scene ftheme__scene--night" aria-hidden="true">
+      <span class="ftheme__moon"></span>
+      <span class="ftheme__stars"></span>
+    </span>
+    <span class="ftheme__badge" data-ftheme-badge aria-hidden="true">浅色模式</span>
+    <span class="ftheme__track" aria-hidden="true"><span class="ftheme__thumb"></span></span>
+  </button>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-theme-switch</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 明暗切换 · 云母过渡</h3>
+    <p class="recipe__summary">整块昼夜场景就是按钮：点击后蓝粉白昼渐变为深蓝紫夜空，星点浮现、月牙轻落到位，右下角迷你开关同步滑到右侧；原创 Fluent 风格，非微软官方动画。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-theme-switch" aria-label="复制Fluent 明暗切换 · 云母过渡的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/主题/fluent-theme-switch/style.css + motion/motion.js + 动效/主题/fluent-theme-switch/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-theme-switch">&lt;div class="ftheme" data-ftheme data-mode="light" data-ftheme-motion="on" style="--ftheme-accent:#0078d4"&gt;
+  &lt;button class="ftheme__switch" type="button" role="switch" aria-checked="false" aria-label="深色模式" data-ftheme-switch&gt;
+    &lt;span class="ftheme__scene ftheme__scene--day" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="ftheme__scene ftheme__scene--night" aria-hidden="true"&gt;
+      &lt;span class="ftheme__moon"&gt;&lt;/span&gt;
+      &lt;span class="ftheme__stars"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="ftheme__badge" data-ftheme-badge aria-hidden="true"&gt;浅色模式&lt;/span&gt;
+    &lt;span class="ftheme__track" aria-hidden="true"&gt;&lt;span class="ftheme__thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ftheme-accent</code><span class="param-list__default">#0078d4</span><p>开关开启时的强调色。</p></li><li><code>--ftheme-max-width</code><span class="param-list__default">460px</span><p>卡片最大宽度；更窄时随容器收缩，≤380px 进入紧凑排版。</p></li><li><code>--ftheme-duration</code><span class="param-list__default">320ms</span><p>整卡夜色遮罩、夜幕、月牙、文字与边框的过渡时长。</p></li><li><code>--ftheme-switch-duration</code><span class="param-list__default">200ms</span><p>开关 thumb 位移与轨道颜色时长。</p></li><li><code>data-ftheme-motion</code><span class="param-list__default">on</span><p>设为 off 时所有过渡立即完成。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-ftheme]；aria-checked 是唯一状态源，脚本据此同步 data-mode（light/dark）与预览角标；无固定 id，可同页多实例。</li><li>组件只切换自身卡片的明暗，不改 html 的 data-theme，也不影响宿主其他区域；接入真实站点时请在自己的状态回调里同步全局主题。</li><li>原创动画声明：公开 Fluent 2 文档与 Windows 11 常规行为中没有可核实的官方深色切换过渡；本组件为原创 Fluent 风格实现，不是微软官方动画或复刻。</li><li>静态初始化后自动运行所有实例，动态插入可调用 window.FluentThemeSwitch.init()；深色模式颜色不依赖宿主 data-theme，由根容器 data-mode 控制。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格明暗切换动画，非微软官方，未复制 Fluent UI / Windows 源码；公开 Fluent 2 文档未见官方深色切换过渡规范。320ms 为配方自选，200ms/150ms 与曲线参考 Fluent UI React v9 motion tokens 与 Fluent 2 Design。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--lg recipe--theme" id="theme-toggle" data-recipe="theme-toggle" data-category="theme">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点一下，让整个页面换季</p>
+    <button class="ml-theme-toggle" type="button" data-ml-theme-toggle aria-pressed="false" aria-label="切换深浅色主题">
+    <svg class="ml-theme-toggle__icon ml-theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.3"></circle>
+      <g class="ml-theme-toggle__rays">
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+      </g>
+    </svg>
+    <svg class="ml-theme-toggle__icon ml-theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.3 14.4A8.6 8.6 0 0 1 9.6 3.7a8.6 8.6 0 1 0 10.7 10.7Z"></path>
+    </svg>
+</button>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">theme-toggle</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">明暗主题 · 圆形揭示</h3>
+    <p class="recipe__summary">太阳与月亮在按钮里弹簧交替;整个页面从点击位置圆形揭开新主题,像拉开一扇窗。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="theme-toggle" aria-label="复制明暗主题 · 圆形揭示的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-theme-toggle">&lt;button class="ml-theme-toggle" type="button" data-ml-theme-toggle aria-pressed="false" aria-label="切换深浅色主题"&gt;
+    &lt;svg class="ml-theme-toggle__icon ml-theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"&gt;
+      &lt;circle cx="12" cy="12" r="4.3"&gt;&lt;/circle&gt;
+      &lt;g class="ml-theme-toggle__rays"&gt;
+        &lt;path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"&gt;&lt;/path&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;svg class="ml-theme-toggle__icon ml-theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"&gt;
+      &lt;path d="M20.3 14.4A8.6 8.6 0 0 1 9.6 3.7a8.6 8.6 0 1 0 10.7 10.7Z"&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-theme-toggle-size</code><span class="param-list__default">46px</span><p>按钮直径。</p></li><li><code>--ml-ease-emphasized</code><span class="param-list__default">cubic-bezier(0.2, 0, 0, 1)</span><p>圆形揭示的缓动。</p></li></ul>
+          <ul class="recipe__extras"><li>点击后脚本把 &lt;html&gt; 的 data-theme 设成 dark 或 light;请用 [data-theme="dark"] 定义你的暗色变量,本库默认调色板已内置一套。</li><li>想记住用户选择:在任意一个开关上加 data-ml-theme-persist;脚本会读写 localStorage 的 ml-theme 键。</li><li>圆形揭示使用 View Transitions API;不支持或 prefers-reduced-motion 时直接切换主题。</li></ul>
+          <p class="recipe__source">原创配方;View Transitions API 圆形揭示为通用 Web 技术,Material 3 的 easing token 用于曲线。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--transitions" id="cat-transitions" data-category="transitions" aria-labelledby="cat-title-transitions">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">04</span>
+    <div class="cat__intro">
+      <p class="cat__en">Transitions</p>
+      <h2 class="cat__title" id="cat-title-transitions">画面换场,不丢方向感。</h2>
+      <p class="cat__desc">把 Material 的三种代表性转场做成网页配方:淡出淡入、共享轴与容器变换。</p>
+    </div>
+    <span class="cat__count"><strong>06</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--lg recipe--transitions" id="card-expand" data-recipe="card-expand" data-category="transitions">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点「展开卡片」</p>
+    <div class="ml-expand" data-ml-expand>
+  <article class="ml-expand-card" data-ml-expand-card>
+    <div class="ml-expand-art ml-expand-card__art" aria-hidden="true"></div>
+    <div class="ml-expand-card__body">
+      <p class="ml-expand-card__eyebrow">FEATURED · 01</p>
+      <h3 class="ml-expand-card__title">夜航电台</h3>
+      <p class="ml-expand-card__text">给深夜留一束不吵的光。</p>
+      <button class="ml-button ml-button--outline ml-button--small" type="button" data-ml-expand-open="ml-expand-demo-detail">展开卡片</button>
+    </div>
+  </article>
+  <div class="ml-expand-detail" id="ml-expand-demo-detail" data-ml-expand-detail hidden>
+    <div class="ml-expand-detail__backdrop" data-ml-expand-close></div>
+    <div class="ml-expand-detail__panel" data-ml-expand-panel role="dialog" aria-modal="true" aria-labelledby="ml-expand-demo-title" tabindex="-1">
+      <button class="ml-expand-detail__close" type="button" data-ml-expand-close aria-label="关闭详情">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"></path></svg>
+      </button>
+      <div class="ml-expand-art ml-expand-detail__art" aria-hidden="true"></div>
+      <p class="ml-expand-card__eyebrow">FEATURED · 01</p>
+      <h3 class="ml-expand-detail__title" id="ml-expand-demo-title">夜航电台</h3>
+      <p class="ml-expand-detail__lead">给深夜留一束不吵的光。</p>
+      <p class="ml-expand-detail__text">一张为夜晚准备的概念歌单:低速的鼓点、远处的合成器,还有一点点海风。十二首歌,陪你从午夜走到天亮。</p>
+      <ul class="ml-expand-detail__tags">
+        <li>夜晚</li>
+        <li>电台</li>
+        <li>轻电子</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">card-expand</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">卡片展开 · 容器变换</h3>
+    <p class="recipe__summary">一张卡片在点击后展开成详情层:同一个小卡片变成大面板,内容位置连续,视线不用重新寻找。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="card-expand" aria-label="复制卡片展开 · 容器变换的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-card-expand">&lt;div class="ml-expand" data-ml-expand&gt;
+  &lt;article class="ml-expand-card" data-ml-expand-card&gt;
+    &lt;div class="ml-expand-art ml-expand-card__art" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="ml-expand-card__body"&gt;
+      &lt;p class="ml-expand-card__eyebrow"&gt;FEATURED · 01&lt;/p&gt;
+      &lt;h3 class="ml-expand-card__title"&gt;夜航电台&lt;/h3&gt;
+      &lt;p class="ml-expand-card__text"&gt;给深夜留一束不吵的光。&lt;/p&gt;
+      &lt;button class="ml-button ml-button--outline ml-button--small" type="button" data-ml-expand-open="ml-expand-demo-detail"&gt;展开卡片&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;div class="ml-expand-detail" id="ml-expand-demo-detail" data-ml-expand-detail hidden&gt;
+    &lt;div class="ml-expand-detail__backdrop" data-ml-expand-close&gt;&lt;/div&gt;
+    &lt;div class="ml-expand-detail__panel" data-ml-expand-panel role="dialog" aria-modal="true" aria-labelledby="ml-expand-demo-title" tabindex="-1"&gt;
+      &lt;button class="ml-expand-detail__close" type="button" data-ml-expand-close aria-label="关闭详情"&gt;
+        &lt;svg viewBox="0 0 20 20" aria-hidden="true"&gt;&lt;path d="M5 5l10 10M15 5 5 15"&gt;&lt;/path&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;div class="ml-expand-art ml-expand-detail__art" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;p class="ml-expand-card__eyebrow"&gt;FEATURED · 01&lt;/p&gt;
+      &lt;h3 class="ml-expand-detail__title" id="ml-expand-demo-title"&gt;夜航电台&lt;/h3&gt;
+      &lt;p class="ml-expand-detail__lead"&gt;给深夜留一束不吵的光。&lt;/p&gt;
+      &lt;p class="ml-expand-detail__text"&gt;一张为夜晚准备的概念歌单:低速的鼓点、远处的合成器,还有一点点海风。十二首歌,陪你从午夜走到天亮。&lt;/p&gt;
+      &lt;ul class="ml-expand-detail__tags"&gt;
+        &lt;li&gt;夜晚&lt;/li&gt;
+        &lt;li&gt;电台&lt;/li&gt;
+        &lt;li&gt;轻电子&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-ease-emphasized</code><span class="param-list__default">cubic-bezier(0.2, 0, 0, 1)</span><p>容器形变的缓动。</p></li></ul>
+          <ul class="recipe__extras"><li>data-ml-expand-open="&lt;详情容器 id&gt;" 指向要展开的详情层;data-ml-expand-card 是形态的起点,data-ml-expand-panel 是终点。</li><li>优先用 View Transitions API 让卡片快照形变到面板;不支持时降级为从下向上的弹簧淡入。</li><li>同页面需要多个可展开卡片时,请复制片段并保证每个详情层的 id 唯一。</li></ul>
+          <p class="recipe__source">原创网页实现,思路参考 Material 3 的 container transform 模式;形变使用浏览器原生 View Transitions API。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--transitions" id="fluent-expander" data-recipe="fluent-expander" data-category="transitions">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点标题展开 / 收起</p>
+    <div class="fexp" data-fexp data-fexp-motion="on">
+  <button class="fexp__head" type="button" id="fexp-trigger" aria-expanded="false" aria-controls="fexp-panel" data-fexp-trigger>
+    <span class="fexp__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 3.5h7.2L19 8.3v12.2H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 3.7v4.8h4.7M9 12.3h5.3M9 16h3.5"/></svg>
+    </span>
+    <span class="fexp__titles">
+      <span class="fexp__title">交付说明</span>
+      <span class="fexp__subtitle">格式、字体与授权范围</span>
+    </span>
+    <span class="fexp__chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>
+    </span>
+  </button>
+
+  <div class="fexp__region" id="fexp-panel" role="region" aria-label="交付说明详情" data-fexp-region inert aria-hidden="true">
+    <div class="fexp__clip">
+      <div class="fexp__body">
+        <div class="fexp__body-inner">
+          <p class="fexp__text">包含 3 个页面、深浅两套配色和间距标注。</p>
+          <ul class="fexp__tags" aria-label="包含内容">
+            <li>3 个页面</li>
+            <li>深浅两套</li>
+            <li>间距标注</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-expander</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 展开详情 · Expander</h3>
+    <p class="recipe__summary">一张 Fluent 2 风格的展开详情卡：点标题后 chevron 翻转，内容从 0 高度以 300ms 平滑展开并淡入；支持键盘、inert 与减弱动效。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-expander" aria-label="复制Fluent 展开详情 · Expander的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/界面切换/fluent-expander/style.css + motion/motion.js + 动效/界面切换/fluent-expander/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-expander">&lt;div class="fexp" data-fexp data-fexp-motion="on"&gt;
+  &lt;button class="fexp__head" type="button" id="fexp-trigger" aria-expanded="false" aria-controls="fexp-panel" data-fexp-trigger&gt;
+    &lt;span class="fexp__icon" aria-hidden="true"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"&gt;&lt;path d="M7 3.5h7.2L19 8.3v12.2H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/&gt;&lt;path d="M14 3.7v4.8h4.7M9 12.3h5.3M9 16h3.5"/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class="fexp__titles"&gt;
+      &lt;span class="fexp__title"&gt;交付说明&lt;/span&gt;
+      &lt;span class="fexp__subtitle"&gt;格式、字体与授权范围&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="fexp__chevron" aria-hidden="true"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"&gt;&lt;path d="M6 9.5l6 6 6-6"/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;div class="fexp__region" id="fexp-panel" role="region" aria-label="交付说明详情" data-fexp-region inert aria-hidden="true"&gt;
+    &lt;div class="fexp__clip"&gt;
+      &lt;div class="fexp__body"&gt;
+        &lt;div class="fexp__body-inner"&gt;
+          &lt;p class="fexp__text"&gt;包含 3 个页面、深浅两套配色和间距标注。&lt;/p&gt;
+          &lt;ul class="fexp__tags" aria-label="包含内容"&gt;
+            &lt;li&gt;3 个页面&lt;/li&gt;
+            &lt;li&gt;深浅两套&lt;/li&gt;
+            &lt;li&gt;间距标注&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--fexp-accent</code><span class="param-list__default">#0078d4</span><p>文档图标与其淡底的强调色。</p></li><li><code>--fexp-max-width</code><span class="param-list__default">480px</span><p>卡片最大宽度；空间不足时随容器收缩。</p></li><li><code>--fexp-duration</code><span class="param-list__default">300ms</span><p>高度展开 / 收起、chevron 旋转与内容位移的时长。</p></li><li><code>data-fexp-motion</code><span class="param-list__default">on</span><p>设为 off 时所有过渡即时完成。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-fexp]；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentExpander.init()。</li><li>状态源是触发按钮的 aria-expanded；脚本据此同步根容器 data-open、内容区 inert 与 aria-hidden。</li><li>多个实例时，把内容区 id（示例 fexp-panel）与按钮 aria-controls 成对改为唯一值；脚本通过 aria-controls 找区域，不依赖固定 id。</li><li>高度用 CSS grid-template-rows: 0fr → 1fr 过渡（300ms curveDecelerateMax），无需写死像素；如浏览器过旧只会失去平滑高度变化，开合照常。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格 Expander，非微软官方，未复制 Fluent UI 源码；300ms curveDecelerateMax、150ms 悬停等节奏参考 Fluent UI React v9 motion tokens 与 Fluent 2 设计资料。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--transitions" id="fluent-tabs-ink" data-recipe="fluent-tabs-ink" data-category="transitions">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点标签，或按 ← → 切换</p>
+    <div class="ftabs" data-ftabs data-ftabs-motion="on" style="--ft-accent:#0078d4">
+  <div class="ftabs__list" role="tablist" aria-label="项目视图" data-ftabs-list>
+    <button class="ftabs__tab" type="button" role="tab" id="ftabs-tab-overview" aria-controls="ftabs-panel-overview" aria-selected="true" tabindex="0">概览</button>
+    <button class="ftabs__tab" type="button" role="tab" id="ftabs-tab-activity" aria-controls="ftabs-panel-activity" aria-selected="false" tabindex="-1">动态</button>
+    <button class="ftabs__tab" type="button" role="tab" id="ftabs-tab-files" aria-controls="ftabs-panel-files" aria-selected="false" tabindex="-1">文件</button>
+    <span class="ftabs__ink" aria-hidden="true"></span>
+  </div>
+
+  <div class="ftabs__surface">
+    <section class="ftabs__panel" id="ftabs-panel-overview" role="tabpanel" aria-labelledby="ftabs-tab-overview">
+      <p class="ftabs__eyebrow">Overview</p>
+      <h3 class="ftabs__title">把进展摊开来看</h3>
+      <p class="ftabs__body">设计、开发与测试共用一条时间线；本周完成 6 项，还有 3 项在推进。</p>
+      <p class="ftabs__meta"><span class="ftabs__dot" aria-hidden="true"></span>本周进度 <strong>68%</strong></p>
+    </section>
+
+    <section class="ftabs__panel" id="ftabs-panel-activity" role="tabpanel" aria-labelledby="ftabs-tab-activity" hidden>
+      <p class="ftabs__eyebrow">Activity</p>
+      <h3 class="ftabs__title">每一次改动都有迹可循</h3>
+      <p class="ftabs__body">最近 24 小时新增了 4 条评审意见，2 个议题已解决，1 个等你确认。</p>
+      <p class="ftabs__meta"><span class="ftabs__dot" aria-hidden="true"></span>最新动态 · 10 分钟前</p>
+    </section>
+
+    <section class="ftabs__panel" id="ftabs-panel-files" role="tabpanel" aria-labelledby="ftabs-tab-files" hidden>
+      <p class="ftabs__eyebrow">Files</p>
+      <h3 class="ftabs__title">需要的那份，就在手边</h3>
+      <p class="ftabs__body">3 份文档、2 个原型和本周的会议记录，都按项目收在同一个文件夹里。</p>
+      <p class="ftabs__meta"><span class="ftabs__dot" aria-hidden="true"></span>最近编辑 · 刚刚</p>
+    </section>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-tabs-ink</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 标签页 · 滑动指示条</h3>
+    <p class="recipe__summary">一个可独立复用的 Fluent 2 风格标签页组件：短墨条平滑滑到选中标签下方，旧面板快退、新面板缓入；内置键盘操作与减弱动效。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-tabs-ink" aria-label="复制Fluent 标签页 · 滑动指示条的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/界面切换/fluent-tabs-ink/style.css + motion/motion.js + 动效/界面切换/fluent-tabs-ink/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-tabs-ink">&lt;div class="ftabs" data-ftabs data-ftabs-motion="on" style="--ft-accent:#0078d4"&gt;
+  &lt;div class="ftabs__list" role="tablist" aria-label="项目视图" data-ftabs-list&gt;
+    &lt;button class="ftabs__tab" type="button" role="tab" id="ftabs-tab-overview" aria-controls="ftabs-panel-overview" aria-selected="true" tabindex="0"&gt;概览&lt;/button&gt;
+    &lt;button class="ftabs__tab" type="button" role="tab" id="ftabs-tab-activity" aria-controls="ftabs-panel-activity" aria-selected="false" tabindex="-1"&gt;动态&lt;/button&gt;
+    &lt;button class="ftabs__tab" type="button" role="tab" id="ftabs-tab-files" aria-controls="ftabs-panel-files" aria-selected="false" tabindex="-1"&gt;文件&lt;/button&gt;
+    &lt;span class="ftabs__ink" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="ftabs__surface"&gt;
+    &lt;section class="ftabs__panel" id="ftabs-panel-overview" role="tabpanel" aria-labelledby="ftabs-tab-overview"&gt;
+      &lt;p class="ftabs__eyebrow"&gt;Overview&lt;/p&gt;
+      &lt;h3 class="ftabs__title"&gt;把进展摊开来看&lt;/h3&gt;
+      &lt;p class="ftabs__body"&gt;设计、开发与测试共用一条时间线；本周完成 6 项，还有 3 项在推进。&lt;/p&gt;
+      &lt;p class="ftabs__meta"&gt;&lt;span class="ftabs__dot" aria-hidden="true"&gt;&lt;/span&gt;本周进度 &lt;strong&gt;68%&lt;/strong&gt;&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="ftabs__panel" id="ftabs-panel-activity" role="tabpanel" aria-labelledby="ftabs-tab-activity" hidden&gt;
+      &lt;p class="ftabs__eyebrow"&gt;Activity&lt;/p&gt;
+      &lt;h3 class="ftabs__title"&gt;每一次改动都有迹可循&lt;/h3&gt;
+      &lt;p class="ftabs__body"&gt;最近 24 小时新增了 4 条评审意见，2 个议题已解决，1 个等你确认。&lt;/p&gt;
+      &lt;p class="ftabs__meta"&gt;&lt;span class="ftabs__dot" aria-hidden="true"&gt;&lt;/span&gt;最新动态 · 10 分钟前&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="ftabs__panel" id="ftabs-panel-files" role="tabpanel" aria-labelledby="ftabs-tab-files" hidden&gt;
+      &lt;p class="ftabs__eyebrow"&gt;Files&lt;/p&gt;
+      &lt;h3 class="ftabs__title"&gt;需要的那份，就在手边&lt;/h3&gt;
+      &lt;p class="ftabs__body"&gt;3 份文档、2 个原型和本周的会议记录，都按项目收在同一个文件夹里。&lt;/p&gt;
+      &lt;p class="ftabs__meta"&gt;&lt;span class="ftabs__dot" aria-hidden="true"&gt;&lt;/span&gt;最近编辑 · 刚刚&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ft-accent</code><span class="param-list__default">#0078d4</span><p>强调色：短墨条与面板内的小标记。</p></li><li><code>--ft-max-width</code><span class="param-list__default">560px</span><p>组件最大宽度；容器不足时随宽度流式收缩。</p></li><li><code>--ft-indicator-duration</code><span class="param-list__default">300ms</span><p>短墨条滑移时长（默认 durationSlow）。</p></li><li><code>--ft-panel-exit</code><span class="param-list__default">100ms</span><p>旧面板退出时长；脚本按实际计算值决定新面板何时出场。</p></li><li><code>--ft-panel-enter</code><span class="param-list__default">250ms</span><p>新面板进入时长；脚本按实际计算值清理动画类。</p></li><li><code>data-ftabs-motion</code><span class="param-list__default">on</span><p>设为 off 时墨条瞬移、面板同步切换，不播放动效。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-ftabs] 即组件的全部范围；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentTabs.init()。</li><li>指示条是 32×3px 的强调色短线，只通过 transform 水平位移；ResizeObserver 在容器宽度变化时无动画地重新居中。</li><li>切换时旧面板先以 100ms 淡出并上移 5px、期间保持隐藏，随后新面板用 250ms 从下方 8px 淡入；连点用 token 取消旧计时器。</li><li>复制多个实例时，把 ftabs-tab-* 与 ftabs-panel-* 的 id 改为唯一，并同步 aria-controls / aria-labelledby。</li><li>深色配色通过祖先或根容器的 data-theme=dark 启用；样式与脚本自包含，不依赖公共运行时。</li><li>面板最小高度 124px 是为示例文案调的：560→284px 容器宽度下三个面板同高；换成更长的内容会自动撑开。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格组件实现，非微软官方；动效时长与缓动参考 Fluent UI React v9 的 motion tokens（durationSlow/Gentle/Faster/Fast 与 curveDecelerateMid/DecelerateMax/AccelerateMax）。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--transitions" id="tabs-fade-through" data-recipe="tabs-fade-through" data-category="transitions">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点标签，或按 ← → 切换</p>
+    <div class="ml-tabs" data-ml-tabs data-ml-transition="fade-through">
+  <div class="ml-tabs__list" role="tablist" aria-label="界面切换示例">
+    <button class="ml-tab" type="button" role="tab" id="ft-tab-1" aria-selected="true" aria-controls="ft-panel-1" tabindex="0">发现</button>
+    <button class="ml-tab" type="button" role="tab" id="ft-tab-2" aria-selected="false" aria-controls="ft-panel-2" tabindex="-1">动态</button>
+    <button class="ml-tab" type="button" role="tab" id="ft-tab-3" aria-selected="false" aria-controls="ft-panel-3" tabindex="-1">收藏</button>
+  </div>
+  <div class="ml-tabs__panels">
+    <section class="ml-tab-panel" id="ft-panel-1" role="tabpanel" aria-labelledby="ft-tab-1">
+      <p class="ml-panel-kicker">01 · 发现</p>
+      <h3>今天,换一种节奏</h3>
+      <p>从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。</p>
+    </section>
+    <section class="ml-tab-panel" id="ft-panel-2" role="tabpanel" aria-labelledby="ft-tab-2" data-tone="amber" hidden>
+      <p class="ml-panel-kicker">02 · 动态</p>
+      <h3>新声音,刚刚抵达</h3>
+      <p>你关注的 3 位音乐人发布了新作品,第一首已经在路上。</p>
+    </section>
+    <section class="ml-tab-panel" id="ft-panel-3" role="tabpanel" aria-labelledby="ft-tab-3" data-tone="mint" hidden>
+      <p class="ml-panel-kicker">03 · 收藏</p>
+      <h3>把喜欢的留在这里</h3>
+      <p>收藏、下载和最近播放,都在这一屏里安静地排好队。</p>
+    </section>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">tabs-fade-through</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">淡出淡入切换</h3>
+    <p class="recipe__summary">离场的内容先淡出并缩小,新内容再淡入放大登场。两者不同时出现,适合没有强关联的页面。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="tabs-fade-through" aria-label="复制淡出淡入切换的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-tabs-fade-through">&lt;div class="ml-tabs" data-ml-tabs data-ml-transition="fade-through"&gt;
+  &lt;div class="ml-tabs__list" role="tablist" aria-label="界面切换示例"&gt;
+    &lt;button class="ml-tab" type="button" role="tab" id="ft-tab-1" aria-selected="true" aria-controls="ft-panel-1" tabindex="0"&gt;发现&lt;/button&gt;
+    &lt;button class="ml-tab" type="button" role="tab" id="ft-tab-2" aria-selected="false" aria-controls="ft-panel-2" tabindex="-1"&gt;动态&lt;/button&gt;
+    &lt;button class="ml-tab" type="button" role="tab" id="ft-tab-3" aria-selected="false" aria-controls="ft-panel-3" tabindex="-1"&gt;收藏&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="ml-tabs__panels"&gt;
+    &lt;section class="ml-tab-panel" id="ft-panel-1" role="tabpanel" aria-labelledby="ft-tab-1"&gt;
+      &lt;p class="ml-panel-kicker"&gt;01 · 发现&lt;/p&gt;
+      &lt;h3&gt;今天,换一种节奏&lt;/h3&gt;
+      &lt;p&gt;从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="ml-tab-panel" id="ft-panel-2" role="tabpanel" aria-labelledby="ft-tab-2" data-tone="amber" hidden&gt;
+      &lt;p class="ml-panel-kicker"&gt;02 · 动态&lt;/p&gt;
+      &lt;h3&gt;新声音,刚刚抵达&lt;/h3&gt;
+      &lt;p&gt;你关注的 3 位音乐人发布了新作品,第一首已经在路上。&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="ml-tab-panel" id="ft-panel-3" role="tabpanel" aria-labelledby="ft-tab-3" data-tone="mint" hidden&gt;
+      &lt;p class="ml-panel-kicker"&gt;03 · 收藏&lt;/p&gt;
+      &lt;h3&gt;把喜欢的留在这里&lt;/h3&gt;
+      &lt;p&gt;收藏、下载和最近播放,都在这一屏里安静地排好队。&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-tabs-min-height</code><span class="param-list__default">190px</span><p>面板区域最小高度,避免切换时页面跳动。</p></li><li><code>--ml-tab-panel-height</code><span class="param-list__default">170px</span><p>单个面板最小高度。</p></li></ul>
+          
+          <p class="recipe__source">原创网页实现,转场节奏参考 Material 3 的 fade through 模式(退场 100ms、入场 200ms)。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--transitions" id="tabs-shared-axis" data-recipe="tabs-shared-axis" data-category="transitions">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点标签，或按 ← → 切换</p>
+    <div class="ml-tabs" data-ml-tabs data-ml-transition="shared-axis-x">
+  <div class="ml-tabs__list" role="tablist" aria-label="界面切换示例">
+    <button class="ml-tab" type="button" role="tab" id="sa-tab-1" aria-selected="true" aria-controls="sa-panel-1" tabindex="0">发现</button>
+    <button class="ml-tab" type="button" role="tab" id="sa-tab-2" aria-selected="false" aria-controls="sa-panel-2" tabindex="-1">动态</button>
+    <button class="ml-tab" type="button" role="tab" id="sa-tab-3" aria-selected="false" aria-controls="sa-panel-3" tabindex="-1">收藏</button>
+  </div>
+  <div class="ml-tabs__panels">
+    <section class="ml-tab-panel" id="sa-panel-1" role="tabpanel" aria-labelledby="sa-tab-1">
+      <p class="ml-panel-kicker">01 · 发现</p>
+      <h3>今天,换一种节奏</h3>
+      <p>从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。</p>
+    </section>
+    <section class="ml-tab-panel" id="sa-panel-2" role="tabpanel" aria-labelledby="sa-tab-2" data-tone="amber" hidden>
+      <p class="ml-panel-kicker">02 · 动态</p>
+      <h3>新声音,刚刚抵达</h3>
+      <p>你关注的 3 位音乐人发布了新作品,第一首已经在路上。</p>
+    </section>
+    <section class="ml-tab-panel" id="sa-panel-3" role="tabpanel" aria-labelledby="sa-tab-3" data-tone="mint" hidden>
+      <p class="ml-panel-kicker">03 · 收藏</p>
+      <h3>把喜欢的留在这里</h3>
+      <p>收藏、下载和最近播放,都在这一屏里安静地排好队。</p>
+    </section>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">tabs-shared-axis</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">共享轴切换</h3>
+    <p class="recipe__summary">新页面从行进方向滑入,旧页面向相反方向退场。有前后顺序的内容,用它才不迷路。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="tabs-shared-axis" aria-label="复制共享轴切换的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-tabs-shared-axis">&lt;div class="ml-tabs" data-ml-tabs data-ml-transition="shared-axis-x"&gt;
+  &lt;div class="ml-tabs__list" role="tablist" aria-label="界面切换示例"&gt;
+    &lt;button class="ml-tab" type="button" role="tab" id="sa-tab-1" aria-selected="true" aria-controls="sa-panel-1" tabindex="0"&gt;发现&lt;/button&gt;
+    &lt;button class="ml-tab" type="button" role="tab" id="sa-tab-2" aria-selected="false" aria-controls="sa-panel-2" tabindex="-1"&gt;动态&lt;/button&gt;
+    &lt;button class="ml-tab" type="button" role="tab" id="sa-tab-3" aria-selected="false" aria-controls="sa-panel-3" tabindex="-1"&gt;收藏&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="ml-tabs__panels"&gt;
+    &lt;section class="ml-tab-panel" id="sa-panel-1" role="tabpanel" aria-labelledby="sa-tab-1"&gt;
+      &lt;p class="ml-panel-kicker"&gt;01 · 发现&lt;/p&gt;
+      &lt;h3&gt;今天,换一种节奏&lt;/h3&gt;
+      &lt;p&gt;从你最近的收藏里挑出 12 首适合傍晚的歌,让歌单跟着心情转弯。&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="ml-tab-panel" id="sa-panel-2" role="tabpanel" aria-labelledby="sa-tab-2" data-tone="amber" hidden&gt;
+      &lt;p class="ml-panel-kicker"&gt;02 · 动态&lt;/p&gt;
+      &lt;h3&gt;新声音,刚刚抵达&lt;/h3&gt;
+      &lt;p&gt;你关注的 3 位音乐人发布了新作品,第一首已经在路上。&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="ml-tab-panel" id="sa-panel-3" role="tabpanel" aria-labelledby="sa-tab-3" data-tone="mint" hidden&gt;
+      &lt;p class="ml-panel-kicker"&gt;03 · 收藏&lt;/p&gt;
+      &lt;h3&gt;把喜欢的留在这里&lt;/h3&gt;
+      &lt;p&gt;收藏、下载和最近播放,都在这一屏里安静地排好队。&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-tabs-min-height</code><span class="param-list__default">190px</span><p>面板区域最小高度。</p></li><li><code>--ml-tab-panel-height</code><span class="param-list__default">170px</span><p>单个面板最小高度。</p></li></ul>
+          
+          <p class="recipe__source">原创网页实现,转场思路参考 Material 3 的 shared axis (X) 模式;曲线与时长 token 来自 Material Web。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--transitions" id="win-snap-layouts" data-recipe="win-snap-layouts" data-category="transitions">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点右上角贴靠按钮选布局</p>
+    <div class="wsn" data-wsn data-layout="stack" data-wsn-open="false" role="group" aria-label="Windows 贴靠布局演示" style="--wsn-accent:#0078d4">
+  <div class="wsn__desk">
+    <span class="wsn__bloom wsn__bloom--a" aria-hidden="true"></span>
+    <span class="wsn__bloom wsn__bloom--b" aria-hidden="true"></span>
+
+    <div class="wsn__win wsn__win--a" aria-hidden="true">
+      <span class="wsn__win-title"><i class="wsn__ico wsn__ico--a"></i>文件</span>
+      <span class="wsn__lines"><i></i><i></i><i></i></span>
+    </div>
+    <div class="wsn__win wsn__win--b" aria-hidden="true">
+      <span class="wsn__win-title"><i class="wsn__ico wsn__ico--b"></i>笔记</span>
+      <span class="wsn__lines"><i></i><i></i><i></i></span>
+    </div>
+    <div class="wsn__win wsn__win--c" aria-hidden="true">
+      <span class="wsn__win-title"><i class="wsn__ico wsn__ico--c"></i>照片</span>
+      <span class="wsn__lines"><i></i><i></i><i></i></span>
+    </div>
+
+    <button class="wsn__launcher" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="wsn-menu" aria-label="贴靠布局" data-wsn-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M12 5v14"/></svg>
+    </button>
+
+    <div class="wsn__menu" id="wsn-menu" role="menu" aria-label="选择贴靠布局" data-wsn-menu inert>
+      <button class="wsn__option" type="button" role="menuitemradio" aria-checked="false" aria-label="三栏并排" data-wsn-option="tri">
+        <span class="wsn__mini wsn__mini--tri" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="wsn__option" type="button" role="menuitemradio" aria-checked="false" aria-label="一主两副" data-wsn-option="main">
+        <span class="wsn__mini wsn__mini--main" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="wsn__option" type="button" role="menuitemradio" aria-checked="true" aria-label="还原叠放" data-wsn-option="stack">
+        <span class="wsn__mini wsn__mini--stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">win-snap-layouts</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Windows 贴靠布局 · Snap Layouts</h3>
+    <p class="recipe__summary">一块 Windows 11 风格的小桌面：点右上角贴靠按钮弹出毛玻璃布局选择器，选「三栏并排」或「一主两副」，三扇小窗会平滑归位到各自分屏，选「还原叠放」回到错落叠放。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="win-snap-layouts" aria-label="复制Windows 贴靠布局 · Snap Layouts的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/界面切换/win-snap-layouts/style.css + motion/motion.js + 动效/界面切换/win-snap-layouts/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-win-snap-layouts">&lt;div class="wsn" data-wsn data-layout="stack" data-wsn-open="false" role="group" aria-label="Windows 贴靠布局演示" style="--wsn-accent:#0078d4"&gt;
+  &lt;div class="wsn__desk"&gt;
+    &lt;span class="wsn__bloom wsn__bloom--a" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="wsn__bloom wsn__bloom--b" aria-hidden="true"&gt;&lt;/span&gt;
+
+    &lt;div class="wsn__win wsn__win--a" aria-hidden="true"&gt;
+      &lt;span class="wsn__win-title"&gt;&lt;i class="wsn__ico wsn__ico--a"&gt;&lt;/i&gt;文件&lt;/span&gt;
+      &lt;span class="wsn__lines"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="wsn__win wsn__win--b" aria-hidden="true"&gt;
+      &lt;span class="wsn__win-title"&gt;&lt;i class="wsn__ico wsn__ico--b"&gt;&lt;/i&gt;笔记&lt;/span&gt;
+      &lt;span class="wsn__lines"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="wsn__win wsn__win--c" aria-hidden="true"&gt;
+      &lt;span class="wsn__win-title"&gt;&lt;i class="wsn__ico wsn__ico--c"&gt;&lt;/i&gt;照片&lt;/span&gt;
+      &lt;span class="wsn__lines"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;button class="wsn__launcher" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="wsn-menu" aria-label="贴靠布局" data-wsn-toggle&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;rect x="4" y="5" width="16" height="14" rx="2"/&gt;&lt;path d="M12 5v14"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+
+    &lt;div class="wsn__menu" id="wsn-menu" role="menu" aria-label="选择贴靠布局" data-wsn-menu inert&gt;
+      &lt;button class="wsn__option" type="button" role="menuitemradio" aria-checked="false" aria-label="三栏并排" data-wsn-option="tri"&gt;
+        &lt;span class="wsn__mini wsn__mini--tri" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="wsn__option" type="button" role="menuitemradio" aria-checked="false" aria-label="一主两副" data-wsn-option="main"&gt;
+        &lt;span class="wsn__mini wsn__mini--main" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="wsn__option" type="button" role="menuitemradio" aria-checked="true" aria-label="还原叠放" data-wsn-option="stack"&gt;
+        &lt;span class="wsn__mini wsn__mini--stack" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--wsn-accent</code><span class="param-list__default">#0078d4</span><p>保留的强调色变量（当前主要用于声明主题强调）。</p></li><li><code>--wsn-max-width</code><span class="param-list__default">380px</span><p>小桌面最大宽度；窗口布局用百分比与 calc 自适应。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-wsn] 内的桌面本身就是组件；右上角贴靠按钮展开毛玻璃菜单（aria-haspopup=menu / aria-expanded / aria-controls），选项为 menuitemradio 且 aria-checked 跟随当前布局。</li><li>三种布局：tri 三栏并排、main 一主两副、stack 错落叠放（初始）；切换时三扇小窗的 left/top/width/height 以 320ms curveDecelerateMax 归位，菜单 220ms 自右上角 scale(.92)+translateY(-6px) 弹入。</li><li>键盘：Tab 到贴靠按钮后 Enter/Space 开合；菜单内 ←→↑↓ 与 Home/End 移动焦点，Enter/Space 应用并关闭；Esc 关闭并把焦点还给贴靠按钮；点外部关闭。</li><li>小窗为 aria-hidden 的视觉装饰；桌面固定的示例窗口仅用于演示布局，不控制真实应用窗口。多个实例时修改菜单 id（示例 wsn-menu）与 aria-controls。</li></ul>
+          <p class="recipe__source">原创 Windows 11 风格 Snap Layouts 小桌面交互，非微软官方、不含 Windows 壁纸或系统图标；320ms curveDecelerateMax / 220ms 菜单弹入等节奏参考 Fluent UI React v9 motion tokens 与 Windows 11 贴靠布局观感。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--music" id="cat-music" data-category="music" aria-labelledby="cat-title-music">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">05</span>
+    <div class="cat__intro">
+      <p class="cat__en">Music</p>
+      <h2 class="cat__title" id="cat-title-music">让音乐,被看见。</h2>
+      <p class="cat__desc">均衡器、旋转黑胶、播放/暂停图标切换,以及一套组合好的迷你播放器。</p>
+    </div>
+    <span class="cat__count"><strong>04</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--sm recipe--music" id="music-equalizer" data-recipe="music-equalizer" data-category="music">
+  <div class="recipe__stage">
+    <p class="recipe__hint">播放时轻跳，暂停时归位</p>
+    <span class="ml-equalizer" role="img" aria-label="音频均衡器" data-ml-playing="true">
+  <i></i><i></i><i></i><i></i>
+</span>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">music-equalizer</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">均衡器律动</h3>
+    <p class="recipe__summary">四根小柱各自呼吸,安静地告诉眼睛「此刻正在播放」。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="music-equalizer" aria-label="复制均衡器律动的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-music-equalizer">&lt;span class="ml-equalizer" role="img" aria-label="音频均衡器" data-ml-playing="true"&gt;
+  &lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;
+&lt;/span&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-eq-height</code><span class="param-list__default">24px</span><p>整体高度。</p></li><li><code>--ml-eq-bar-width</code><span class="param-list__default">4px</span><p>单柱宽度。</p></li><li><code>--ml-eq-color</code><span class="param-list__default">var(--ml-color-primary)</span><p>柱体颜色。</p></li></ul>
+          <ul class="recipe__extras"><li>纯 CSS。把 data-ml-playing 改成 "false" 即可暂停并收回低柱。</li><li>在 .ml-player 里不需要自己的 data-ml-playing,父级播放状态会自动控制。</li></ul>
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--lg recipe--music" id="music-player" data-recipe="music-player" data-category="music">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点播放，让整张卡片醒来</p>
+    <section class="ml-player" data-ml-player data-ml-playing="false" data-ml-duration="42" data-ml-progress="0" aria-label="音乐播放器动效示例">
+  <div class="ml-player__art">
+    <div class="ml-vinyl" role="img" aria-label="黑胶唱片">
+      <span class="ml-vinyl__disc"><span class="ml-vinyl__label"></span></span>
+      <span class="ml-vinyl__arm"></span>
+    </div>
+  </div>
+  <div class="ml-player__main">
+    <div class="ml-player__head">
+      <span class="ml-player__eyebrow">NOW PLAYING · 01</span>
+      <span class="ml-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <h3 class="ml-player__title">霓虹潮汐</h3>
+    <p class="ml-player__artist">Lumen Club · 夜间电台</p>
+    <div class="ml-player__progress" data-ml-player-progress role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0">
+      <div class="ml-player__track"><span class="ml-player__fill"></span></div>
+      <div class="ml-player__times"><span data-ml-player-current>0:00</span><span data-ml-player-duration>0:42</span></div>
+    </div>
+    <div class="ml-player__controls">
+      <button class="ml-playpause ml-player__toggle" type="button" data-ml-player-toggle aria-pressed="false" aria-label="播放" data-ml-label-play="播放" data-ml-label-pause="暂停">
+      <span class="ml-playpause__glyph" aria-hidden="true">
+        <span class="ml-playpause__play"></span>
+        <span class="ml-playpause__bars"><i></i><i></i></span>
+      </span>
+      </button>
+      <button class="ml-like" type="button" aria-pressed="false" aria-label="喜欢这首歌" data-ml-like>
+      <span class="ml-like__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z"></path></svg>
+      </span>
+      <span class="ml-like__count" data-ml-like-count>128</span>
+      </button>
+    </div>
+  </div>
+</section>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">music-player</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">迷你音乐播放器</h3>
+    <p class="recipe__summary">把黑胶唱片、均衡器、播放/暂停切换、模拟进度和「喜欢」装进同一张卡片。点击播放,它们一起醒来。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="music-player" aria-label="复制迷你音乐播放器的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-music-player">&lt;section class="ml-player" data-ml-player data-ml-playing="false" data-ml-duration="42" data-ml-progress="0" aria-label="音乐播放器动效示例"&gt;
+  &lt;div class="ml-player__art"&gt;
+    &lt;div class="ml-vinyl" role="img" aria-label="黑胶唱片"&gt;
+      &lt;span class="ml-vinyl__disc"&gt;&lt;span class="ml-vinyl__label"&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="ml-vinyl__arm"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="ml-player__main"&gt;
+    &lt;div class="ml-player__head"&gt;
+      &lt;span class="ml-player__eyebrow"&gt;NOW PLAYING · 01&lt;/span&gt;
+      &lt;span class="ml-equalizer" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;h3 class="ml-player__title"&gt;霓虹潮汐&lt;/h3&gt;
+    &lt;p class="ml-player__artist"&gt;Lumen Club · 夜间电台&lt;/p&gt;
+    &lt;div class="ml-player__progress" data-ml-player-progress role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0"&gt;
+      &lt;div class="ml-player__track"&gt;&lt;span class="ml-player__fill"&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="ml-player__times"&gt;&lt;span data-ml-player-current&gt;0:00&lt;/span&gt;&lt;span data-ml-player-duration&gt;0:42&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="ml-player__controls"&gt;
+      &lt;button class="ml-playpause ml-player__toggle" type="button" data-ml-player-toggle aria-pressed="false" aria-label="播放" data-ml-label-play="播放" data-ml-label-pause="暂停"&gt;
+      &lt;span class="ml-playpause__glyph" aria-hidden="true"&gt;
+        &lt;span class="ml-playpause__play"&gt;&lt;/span&gt;
+        &lt;span class="ml-playpause__bars"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="ml-like" type="button" aria-pressed="false" aria-label="喜欢这首歌" data-ml-like&gt;
+      &lt;span class="ml-like__icon" aria-hidden="true"&gt;
+        &lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 20.4 4.6 13.4C-.8 8.2 4.6.7 10.4 5.8L12 7.2l1.6-1.4c5.8-5.1 11.2 2.4 5.8 7.6z"&gt;&lt;/path&gt;&lt;/svg&gt;
+      &lt;/span&gt;
+      &lt;span class="ml-like__count" data-ml-like-count&gt;128&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          <ul class="param-list"><li><code>data-ml-duration</code><span class="param-list__default">42</span><p>模拟进度条总时长(秒)。</p></li><li><code>data-ml-progress</code><span class="param-list__default">0</span><p>模拟进度初始位置(秒)。</p></li><li><code>--ml-player-fill</code><span class="param-list__default">0%</span><p>由脚本写入的进度填充比例。</p></li></ul>
+          <ul class="recipe__extras"><li>点击播放键后,根节点 data-ml-playing 变为 true,唱片旋转、均衡器跳动、进度与时间前进。</li><li>当前是视觉演示用的模拟时间线;接入真实音频时,在 audio 的 play/pause/timeupdate 事件里同步 data-ml-playing 与 --ml-player-fill 即可。</li><li>按钮和进度条的可访问名称、aria-pressed、aria-valuenow 由脚本同步。</li></ul>
+          <p class="recipe__source">原创组合;组件本身(均衡器、唱片、按钮)都在本库内可单独复用。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--music" id="music-playpause" data-recipe="music-playpause" data-category="music">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点一下切换</p>
+    <button class="ml-playpause" type="button" aria-pressed="false" aria-label="播放" data-ml-player-toggle data-ml-label-play="播放" data-ml-label-pause="暂停">
+  <span class="ml-playpause__glyph" aria-hidden="true">
+        <span class="ml-playpause__play"></span>
+        <span class="ml-playpause__bars"><i></i><i></i></span>
+      </span>
+</button>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">music-playpause</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">播放 / 暂停切换</h3>
+    <p class="recipe__summary">播放三角与暂停双柱在弹簧里交替位置,大小和角度一起呼吸,一次点击就有回应。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="music-playpause" aria-label="复制播放 / 暂停切换的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + motion/motion.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-music-playpause">&lt;button class="ml-playpause" type="button" aria-pressed="false" aria-label="播放" data-ml-player-toggle data-ml-label-play="播放" data-ml-label-pause="暂停"&gt;
+  &lt;span class="ml-playpause__glyph" aria-hidden="true"&gt;
+        &lt;span class="ml-playpause__play"&gt;&lt;/span&gt;
+        &lt;span class="ml-playpause__bars"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-playpause-size</code><span class="param-list__default">56px</span><p>按钮直径。</p></li><li><code>--ml-playpause-bg</code><span class="param-list__default">var(--ml-color-primary)</span><p>按钮底色。</p></li><li><code>--ml-playpause-fg</code><span class="param-list__default">var(--ml-color-on-primary)</span><p>图标颜色。</p></li></ul>
+          <ul class="recipe__extras"><li>单独使用时点击会切换自己的 aria-pressed、图标和 aria-label。</li><li>放进 [data-ml-player] 容器后,点击会切换播放器的 data-ml-playing,并同步所有播放键。</li></ul>
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--music" id="music-vinyl" data-recipe="music-vinyl" data-category="music">
+  <div class="recipe__stage">
+    <p class="recipe__hint">播放时旋转，暂停时停住</p>
+    <div class="ml-vinyl" role="img" aria-label="旋转的黑胶唱片" data-ml-playing="true">
+  <span class="ml-vinyl__disc"><span class="ml-vinyl__label"></span></span>
+  <span class="ml-vinyl__arm"></span>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">music-vinyl</code>
+      <span class="recipe__badge">CSS only</span>
+    </div>
+    <h3 class="recipe__name">黑胶唱片</h3>
+    <p class="recipe__summary">唱片匀速旋转,唱臂在播放时轻轻落到盘面,暂停时留在一个自然的半途。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="music-vinyl" aria-label="复制黑胶唱片的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css</p>
+          <pre class="code-block" tabindex="0"><code id="code-music-vinyl">&lt;div class="ml-vinyl" role="img" aria-label="旋转的黑胶唱片" data-ml-playing="true"&gt;
+  &lt;span class="ml-vinyl__disc"&gt;&lt;span class="ml-vinyl__label"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="ml-vinyl__arm"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-vinyl-size</code><span class="param-list__default">180px</span><p>唱片直径。</p></li><li><code>--ml-vinyl-duration</code><span class="param-list__default">16s</span><p>旋转一圈的时间。</p></li><li><code>--ml-vinyl-label</code><span class="param-list__default">内置眩彩渐变</span><p>唱片中心的标签配色,可换成单色或渐变。</p></li><li><code>--ml-vinyl-arm-rest / --ml-vinyl-arm-play</code><span class="param-list__default">-34deg / -8deg</span><p>唱臂停靠与播放角度。</p></li></ul>
+          <ul class="recipe__extras"><li>纯 CSS。data-ml-playing="true" 时旋转并放下唱臂;改成 "false" 暂停。</li><li>在 .ml-player 里由父级 data-ml-playing 同步控制,无需自己的属性。</li><li>把中心标签换成专辑封面时,可用 background-image 覆盖 --ml-vinyl-label。</li></ul>
+          <p class="recipe__source">原创配方。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--playground" id="cat-playground" data-category="playground" aria-labelledby="cat-title-playground">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">06</span>
+    <div class="cat__intro">
+      <p class="cat__en">Playground</p>
+      <h2 class="cat__title" id="cat-title-playground">不为了好用，只为了好玩。</h2>
+      <p class="cat__desc">这一栏收的是古怪的视觉实验：三角裂幕、果冻、翻牌、撕胶带、像素溶解、TUI 溶解、钟摆波与摆锤切屏。适配场景很窄，被记住的机会很大。</p>
+    </div>
+    <span class="cat__count"><strong>09</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--md recipe--playground" id="dither-dissolve" data-recipe="dither-dissolve" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点「溶解 → TIDE」，像素会按抖动顺序换一幅画</p>
+    <div class="ml-dither" data-ml-dither>
+  <div class="ml-dither__frame">
+    <canvas class="ml-dither__canvas" role="img" aria-label="像素溶解示例：暖色黄昏 DUSK 与冷色夜潮 TIDE 两个由代码画出的像素场景"></canvas>
+    <div class="ml-dither__bar">
+      <span class="ml-dither__label" data-ml-dither-label>DUSK · A</span>
+      <button class="ml-dither__btn" type="button" data-ml-dither-toggle>溶解 → TIDE</button>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">dither-dissolve</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">像素溶解</h3>
+    <p class="recipe__summary">两个用代码画出来的像素场景：暖色的黄昏 DUSK 与冷色的夜潮 TIDE。点一下，8×8 有序抖动的像素块把整幅画一块块溶解成另一幅。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="dither-dissolve" aria-label="复制像素溶解的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/dither-dissolve/style.css + motion/motion.js + 动效/奇想/dither-dissolve/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-dither-dissolve">&lt;div class="ml-dither" data-ml-dither&gt;
+  &lt;div class="ml-dither__frame"&gt;
+    &lt;canvas class="ml-dither__canvas" role="img" aria-label="像素溶解示例：暖色黄昏 DUSK 与冷色夜潮 TIDE 两个由代码画出的像素场景"&gt;&lt;/canvas&gt;
+    &lt;div class="ml-dither__bar"&gt;
+      &lt;span class="ml-dither__label" data-ml-dither-label&gt;DUSK · A&lt;/span&gt;
+      &lt;button class="ml-dither__btn" type="button" data-ml-dither-toggle&gt;溶解 → TIDE&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-dither-height</code><span class="param-list__default">250px</span><p>像素画布的高度。</p></li><li><code>--ml-dither-height-mobile</code><span class="param-list__default">268px</span><p>≤600px 宽时的高度。</p></li></ul>
+          <ul class="recipe__extras"><li>两个场景都是逐像素算出来的：DUSK 有渐变天空、太阳、星星、山丘；TIDE 有夜海、月亮、三层波浪。没有加载任何图片。</li><li>溶解用 8×8 Bayer 矩阵做阈值：threshold = (Bayer/63)*0.8 + 0.2*(横向/纵向位置)；progress 从 0 到 1 时，像素依次从 A 换成 B。</li><li>内部画布像素块约 3–6 个 CSS 像素大小，CSS 用 image-rendering: pixelated 放大，保留像素硬边。</li><li>按钮带 aria-pressed；标签 DUSK · A / TIDE · B 会跟着场景切换。</li></ul>
+          <p class="recipe__source">原创配方；Canvas 2D + 程序生成的场景 + Bayer 有序抖动；无外部图片。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--playground" id="jelly-grid" data-recipe="jelly-grid" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">把鼠标移上去；按一下，会弹一圈波浪</p>
+    <div class="ml-jelly" data-ml-jelly data-cols="9" data-rows="5" role="img" aria-label="一块会随指针流动的果冻方格，按一下会弹起一圈彩色波浪">
+  <div class="ml-jelly__grid" aria-hidden="true"></div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">jelly-grid</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">果冻方格</h3>
+    <p class="recipe__summary">一块彩色软糖方格。指针滑过时，附近的格子会被吸过去、鼓起、轻轻旋转；按一下，一圈波浪从落点弹开。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="jelly-grid" aria-label="复制果冻方格的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/jelly-grid/style.css + motion/motion.js + 动效/奇想/jelly-grid/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-jelly-grid">&lt;div class="ml-jelly" data-ml-jelly data-cols="9" data-rows="5" role="img" aria-label="一块会随指针流动的果冻方格，按一下会弹起一圈彩色波浪"&gt;
+  &lt;div class="ml-jelly__grid" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-jelly-c1</code><span class="param-list__default">var(--ml-color-primary)</span><p>蓝色系格子。</p></li><li><code>--ml-jelly-c2</code><span class="param-list__default">var(--ml-color-accent)</span><p>橙色系格子。</p></li><li><code>--ml-jelly-c3</code><span class="param-list__default">#ffd06b</span><p>黄色系格子。</p></li><li><code>--ml-jelly-c4</code><span class="param-list__default">var(--ml-color-mint)</span><p>绿色系格子。</p></li></ul>
+          <ul class="recipe__extras"><li>data-cols / data-rows 控制网格尺寸（默认 9 × 5），格子由脚本生成，不需要手写 45 个元素。</li><li>指针移动用 requestAnimationFrame 合并；transform 使用 --ml-spring-expressive-fast-spatial-* 的弹簧回弹。</li><li>触摸屏上按一下同样会弹起波浪；简单点击不会产生任何业务副作用。</li></ul>
+          <p class="recipe__source">原创配方；DOM 网格 + CSS transform + 指针对应的 rAF 合并。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--playground" id="pendulum-switch" data-recipe="pendulum-switch" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点一下舞台：大摆锤从右边摆进来、从左边摆出去，以那条线为准切屏</p>
+    <div class="ml-pswing" data-ml-pswing data-current="a">
+  <div class="ml-pswing__stage">
+    <section class="ml-pswing__screen ml-pswing__screen--a is-current" data-screen="a">
+      <div class="ml-pswing__ui">
+        <p class="ml-pswing__kicker">CAMPUS DESK · A</p>
+        <div class="ml-pswing__head">
+          <h4 class="ml-pswing__title">学务总览</h4>
+          <span class="ml-pswing__pill">上午 09:30</span>
+        </div>
+        <p class="ml-pswing__sub">今天有两件事，值得先看一眼。</p>
+        <div class="ml-pswing__metrics">
+          <div><span>出勤率</span><strong>92%</strong></div>
+          <div><span>待办</span><strong>04</strong></div>
+          <div><span>新消息</span><strong>3</strong></div>
+        </div>
+        <ul class="ml-pswing__list">
+          <li><i></i><span>08:30</span><p>高等数学 · A201</p><em>已签到</em></li>
+          <li><i></i><span>10:00</span><p>光影交互实验 · 创客空间</p><em>待出发</em></li>
+          <li><i></i><span>14:30</span><p>班级读书会 · 图书馆</p><em>可旁听</em></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ml-pswing__screen ml-pswing__screen--b" data-screen="b" aria-hidden="true">
+      <div class="ml-pswing__ui">
+        <p class="ml-pswing__kicker">NIGHT LAB · B</p>
+        <div class="ml-pswing__head">
+          <h4 class="ml-pswing__title">夜间实验场</h4>
+          <span class="ml-pswing__pill">19:00 开放</span>
+        </div>
+        <p class="ml-pswing__sub">把灯调暗，让灵感变得显眼。</p>
+        <div class="ml-pswing__metrics">
+          <div><span>在线</span><strong>26</strong></div>
+          <div><span>实验</span><strong>07</strong></div>
+          <div><span>灵感</span><strong>9</strong></div>
+        </div>
+        <ul class="ml-pswing__list">
+          <li><i></i><span>19:30</span><p>光影交互实验</p><em>有声音</em></li>
+          <li><i></i><span>20:15</span><p>声音装置开放麦</p><em>可试玩</em></li>
+          <li><i></i><span>21:00</span><p>自由创作时间</p><em>还没结束</em></li>
+        </ul>
+      </div>
+    </section>
+    <div class="ml-pswing__line" aria-hidden="true">
+      <span class="ml-pswing__bob"></span>
+    </div>
+    <button class="ml-pswing__btn" type="button" data-ml-pswing-toggle>摆到 B</button>
+  </div>
+  <p class="ml-pswing__sr" data-ml-pswing-sr aria-live="polite">当前显示：学务总览。点击「摆到 B」或舞台，大摆锤会从右往左扫过；摆锤左边保持原画面，右边换成夜间实验场。</p>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">pendulum-switch</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">摆锤切屏</h3>
+    <p class="recipe__summary">一条大摆锤的长线从画面外摆进来，整条线就是画面的分界：线的一侧是原画面，另一侧已经是新画面。线从右往左摆过去，左旧右新；下一次再从左边摆回来，右旧左新。上面只看得见一条长线，靠下才挂着一颗圆锤。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="pendulum-switch" aria-label="复制摆锤切屏的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/pendulum-switch/style.css + motion/motion.js + 动效/奇想/pendulum-switch/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-pendulum-switch">&lt;div class="ml-pswing" data-ml-pswing data-current="a"&gt;
+  &lt;div class="ml-pswing__stage"&gt;
+    &lt;section class="ml-pswing__screen ml-pswing__screen--a is-current" data-screen="a"&gt;
+      &lt;div class="ml-pswing__ui"&gt;
+        &lt;p class="ml-pswing__kicker"&gt;CAMPUS DESK · A&lt;/p&gt;
+        &lt;div class="ml-pswing__head"&gt;
+          &lt;h4 class="ml-pswing__title"&gt;学务总览&lt;/h4&gt;
+          &lt;span class="ml-pswing__pill"&gt;上午 09:30&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;p class="ml-pswing__sub"&gt;今天有两件事，值得先看一眼。&lt;/p&gt;
+        &lt;div class="ml-pswing__metrics"&gt;
+          &lt;div&gt;&lt;span&gt;出勤率&lt;/span&gt;&lt;strong&gt;92%&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span&gt;待办&lt;/span&gt;&lt;strong&gt;04&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span&gt;新消息&lt;/span&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ul class="ml-pswing__list"&gt;
+          &lt;li&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;08:30&lt;/span&gt;&lt;p&gt;高等数学 · A201&lt;/p&gt;&lt;em&gt;已签到&lt;/em&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;10:00&lt;/span&gt;&lt;p&gt;光影交互实验 · 创客空间&lt;/p&gt;&lt;em&gt;待出发&lt;/em&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;14:30&lt;/span&gt;&lt;p&gt;班级读书会 · 图书馆&lt;/p&gt;&lt;em&gt;可旁听&lt;/em&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="ml-pswing__screen ml-pswing__screen--b" data-screen="b" aria-hidden="true"&gt;
+      &lt;div class="ml-pswing__ui"&gt;
+        &lt;p class="ml-pswing__kicker"&gt;NIGHT LAB · B&lt;/p&gt;
+        &lt;div class="ml-pswing__head"&gt;
+          &lt;h4 class="ml-pswing__title"&gt;夜间实验场&lt;/h4&gt;
+          &lt;span class="ml-pswing__pill"&gt;19:00 开放&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;p class="ml-pswing__sub"&gt;把灯调暗，让灵感变得显眼。&lt;/p&gt;
+        &lt;div class="ml-pswing__metrics"&gt;
+          &lt;div&gt;&lt;span&gt;在线&lt;/span&gt;&lt;strong&gt;26&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span&gt;实验&lt;/span&gt;&lt;strong&gt;07&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;span&gt;灵感&lt;/span&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ul class="ml-pswing__list"&gt;
+          &lt;li&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;19:30&lt;/span&gt;&lt;p&gt;光影交互实验&lt;/p&gt;&lt;em&gt;有声音&lt;/em&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;20:15&lt;/span&gt;&lt;p&gt;声音装置开放麦&lt;/p&gt;&lt;em&gt;可试玩&lt;/em&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;21:00&lt;/span&gt;&lt;p&gt;自由创作时间&lt;/p&gt;&lt;em&gt;还没结束&lt;/em&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;div class="ml-pswing__line" aria-hidden="true"&gt;
+      &lt;span class="ml-pswing__bob"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button class="ml-pswing__btn" type="button" data-ml-pswing-toggle&gt;摆到 B&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="ml-pswing__sr" data-ml-pswing-sr aria-live="polite"&gt;当前显示：学务总览。点击「摆到 B」或舞台，大摆锤会从右往左扫过；摆锤左边保持原画面，右边换成夜间实验场。&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-pswing-height</code><span class="param-list__default">330px</span><p>预览舞台高度；摆动几何按实际宽高自动计算。</p></li><li><code>--ml-pswing-height-mobile</code><span class="param-list__default">310px</span><p>≤600px 宽时的舞台高度。</p></li></ul>
+          <ul class="recipe__extras"><li>大摆锤是一整条长线：悬挂点在舞台上方的画面外，所以静止时看不见它；点击后线从右侧(或左侧)的顶边进入，扫过整块舞台，再从另一侧顶边出去。圆锤挂在线的靠下位置。</li><li>每次摆动是半周期单摆：θ(t) = 起始角 · cos(π·t)，约 1150ms。线的方程过悬挂点 (px, pivotY)，方向 (sinθ, cosθ)。</li><li>分界不是圆锤的横坐标，而是整条线：对每个舞台像素算 f = (x−px)·cosθ − (y−pivotY)·sinθ。从右往左摆时保留 f≤0（线的左侧）作为原画面；从左往右摆时保留 f≥0（线的右侧）。用矩形与半平面求交出多边形，写进旧画面的 clip-path，新画面就在另一侧露出来。</li><li>方向会自动交替：第一次右→左，摆锤停在左侧画面外，此时已经切到新画面；再点一下，摆锤就从左→右摆回来，切回上一个画面。不用复位。</li><li>摆锤位置与角度完全由脚本按舞台宽高算出并写入 --ps-* 变量；摆完后旧画面切走、新画面成为当前，摆锤刚好停在下一摆的起点(画面外)。</li><li>点击整个舞台或右下角按钮都可以触发；摆动期间按钮禁用并忽略重复点击。</li></ul>
+          <p class="recipe__source">原创配方；DOM 界面层 + 整条摆锤线 + 半平面裁剪(clip-path) + 半周期单摆几何。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--playground" id="pendulum-wave" data-recipe="pendulum-wave" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">让它们自己摆一会儿，波会慢慢散出来</p>
+    <div class="ml-pendulum" data-ml-pendulum data-count="15" role="img" aria-label="一排周期略有不同的彩色钟摆，从同一起点甩出，慢慢错开形成波浪">
+  <canvas class="ml-pendulum__canvas" aria-hidden="true"></canvas>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">pendulum-wave</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">钟摆波</h3>
+    <p class="recipe__summary">15 个长度略有不同的彩色钟摆从同一起点甩出。因为周期各不相同，它们慢慢错开、排出一道没有人指挥的波。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="pendulum-wave" aria-label="复制钟摆波的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/pendulum-wave/style.css + motion/motion.js + 动效/奇想/pendulum-wave/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-pendulum-wave">&lt;div class="ml-pendulum" data-ml-pendulum data-count="15" role="img" aria-label="一排周期略有不同的彩色钟摆，从同一起点甩出，慢慢错开形成波浪"&gt;
+  &lt;canvas class="ml-pendulum__canvas" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-pendulum-height</code><span class="param-list__default">232px</span><p>画布高度。</p></li><li><code>--ml-pendulum-height-mobile</code><span class="param-list__default">210px</span><p>≤600px 宽时的高度。</p></li><li><code>--ml-pendulum-c1 ~ c4</code><span class="param-list__default">primary / accent / mint / #ffd27a</span><p>四个摆球的颜色，按索引循环。</p></li></ul>
+          <ul class="recipe__extras"><li>data-count 控制钟摆数量（默认 15，范围 5–25）；每增加一个，摆会变细、间距变窄。</li><li>每个摆的绳长依次缩短（Lmax 的 86% → 70%），角频率 ω = 2.35·√(Lmax/L)，振幅 0.34 rad；从同一相位出发，波是它们自己走出来的，不是画出来的。</li><li>只在进入视口时用 requestAnimationFrame 摆动；离开视口就暂停在那一帧，不耗电。</li><li>换主题时会重新读取 --ml-pendulum-c* 与 --ml-color-ink 并重绘。</li></ul>
+          <p class="recipe__source">原创配方；Canvas 2D 单摆小角度近似 + IntersectionObserver。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--playground" id="tape-peel" data-recipe="tape-peel" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">拖住右下角圆扣往回拉，或点「撕开看看」</p>
+    <div class="ml-tape" data-ml-tape>
+  <div class="ml-tape__stage">
+    <div class="ml-tape__under">
+      <p class="ml-tape__kicker">UNDER THE TAPE</p>
+      <h4 class="ml-tape__title">被你发现了。</h4>
+      <p class="ml-tape__text">胶带撕开，底下是另一张纸：一句没来得及说出口的话，或者一个藏着的小彩蛋。</p>
+    </div>
+    <div class="ml-tape__sheet">
+      <span class="ml-tape__tape-strip" aria-hidden="true"></span>
+      <p class="ml-tape__kicker">STICKY NOTE · 01</p>
+      <h4 class="ml-tape__title">别急着读完。</h4>
+      <p class="ml-tape__text">右下角有一枚圆扣。抓住它，往左上拖，把这张纸角掀起来。</p>
+    </div>
+    <div class="ml-tape__fold" aria-hidden="true"></div>
+    <button class="ml-tape__handle" type="button" aria-label="拖住右下角，撕开便笺">撕开</button>
+    <button class="ml-tape__toggle" type="button" data-ml-tape-toggle>撕开看看</button>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">tape-peel</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">胶带撕开</h3>
+    <p class="recipe__summary">一张暖色便笺盖住下面的内容。抓住右下角的圆扣往左上拖，纸角会折回来、露出底下的一角；松手过了一半，整张纸就被撕走。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="tape-peel" aria-label="复制胶带撕开的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/tape-peel/style.css + motion/motion.js + 动效/奇想/tape-peel/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-tape-peel">&lt;div class="ml-tape" data-ml-tape&gt;
+  &lt;div class="ml-tape__stage"&gt;
+    &lt;div class="ml-tape__under"&gt;
+      &lt;p class="ml-tape__kicker"&gt;UNDER THE TAPE&lt;/p&gt;
+      &lt;h4 class="ml-tape__title"&gt;被你发现了。&lt;/h4&gt;
+      &lt;p class="ml-tape__text"&gt;胶带撕开，底下是另一张纸：一句没来得及说出口的话，或者一个藏着的小彩蛋。&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="ml-tape__sheet"&gt;
+      &lt;span class="ml-tape__tape-strip" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;p class="ml-tape__kicker"&gt;STICKY NOTE · 01&lt;/p&gt;
+      &lt;h4 class="ml-tape__title"&gt;别急着读完。&lt;/h4&gt;
+      &lt;p class="ml-tape__text"&gt;右下角有一枚圆扣。抓住它，往左上拖，把这张纸角掀起来。&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="ml-tape__fold" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;button class="ml-tape__handle" type="button" aria-label="拖住右下角，撕开便笺"&gt;撕开&lt;/button&gt;
+    &lt;button class="ml-tape__toggle" type="button" data-ml-tape-toggle&gt;撕开看看&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-tape-height</code><span class="param-list__default">252px</span><p>预览舞台高度。</p></li><li><code>--ml-tape-height-mobile</code><span class="param-list__default">270px</span><p>≤600px 宽时的舞台高度。</p></li></ul>
+          <ul class="recipe__extras"><li>右下角圆扣支持指针拖动：进度按 (起点X - 当前X + 起点Y - 当前Y) / (高度 × 1.12) 计算；也可以在任意位置点「撕开看看」自动撕。</li><li>撕开的视觉由三件事叠加：便笺的 clip-path 被斜线切掉、一枚被折回来的三角形折页，以及底下的深色内容层。</li><li>松手时：进度 ≥ 0.42 就继续撕到底并显示「贴回去」；否则弹回原位。</li><li>用 pointer capture，指针移出舞台也能继续拖动；触屏上圆扣设置了 touch-action: none。</li></ul>
+          <p class="recipe__source">原创配方；DOM 分层 + clip-path 斜切 + 折角三角形 + 指针拖拽。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--sm recipe--playground" id="tri-emblem" data-recipe="tri-emblem" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">小三角形飞回 → 拼合呼吸 → 散开，循环</p>
+    <div class="ml-emblem" role="status" data-ml-triemblem>
+  <canvas class="ml-emblem__canvas" aria-hidden="true"></canvas>
+  <span class="ml-emblem__label">加载中…</span>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">tri-emblem</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">三角徽记</h3>
+    <p class="recipe__summary">36 个小三角形从四周飞回，拼成一个会呼吸、会闪光的大三角徽记，停一会儿又散开——一个不太安分的加载指示器。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="tri-emblem" aria-label="复制三角徽记的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/tri-emblem/style.css + motion/motion.js + 动效/奇想/tri-emblem/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-tri-emblem">&lt;div class="ml-emblem" role="status" data-ml-triemblem&gt;
+  &lt;canvas class="ml-emblem__canvas" aria-hidden="true"&gt;&lt;/canvas&gt;
+  &lt;span class="ml-emblem__label"&gt;加载中…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-emblem-size</code><span class="param-list__default">170px</span><p>徽记画布的边长。</p></li><li><code>--ml-emblem-c1</code><span class="param-list__default">var(--ml-color-primary)</span><p>主色：中段三角形。</p></li><li><code>--ml-emblem-c2</code><span class="param-list__default">var(--ml-color-accent)</span><p>辅色：底部三角形。</p></li><li><code>--ml-emblem-c3</code><span class="param-list__default">#ffd27a</span><p>亮色：顶部三片三角形。</p></li></ul>
+          <ul class="recipe__extras"><li>几何结构是 6 阶三角网格：21 个正三角 + 15 个倒三角，共 36 个小三角形。</li><li>只在进入视口时循环播放；离开视口自动暂停，不浪费电量。</li><li>换主题时脚本会读取新的 --ml-emblem-c* 并立即重绘。</li></ul>
+          <p class="recipe__source">原创配方；Canvas 2D 三角网格 + 视口 IntersectionObserver。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--lg recipe--playground" id="tri-shard" data-recipe="tri-shard" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点「重播」看拼合后被拉开，或「全屏拉开」遮住整个页面</p>
+    <div class="ml-tri" data-ml-trishard data-palette="prism" data-seed="11">
+  <div class="ml-tri__stage">
+    <div class="ml-tri__content">
+      <p class="ml-tri__eyebrow">TRI-SHARD · PLAYGROUND 01</p>
+      <h4 class="ml-tri__title">三角裂幕</h4>
+      <p class="ml-tri__lead">一整面彩色玻璃，被一条看不见的裂缝重新排好，再一把拉开。</p>
+    </div>
+    <div class="ml-tri__backdrop" aria-hidden="true"></div>
+    <canvas class="ml-tri__canvas" aria-hidden="true"></canvas>
+    <div class="ml-tri__controls">
+      <button class="ml-tri__btn" type="button" data-trishard-replay>重播</button>
+      <button class="ml-tri__btn ml-tri__btn--ghost" type="button" data-trishard-full>全屏拉开</button>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">tri-shard</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">三角裂幕</h3>
+    <p class="recipe__summary">一整面彩色玻璃被切成三角色块：先让碎片飞回来拼好，再从中心把整面玻璃向外抽拉、撕开，露出下面的内容。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="tri-shard" aria-label="复制三角裂幕的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/tri-shard/style.css + motion/motion.js + 动效/奇想/tri-shard/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-tri-shard">&lt;div class="ml-tri" data-ml-trishard data-palette="prism" data-seed="11"&gt;
+  &lt;div class="ml-tri__stage"&gt;
+    &lt;div class="ml-tri__content"&gt;
+      &lt;p class="ml-tri__eyebrow"&gt;TRI-SHARD · PLAYGROUND 01&lt;/p&gt;
+      &lt;h4 class="ml-tri__title"&gt;三角裂幕&lt;/h4&gt;
+      &lt;p class="ml-tri__lead"&gt;一整面彩色玻璃，被一条看不见的裂缝重新排好，再一把拉开。&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="ml-tri__backdrop" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;canvas class="ml-tri__canvas" aria-hidden="true"&gt;&lt;/canvas&gt;
+    &lt;div class="ml-tri__controls"&gt;
+      &lt;button class="ml-tri__btn" type="button" data-trishard-replay&gt;重播&lt;/button&gt;
+      &lt;button class="ml-tri__btn ml-tri__btn--ghost" type="button" data-trishard-full&gt;全屏拉开&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-tri-height</code><span class="param-list__default">clamp(235px, 27vw, 300px)</span><p>预览舞台高度。</p></li><li><code>--ml-tri-height-mobile</code><span class="param-list__default">265px</span><p>≤600px 宽时的舞台高度。</p></li><li><code>--ml-tri-radius</code><span class="param-list__default">22px</span><p>舞台圆角。</p></li></ul>
+          <ul class="recipe__extras"><li>data-palette 可选 prism / ocean / ember；data-seed 是随机种子。</li><li>「全屏拉开」会在 body 上临时创建 .ml-tri-veil 遮罩，拼合 → 短停 → 整个抽开；完成后自动移除并解除滚动锁定。</li><li>Canvas 只在动画期间 requestAnimationFrame；静止时是一张画好的马赛克，离开视口不会耗电。</li><li>每个三角形都用同一个抖动的三角网格生成，所以色块是严丝合缝拼接的，不是散落的随机三角形。</li><li>要当整屏入场遮罩用：把 .ml-tri__stage 换成 position:fixed; inset:0; z-index 高的容器，或直接用「全屏拉开」模式。</li></ul>
+          <p class="recipe__source">原创实现：抖动的三角网格 + Canvas 2D 物理轨迹。没有使用 Material 参数，也没有外部依赖。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--lg recipe--playground" id="tui-dissolve" data-recipe="tui-dissolve" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">先选方向，再点「溶解，露出 TUI」；底下是原创的 80×24 终端示例快照</p>
+    <div class="ml-tuid" data-ml-tuid data-direction="up">
+  <div class="ml-tuid__stage">
+    <div class="ml-tuid__tui" aria-hidden="true">
+      <pre class="ml-tuid__screen">┌─ 青禾学务台 · QINGHE STUDY DESK ─────────────────────────────────────────────┐
+│ 2026 秋季学期 · 第 12 周    终端工作区    只读演示版 v2.3                    │
+├─ 今日概览 ───────────────────────────────────────────────────────────────────┤
+│ 班级 03    课程 04    学分 16    学生 42    教师 06    教室 12               │
+│ 今日出勤 96%    本月均分 84.6    待办 02    新消息 05                        │
+├─ 课表速览 · 星期一 ──────────────────────────────────────────────────────────┤
+│ 08:30  数据结构      明理楼 A-201   已签到                                   │
+│ 10:10  交互设计      明理楼 B-108   进行中                                   │
+│ 14:00  概率统计      求是楼 C-305   待开始                                   │
+│ 16:30  创意编程      创客间 02      可选                                     │
+├─ 快捷入口 ───────────────────────────────────────────────────────────────────┤
+│ [1] 学籍名单    [2] 课程表    [3] 成绩单    [4] 教室借用                     │
+│ [5] 教学通知    [6] 待办      [7] 帮助目录    [q] 退出                       │
+├─ 最近通知 ───────────────────────────────────────────────────────────────────┤
+│ ● 教务办 · 选课调整窗口开放至周五 18:00，请在课程表里确认。                  │
+│ ● 教学组 · 实验三报告提交时间改为下周一下午，请相互转告。                    │
+│ ○ 图书馆 · 四楼讨论间今晚 20:00 后仍可预约，最多 6 人。                      │
+├─ 终端提示 ───────────────────────────────────────────────────────────────────┤
+│ 输入 help 查看全部命令；直接输入编号可切换页面；Esc 收起当前面板。           │
+│ 所有姓名、数字与记录均为本项目虚构的 DEMO 数据，不读取真实教务系统。         │
+├─ 输入 ───────────────────────────────────────────────────────────────────────┤
+│ student › █                                                                  │
+│ ● 状态: 在线 · 内存演示表 · 不写磁盘             DEMO ONLY · 20:26           │
+└──────────────────────────────────────────────────────────────────────────────┘</pre>
+    </div>
+    <canvas class="ml-tuid__gui" aria-hidden="true"></canvas>
+    <div class="ml-tuid__bar">
+      <span class="ml-tuid__label" data-ml-tuid-label>GUI · 学务工作台</span>
+      <div class="ml-tuid__actions">
+        <button class="ml-tuid__btn" type="button" data-ml-tuid-direction>方向：从下到上 ↑</button>
+        <button class="ml-tuid__btn ml-tuid__btn--primary" type="button" data-ml-tuid-toggle>溶解，露出 TUI</button>
+      </div>
+    </div>
+  </div>
+  <p class="ml-tuid__sr" data-ml-tuid-sr aria-live="polite">当前显示：学务工作台的浅色图形界面。按「溶解，露出 TUI」可让界面从下到上逐渐溶解，露出下面的 TUI。</p>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">tui-dissolve</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">TUI 溶解</h3>
+    <p class="recipe__summary">一块浅色的「学务工作台」图形界面，按你选的方向（从下到上 / 从上到下）像像素粉尘一样逐渐溶解，露出底下的青禾学务台 TUI 终端。还能再溶回来。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="tui-dissolve" aria-label="复制TUI 溶解的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/tui-dissolve/style.css + motion/motion.js + 动效/奇想/tui-dissolve/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-tui-dissolve">&lt;div class="ml-tuid" data-ml-tuid data-direction="up"&gt;
+  &lt;div class="ml-tuid__stage"&gt;
+    &lt;div class="ml-tuid__tui" aria-hidden="true"&gt;
+      &lt;pre class="ml-tuid__screen"&gt;┌─ 青禾学务台 · QINGHE STUDY DESK ─────────────────────────────────────────────┐
+│ 2026 秋季学期 · 第 12 周    终端工作区    只读演示版 v2.3                    │
+├─ 今日概览 ───────────────────────────────────────────────────────────────────┤
+│ 班级 03    课程 04    学分 16    学生 42    教师 06    教室 12               │
+│ 今日出勤 96%    本月均分 84.6    待办 02    新消息 05                        │
+├─ 课表速览 · 星期一 ──────────────────────────────────────────────────────────┤
+│ 08:30  数据结构      明理楼 A-201   已签到                                   │
+│ 10:10  交互设计      明理楼 B-108   进行中                                   │
+│ 14:00  概率统计      求是楼 C-305   待开始                                   │
+│ 16:30  创意编程      创客间 02      可选                                     │
+├─ 快捷入口 ───────────────────────────────────────────────────────────────────┤
+│ [1] 学籍名单    [2] 课程表    [3] 成绩单    [4] 教室借用                     │
+│ [5] 教学通知    [6] 待办      [7] 帮助目录    [q] 退出                       │
+├─ 最近通知 ───────────────────────────────────────────────────────────────────┤
+│ ● 教务办 · 选课调整窗口开放至周五 18:00，请在课程表里确认。                  │
+│ ● 教学组 · 实验三报告提交时间改为下周一下午，请相互转告。                    │
+│ ○ 图书馆 · 四楼讨论间今晚 20:00 后仍可预约，最多 6 人。                      │
+├─ 终端提示 ───────────────────────────────────────────────────────────────────┤
+│ 输入 help 查看全部命令；直接输入编号可切换页面；Esc 收起当前面板。           │
+│ 所有姓名、数字与记录均为本项目虚构的 DEMO 数据，不读取真实教务系统。         │
+├─ 输入 ───────────────────────────────────────────────────────────────────────┤
+│ student › █                                                                  │
+│ ● 状态: 在线 · 内存演示表 · 不写磁盘             DEMO ONLY · 20:26           │
+└──────────────────────────────────────────────────────────────────────────────┘&lt;/pre&gt;
+    &lt;/div&gt;
+    &lt;canvas class="ml-tuid__gui" aria-hidden="true"&gt;&lt;/canvas&gt;
+    &lt;div class="ml-tuid__bar"&gt;
+      &lt;span class="ml-tuid__label" data-ml-tuid-label&gt;GUI · 学务工作台&lt;/span&gt;
+      &lt;div class="ml-tuid__actions"&gt;
+        &lt;button class="ml-tuid__btn" type="button" data-ml-tuid-direction&gt;方向：从下到上 ↑&lt;/button&gt;
+        &lt;button class="ml-tuid__btn ml-tuid__btn--primary" type="button" data-ml-tuid-toggle&gt;溶解，露出 TUI&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="ml-tuid__sr" data-ml-tuid-sr aria-live="polite"&gt;当前显示：学务工作台的浅色图形界面。按「溶解，露出 TUI」可让界面从下到上逐渐溶解，露出下面的 TUI。&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-tuid-height</code><span class="param-list__default">clamp(360px, 37vw, 430px)</span><p>舞台高度（终端画面与 GUI 都画在这里面）。</p></li><li><code>--ml-tuid-height-mobile</code><span class="param-list__default">330px</span><p>≤700px 宽时的舞台高度。</p></li></ul>
+          <ul class="recipe__extras"><li>data-direction 可取 up（从下到上溶解，底部先露出 TUI）或 down（从上到下）；舞台上的按钮也可以实时切换。</li><li>底层 TUI 是一段 80×24 的原创虚构终端示例，由 tools/make-tui-snapshot.mjs 生成；所有姓名、课程与数字均为本项目演示数据。</li><li>前景 GUI 是 Canvas 手绘的「学务总览」工作台：侧边栏、三张 KPI 卡、柱状图与动态列表，全部是程序绘制。</li><li>溶解算法：以 9px 方块为单位，按方向给每一行一个位置偏置，加上 8×8 Bayer 阈值和少量哈希抖动；progress 达到阈值就清除该块 GUI。反向恢复时按相反顺序重新出现。</li><li>想换成自己的界面：保留 .ml-tuid__stage / .ml-tuid__tui / .ml-tuid__gui / 控制按钮的结构即可；把你的真实页面截图或 DOM 画面作为前景，把这个机制套上去。</li></ul>
+          <p class="recipe__source">原创配方；前景 GUI 绘制、Bayer 阈值擦除、方向切换与 80×24 终端示例快照都是本项目原创实现，快照数据全部虚构。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--playground" id="type-flip" data-recipe="type-flip" data-category="playground">
+  <div class="recipe__stage">
+    <p class="recipe__hint">鼠标划过字砖；点「翻一句」看整排翻面</p>
+    <div class="ml-typeflip" data-ml-typeflip data-phrases="动效，要有脾气。|把字翻个面。|灵感，翻页就来。" role="group" aria-label="活字翻牌标题示例">
+  <p class="ml-typeflip__sr">动效，要有脾气。</p>
+  <div class="ml-typeflip__tiles" aria-hidden="true"></div>
+  <button class="ml-typeflip__btn" type="button" data-typeflip-next>翻一句</button>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">type-flip</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">活字翻牌</h3>
+    <p class="recipe__summary">把一句标题拆成一块块活字字砖：入场时依次从背面翻出来，悬停时当前字砖抬起、邻居跟着点头；按「翻一句」，整排翻走再翻出下一句。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="type-flip" aria-label="复制活字翻牌的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/奇想/type-flip/style.css + motion/motion.js + 动效/奇想/type-flip/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-type-flip">&lt;div class="ml-typeflip" data-ml-typeflip data-phrases="动效，要有脾气。|把字翻个面。|灵感，翻页就来。" role="group" aria-label="活字翻牌标题示例"&gt;
+  &lt;p class="ml-typeflip__sr"&gt;动效，要有脾气。&lt;/p&gt;
+  &lt;div class="ml-typeflip__tiles" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;button class="ml-typeflip__btn" type="button" data-typeflip-next&gt;翻一句&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ml-tile-w</code><span class="param-list__default">clamp(38px, 4.8vw, 50px)</span><p>单个字砖的宽度（高为宽度的 1.12 倍）。</p></li></ul>
+          <ul class="recipe__extras"><li>data-phrases 用 | 分隔多句文案；第一句显示在 .ml-typeflip__sr 里作为无脚本兜底。</li><li>每个字砖的翻转延迟按索引错开（入场 48ms/字，退场 26ms/字）；翻完前按钮暂时禁用，防止连点。</li><li>装饰性的字砖 aria-hidden；真正读给读屏器的是 .ml-typeflip__sr，换句时同步更新。</li></ul>
+          <p class="recipe__source">原创配方；DOM 字砖 + CSS 3D transform / perspective。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--reference" id="cat-reference" data-category="reference" aria-labelledby="cat-title-reference">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">07</span>
+    <div class="cat__intro">
+      <p class="cat__en">Design Reference</p>
+      <h2 class="cat__title" id="cat-title-reference">整套界面，也是一份参考。</h2>
+      <p class="cat__desc">收整页的 Fluent 2 风格界面参考：云母设置页、侧栏导航、主题色板与开关协同运动，用来对照实际产品里的材质、层级与节奏。</p>
+    </div>
+    <span class="cat__count"><strong>01</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--lg recipe--reference" id="settings-ui-reference" data-recipe="settings-ui-reference" data-category="reference">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点分区切换，再试色板和开关</p>
+    <section class="f2sp" data-f2sp data-f2sp-motion="on" data-f2sp-translucency="on" aria-label="Fluent 2 风格设置面板">
+  <span class="f2sp__mica" aria-hidden="true"></span>
+  <div class="f2sp__shell">
+
+  <aside class="f2sp__rail">
+    <div class="f2sp__profile">
+      <span class="f2sp__avatar" aria-hidden="true">林</span>
+      <span class="f2sp__profile-copy">
+        <span class="f2sp__profile-name">林夏</span>
+        <span class="f2sp__profile-meta">本地账户</span>
+      </span>
+    </div>
+
+    <div class="f2sp__nav" role="tablist" aria-label="设置分区" aria-orientation="vertical" data-f2sp-tabs>
+      <span class="f2sp__thumb" aria-hidden="true"></span>
+      <button class="f2sp__tab" type="button" role="tab" id="f2sp-tab-personal" aria-controls="f2sp-panel-personal" aria-selected="true" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3Z"/><circle cx="7.7" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="7.8" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>个性化</span>
+      </button>
+      <button class="f2sp__tab" type="button" role="tab" id="f2sp-tab-access" aria-controls="f2sp-panel-access" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><path d="M5 9.5c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2M12 10.7v4.6M8.3 20.5l3.7-5.2 3.7 5.2"/></svg>
+        <span>辅助功能</span>
+      </button>
+      <button class="f2sp__tab" type="button" role="tab" id="f2sp-tab-about" aria-controls="f2sp-panel-about" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.7v.2"/></svg>
+        <span>关于</span>
+      </button>
+    </div>
+
+    <p class="f2sp__rail-foot"><span class="f2sp__foot-mark" aria-hidden="true"></span>Fluent 2 · Motion</p>
+  </aside>
+
+  <div class="f2sp__content">
+    <div class="f2sp__panels">
+      <section class="f2sp__panel" id="f2sp-panel-personal" role="tabpanel" aria-labelledby="f2sp-tab-personal">
+        <header class="f2sp__head">
+          <p class="f2sp__eyebrow">个性化</p>
+          <h3 class="f2sp__title">为桌面换一种心情</h3>
+        </header>
+
+        <div class="f2sp__hero" aria-hidden="true">
+          <span class="f2sp__hero-chip">Windows 11 · Mica</span>
+          <div class="f2sp__glass">
+            <span class="f2sp__glass-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"><path d="M11.4 3.6c.7 4.8 2.4 6.5 7.2 7.2-4.8.7-6.5 2.4-7.2 7.2-.7-4.8-2.4-6.5-7.2-7.2 4.8-.7 6.5-2.4 7.2-7.2Z"/><path d="M18 16.2c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9Z" stroke-width="1.3"/></svg>
+            </span>
+            <span class="f2sp__glass-copy">
+              <strong>云母</strong>
+              <small>桌面材质预览</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="f2sp__rows">
+          <div class="f2sp__row f2sp__row--accent">
+            <div class="f2sp__row-copy">
+              <h4 class="f2sp__row-title" id="f2sp-accent-label">主题色</h4>
+              <p class="f2sp__row-desc">让强调色点亮指示条、开关与桌面预览。</p>
+            </div>
+            <div class="f2sp__swatches" role="radiogroup" aria-labelledby="f2sp-accent-label" data-f2sp-swatches>
+              <button class="f2sp__swatch" type="button" role="radio" aria-checked="true" aria-label="蓝色" tabindex="0" data-f2sp-swatch="#0078d4" style="--f2-swatch:#0078d4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>
+              </button>
+              <button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="紫色" tabindex="-1" data-f2sp-swatch="#8764b8" style="--f2-swatch:#8764b8">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>
+              </button>
+              <button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="青色" tabindex="-1" data-f2sp-swatch="#038387" style="--f2-swatch:#038387">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>
+              </button>
+              <button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="绿色" tabindex="-1" data-f2sp-swatch="#107c10" style="--f2-swatch:#107c10">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>
+              </button>
+              <button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="玫红色" tabindex="-1" data-f2sp-swatch="#e3008c" style="--f2-swatch:#e3008c">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="f2sp__row f2sp__row--setting" type="button" role="switch" aria-checked="true" data-f2sp-toggle="translucency">
+            <span class="f2sp__setting-copy">
+              <span class="f2sp__setting-title">透明效果</span>
+              <span class="f2sp__setting-desc">保留云母底纹；关闭后改用纯色底面。</span>
+            </span>
+            <span class="f2sp__switch" aria-hidden="true"><span class="f2sp__switch-thumb"></span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="f2sp__panel" id="f2sp-panel-access" role="tabpanel" aria-labelledby="f2sp-tab-access" hidden>
+        <header class="f2sp__head">
+          <p class="f2sp__eyebrow">辅助功能</p>
+          <h3 class="f2sp__title">让动效更合你的节奏</h3>
+          <p class="f2sp__lead">关闭动画效果，指示条与内容会立即到位；每个设置仍然可用。</p>
+        </header>
+
+        <div class="f2sp__rows">
+          <button class="f2sp__row f2sp__row--setting" type="button" role="switch" aria-checked="true" data-f2sp-toggle="motion">
+            <span class="f2sp__setting-copy">
+              <span class="f2sp__setting-title">动画效果</span>
+              <span class="f2sp__setting-desc">开启后，切换分区时会播放短促的过渡。</span>
+            </span>
+            <span class="f2sp__switch" aria-hidden="true"><span class="f2sp__switch-thumb"></span></span>
+          </button>
+        </div>
+
+        <p class="f2sp__note">
+          <span class="f2sp__note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.7v.2"/></svg>
+          </span>
+          <span><strong>跟随系统</strong>当系统开启「减少动态效果」时，本组件也会改用即时切换。</span>
+        </p>
+        <p class="f2sp__sr" role="status" data-f2sp-status>动画效果已开启</p>
+      </section>
+
+      <section class="f2sp__panel" id="f2sp-panel-about" role="tabpanel" aria-labelledby="f2sp-tab-about" hidden>
+        <header class="f2sp__head">
+          <p class="f2sp__eyebrow">关于</p>
+          <h3 class="f2sp__title">短促、连续、有目的</h3>
+          <p class="f2sp__lead">云母材质、层级与克制的过渡，共同组成 Fluent 2 的手感。</p>
+        </header>
+
+        <ul class="f2sp__specs" aria-label="本配方使用的动效参数">
+          <li class="f2sp__spec">
+            <span class="f2sp__spec-copy">
+              <span class="f2sp__spec-name">选中指示条</span>
+              <span class="f2sp__spec-token">300 ms · curveDecelerateMid</span>
+            </span>
+            <svg class="f2sp__curve" viewBox="0 0 96 36" aria-hidden="true" focusable="false"><path class="f2sp__curve-base" d="M2 34H94"/><path class="f2sp__curve-line" d="M2 34C2 34 2 2 94 2"/></svg>
+          </li>
+          <li class="f2sp__spec">
+            <span class="f2sp__spec-copy">
+              <span class="f2sp__spec-name">内容进入</span>
+              <span class="f2sp__spec-token">250 ms · curveDecelerateMax</span>
+            </span>
+            <svg class="f2sp__curve" viewBox="0 0 96 36" aria-hidden="true" focusable="false"><path class="f2sp__curve-base" d="M2 34H94"/><path class="f2sp__curve-line" d="M2 34C11.2 5.2 20.4 2 94 2"/></svg>
+          </li>
+          <li class="f2sp__spec">
+            <span class="f2sp__spec-copy">
+              <span class="f2sp__spec-name">内容退出</span>
+              <span class="f2sp__spec-token">100 ms · curveAccelerateMax</span>
+            </span>
+            <svg class="f2sp__curve" viewBox="0 0 96 36" aria-hidden="true" focusable="false"><path class="f2sp__curve-base" d="M2 34H94"/><path class="f2sp__curve-line" d="M2 34C84.8 30.8 94 27.6 94 2"/></svg>
+          </li>
+        </ul>
+
+        <p class="f2sp__fineprint">动效 token 参考 Fluent UI React v9；本配方为原创、非微软官方的交互演示。</p>
+      </section>
+    </div>
+  </div>
+  </div>
+</section>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">settings-ui-reference</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">设置 · UI 设计参考</h3>
+    <p class="recipe__summary">整套 Windows 11 / Fluent 2 风格的设置界面参考：云母侧栏与滑动选中指示块、云母桌面预览、五色主题色板、透明与动画效果开关、动效规格页都在一张可操作的卡片里。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="settings-ui-reference" aria-label="复制设置 · UI 设计参考的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/设计参考/settings-ui-reference/style.css + motion/motion.js + 动效/设计参考/settings-ui-reference/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-settings-ui-reference">&lt;section class="f2sp" data-f2sp data-f2sp-motion="on" data-f2sp-translucency="on" aria-label="Fluent 2 风格设置面板"&gt;
+  &lt;span class="f2sp__mica" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;div class="f2sp__shell"&gt;
+
+  &lt;aside class="f2sp__rail"&gt;
+    &lt;div class="f2sp__profile"&gt;
+      &lt;span class="f2sp__avatar" aria-hidden="true"&gt;林&lt;/span&gt;
+      &lt;span class="f2sp__profile-copy"&gt;
+        &lt;span class="f2sp__profile-name"&gt;林夏&lt;/span&gt;
+        &lt;span class="f2sp__profile-meta"&gt;本地账户&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="f2sp__nav" role="tablist" aria-label="设置分区" aria-orientation="vertical" data-f2sp-tabs&gt;
+      &lt;span class="f2sp__thumb" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;button class="f2sp__tab" type="button" role="tab" id="f2sp-tab-personal" aria-controls="f2sp-panel-personal" aria-selected="true" tabindex="0"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3Z"/&gt;&lt;circle cx="7.7" cy="11.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;circle cx="10.2" cy="7.8" r="1" fill="currentColor" stroke="none"/&gt;&lt;circle cx="14.7" cy="7.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+        &lt;span&gt;个性化&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="f2sp__tab" type="button" role="tab" id="f2sp-tab-access" aria-controls="f2sp-panel-access" aria-selected="false" tabindex="-1"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;circle cx="12" cy="5" r="2"/&gt;&lt;path d="M5 9.5c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2M12 10.7v4.6M8.3 20.5l3.7-5.2 3.7 5.2"/&gt;&lt;/svg&gt;
+        &lt;span&gt;辅助功能&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="f2sp__tab" type="button" role="tab" id="f2sp-tab-about" aria-controls="f2sp-panel-about" aria-selected="false" tabindex="-1"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M12 11v5.2M12 7.7v.2"/&gt;&lt;/svg&gt;
+        &lt;span&gt;关于&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;p class="f2sp__rail-foot"&gt;&lt;span class="f2sp__foot-mark" aria-hidden="true"&gt;&lt;/span&gt;Fluent 2 · Motion&lt;/p&gt;
+  &lt;/aside&gt;
+
+  &lt;div class="f2sp__content"&gt;
+    &lt;div class="f2sp__panels"&gt;
+      &lt;section class="f2sp__panel" id="f2sp-panel-personal" role="tabpanel" aria-labelledby="f2sp-tab-personal"&gt;
+        &lt;header class="f2sp__head"&gt;
+          &lt;p class="f2sp__eyebrow"&gt;个性化&lt;/p&gt;
+          &lt;h3 class="f2sp__title"&gt;为桌面换一种心情&lt;/h3&gt;
+        &lt;/header&gt;
+
+        &lt;div class="f2sp__hero" aria-hidden="true"&gt;
+          &lt;span class="f2sp__hero-chip"&gt;Windows 11 · Mica&lt;/span&gt;
+          &lt;div class="f2sp__glass"&gt;
+            &lt;span class="f2sp__glass-icon"&gt;
+              &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"&gt;&lt;path d="M11.4 3.6c.7 4.8 2.4 6.5 7.2 7.2-4.8.7-6.5 2.4-7.2 7.2-.7-4.8-2.4-6.5-7.2-7.2 4.8-.7 6.5-2.4 7.2-7.2Z"/&gt;&lt;path d="M18 16.2c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9Z" stroke-width="1.3"/&gt;&lt;/svg&gt;
+            &lt;/span&gt;
+            &lt;span class="f2sp__glass-copy"&gt;
+              &lt;strong&gt;云母&lt;/strong&gt;
+              &lt;small&gt;桌面材质预览&lt;/small&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="f2sp__rows"&gt;
+          &lt;div class="f2sp__row f2sp__row--accent"&gt;
+            &lt;div class="f2sp__row-copy"&gt;
+              &lt;h4 class="f2sp__row-title" id="f2sp-accent-label"&gt;主题色&lt;/h4&gt;
+              &lt;p class="f2sp__row-desc"&gt;让强调色点亮指示条、开关与桌面预览。&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="f2sp__swatches" role="radiogroup" aria-labelledby="f2sp-accent-label" data-f2sp-swatches&gt;
+              &lt;button class="f2sp__swatch" type="button" role="radio" aria-checked="true" aria-label="蓝色" tabindex="0" data-f2sp-swatch="#0078d4" style="--f2-swatch:#0078d4"&gt;
+                &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M5 12.5l4.3 4.3L19 7.2"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="紫色" tabindex="-1" data-f2sp-swatch="#8764b8" style="--f2-swatch:#8764b8"&gt;
+                &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M5 12.5l4.3 4.3L19 7.2"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="青色" tabindex="-1" data-f2sp-swatch="#038387" style="--f2-swatch:#038387"&gt;
+                &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M5 12.5l4.3 4.3L19 7.2"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="绿色" tabindex="-1" data-f2sp-swatch="#107c10" style="--f2-swatch:#107c10"&gt;
+                &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M5 12.5l4.3 4.3L19 7.2"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;button class="f2sp__swatch" type="button" role="radio" aria-checked="false" aria-label="玫红色" tabindex="-1" data-f2sp-swatch="#e3008c" style="--f2-swatch:#e3008c"&gt;
+                &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M5 12.5l4.3 4.3L19 7.2"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;button class="f2sp__row f2sp__row--setting" type="button" role="switch" aria-checked="true" data-f2sp-toggle="translucency"&gt;
+            &lt;span class="f2sp__setting-copy"&gt;
+              &lt;span class="f2sp__setting-title"&gt;透明效果&lt;/span&gt;
+              &lt;span class="f2sp__setting-desc"&gt;保留云母底纹；关闭后改用纯色底面。&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class="f2sp__switch" aria-hidden="true"&gt;&lt;span class="f2sp__switch-thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class="f2sp__panel" id="f2sp-panel-access" role="tabpanel" aria-labelledby="f2sp-tab-access" hidden&gt;
+        &lt;header class="f2sp__head"&gt;
+          &lt;p class="f2sp__eyebrow"&gt;辅助功能&lt;/p&gt;
+          &lt;h3 class="f2sp__title"&gt;让动效更合你的节奏&lt;/h3&gt;
+          &lt;p class="f2sp__lead"&gt;关闭动画效果，指示条与内容会立即到位；每个设置仍然可用。&lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;div class="f2sp__rows"&gt;
+          &lt;button class="f2sp__row f2sp__row--setting" type="button" role="switch" aria-checked="true" data-f2sp-toggle="motion"&gt;
+            &lt;span class="f2sp__setting-copy"&gt;
+              &lt;span class="f2sp__setting-title"&gt;动画效果&lt;/span&gt;
+              &lt;span class="f2sp__setting-desc"&gt;开启后，切换分区时会播放短促的过渡。&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class="f2sp__switch" aria-hidden="true"&gt;&lt;span class="f2sp__switch-thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;p class="f2sp__note"&gt;
+          &lt;span class="f2sp__note-icon" aria-hidden="true"&gt;
+            &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;path d="M12 11v5.2M12 7.7v.2"/&gt;&lt;/svg&gt;
+          &lt;/span&gt;
+          &lt;span&gt;&lt;strong&gt;跟随系统&lt;/strong&gt;当系统开启「减少动态效果」时，本组件也会改用即时切换。&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p class="f2sp__sr" role="status" data-f2sp-status&gt;动画效果已开启&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section class="f2sp__panel" id="f2sp-panel-about" role="tabpanel" aria-labelledby="f2sp-tab-about" hidden&gt;
+        &lt;header class="f2sp__head"&gt;
+          &lt;p class="f2sp__eyebrow"&gt;关于&lt;/p&gt;
+          &lt;h3 class="f2sp__title"&gt;短促、连续、有目的&lt;/h3&gt;
+          &lt;p class="f2sp__lead"&gt;云母材质、层级与克制的过渡，共同组成 Fluent 2 的手感。&lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;ul class="f2sp__specs" aria-label="本配方使用的动效参数"&gt;
+          &lt;li class="f2sp__spec"&gt;
+            &lt;span class="f2sp__spec-copy"&gt;
+              &lt;span class="f2sp__spec-name"&gt;选中指示条&lt;/span&gt;
+              &lt;span class="f2sp__spec-token"&gt;300 ms · curveDecelerateMid&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;svg class="f2sp__curve" viewBox="0 0 96 36" aria-hidden="true" focusable="false"&gt;&lt;path class="f2sp__curve-base" d="M2 34H94"/&gt;&lt;path class="f2sp__curve-line" d="M2 34C2 34 2 2 94 2"/&gt;&lt;/svg&gt;
+          &lt;/li&gt;
+          &lt;li class="f2sp__spec"&gt;
+            &lt;span class="f2sp__spec-copy"&gt;
+              &lt;span class="f2sp__spec-name"&gt;内容进入&lt;/span&gt;
+              &lt;span class="f2sp__spec-token"&gt;250 ms · curveDecelerateMax&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;svg class="f2sp__curve" viewBox="0 0 96 36" aria-hidden="true" focusable="false"&gt;&lt;path class="f2sp__curve-base" d="M2 34H94"/&gt;&lt;path class="f2sp__curve-line" d="M2 34C11.2 5.2 20.4 2 94 2"/&gt;&lt;/svg&gt;
+          &lt;/li&gt;
+          &lt;li class="f2sp__spec"&gt;
+            &lt;span class="f2sp__spec-copy"&gt;
+              &lt;span class="f2sp__spec-name"&gt;内容退出&lt;/span&gt;
+              &lt;span class="f2sp__spec-token"&gt;100 ms · curveAccelerateMax&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;svg class="f2sp__curve" viewBox="0 0 96 36" aria-hidden="true" focusable="false"&gt;&lt;path class="f2sp__curve-base" d="M2 34H94"/&gt;&lt;path class="f2sp__curve-line" d="M2 34C84.8 30.8 94 27.6 94 2"/&gt;&lt;/svg&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p class="f2sp__fineprint"&gt;动效 token 参考 Fluent UI React v9；本配方为原创、非微软官方的交互演示。&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          <ul class="param-list"><li><code>--f2-accent</code><span class="param-list__default">#0078d4</span><p>强调色：选中短杠、开关开启色、状态点、桌面预览与头像渐变跟随；可点色板或用内联 style 修改。</p></li><li><code>--f2-max-width</code><span class="param-list__default">900px</span><p>参考卡最大宽度；低于它时随容器流式收缩。</p></li><li><code>data-f2sp-motion</code><span class="param-list__default">on</span><p>设为 off 时指示块、面板、色板、开关过渡全部即时完成，对应动画效果开关关闭。</p></li><li><code>data-f2sp-translucency</code><span class="param-list__default">on</span><p>设为 off 时隐藏云母底纹、内容层改纯色底面并移除 backdrop-filter，对应透明效果开关关闭。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-f2sp] 即整张参考卡；设计为单页一个实例，复制多份时必须改所有 f2sp-* id 与 aria-controls / aria-labelledby。</li><li>脚本加载后自动初始化页面内所有实例，动态插入后可调用 window.Fluent2Settings.init()；动画效果与透明效果开关会同步根容器 data 属性。</li><li>主题色用注册的 @property --f2-accent 平滑过渡 250ms；色板蓝 / 紫 / 青 / 绿 / 玫红，键盘方向键与 Home / End 循环。</li><li>指示块 300ms 滑移；旧面板 100ms 退出后新面板 250ms 进入；连点用 token 取消旧计时器；ResizeObserver 只在当前 tab 的几何变化时重排。</li><li>示例身份“林夏 / 本地账户”为虚构数据；三个分区中的开关只影响组件自身状态，不写入系统设置、不联网。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格设置界面参考，非微软官方 Windows 设置应用，未复制其源码、壁纸或图标；时长与缓动参考 Fluent UI React v9 motion tokens 与 Fluent 2 Design。示例身份与数据均为虚构。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="cat cat--forms" id="cat-forms" data-category="forms" aria-labelledby="cat-title-forms">
+  <header class="cat__head">
+    <span class="cat__index" aria-hidden="true">08</span>
+    <div class="cat__intro">
+      <p class="cat__en">Forms</p>
+      <h2 class="cat__title" id="cat-title-forms">输入的那一刻，也应该有回应。</h2>
+      <p class="cat__desc">收 Fluent 2 风格的表单输入控件：浮动标签的文本框、会随拖动亮起的滑块，以及更多聚焦、选择与数值反馈的小交互。</p>
+    </div>
+    <span class="cat__count"><strong>02</strong> 个配方</span>
+  </header>
+  <div class="recipe-grid">
+    <article class="recipe recipe--md recipe--forms" id="fluent-slider" data-recipe="fluent-slider" data-category="forms">
+  <div class="recipe__stage">
+    <p class="recipe__hint">拖动滑块，或按 ← →</p>
+    <div class="fsl" data-fsl style="--fsl-accent:#0078d4; --fsl-value:50%">
+  <div class="fsl__head">
+    <span class="fsl__label" aria-hidden="true">界面缩放</span>
+    <span class="fsl__value" aria-hidden="true" data-fsl-value>125%</span>
+  </div>
+  <input class="fsl__input" type="range" min="75" max="175" step="5" value="125" aria-label="界面缩放" data-fsl-input>
+  <div class="fsl__ends" aria-hidden="true"><span>75%</span><span>175%</span></div>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-slider</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 滑块 · 界面缩放</h3>
+    <p class="recipe__summary">一个 Fluent 2 风格的滑块：强调色进度条随原生 range 拖动实时填充，thumb 在悬停与拖动时放大并浮出一圈柔光，数值输出同步更新。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-slider" aria-label="复制Fluent 滑块 · 界面缩放的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/表单/fluent-slider/style.css + motion/motion.js + 动效/表单/fluent-slider/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-slider">&lt;div class="fsl" data-fsl style="--fsl-accent:#0078d4; --fsl-value:50%"&gt;
+  &lt;div class="fsl__head"&gt;
+    &lt;span class="fsl__label" aria-hidden="true"&gt;界面缩放&lt;/span&gt;
+    &lt;span class="fsl__value" aria-hidden="true" data-fsl-value&gt;125%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;input class="fsl__input" type="range" min="75" max="175" step="5" value="125" aria-label="界面缩放" data-fsl-input&gt;
+  &lt;div class="fsl__ends" aria-hidden="true"&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;175%&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--fsl-accent</code><span class="param-list__default">#0078d4</span><p>进度段、thumb 环与焦点外框的强调色。</p></li><li><code>--fsl-width</code><span class="param-list__default">300px</span><p>滑块整体最大宽度。</p></li><li><code>--fsl-value</code><span class="param-list__default">50%</span><p>由脚本根据当前值写入的进度百分比（0–100%），一般不用手改。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-fsl]；无需 id 与关联 for，同页可多个实例；动态插入可调用 window.FluentSlider.init()。</li><li>原生 input[type=range]：拖动、点击轨道、←→↑↓、Home / End 全部原生可用；input 事件只负责同步 --fsl-value 与右上角百分比输出。</li><li>Windows 11 / Fluent 2 风格：4px 圆角轨道，18px 强调色环 thumb；悬停 scale 1.12 并浮出 5px 柔光，拖动时 scale 1.22 与 7px 柔光。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 / Windows 11 风格滑块，非微软官方；4px 轨道、强调色环 thumb、悬停与拖动放大节奏参考 Fluent UI React v9 Slider 与 Windows 11 控件观感，时长取自 durationFast 150ms 与 durationNormal 180ms。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+    <article class="recipe recipe--md recipe--forms" id="fluent-textbox" data-recipe="fluent-textbox" data-category="forms">
+  <div class="recipe__stage">
+    <p class="recipe__hint">点输入框并输入文字</p>
+    <div class="ftb" data-ftb data-filled="false" style="--ftb-accent:#0078d4">
+  <input class="ftb__input" id="ftb-input" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder=" " data-ftb-input>
+  <label class="ftb__label" for="ftb-input">邮箱地址</label>
+  <span class="ftb__line" aria-hidden="true"></span>
+  <button class="ftb__clear" type="button" tabindex="-1" aria-label="清除输入" data-ftb-clear>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+  </div>
+  <div class="recipe__body">
+    <div class="recipe__meta">
+      <code class="recipe__id">fluent-textbox</code>
+      <span class="recipe__badge recipe__badge--js">CSS + JS</span>
+    </div>
+    <h3 class="recipe__name">Fluent 文本框 · 浮动标签</h3>
+    <p class="recipe__summary">一个 Fluent 2 风格单行文本框：聚焦时标签上浮，底部强调色线从中心展开；有内容时淡入清除按钮，删除时线收回、标签落回。</p>
+    <div class="recipe__actions">
+      <button class="g-copy" type="button" data-copy-recipe="fluent-textbox" aria-label="复制Fluent 文本框 · 浮动标签的 HTML 片段">复制代码</button>
+      <details class="recipe__details">
+        <summary>参数与代码</summary>
+        <div class="recipe__details-body">
+          <p class="recipe__deps"><span>依赖</span> motion/tokens.css + motion/motion.css + 动效/表单/fluent-textbox/style.css + motion/motion.js + 动效/表单/fluent-textbox/script.js</p>
+          <pre class="code-block" tabindex="0"><code id="code-fluent-textbox">&lt;div class="ftb" data-ftb data-filled="false" style="--ftb-accent:#0078d4"&gt;
+  &lt;input class="ftb__input" id="ftb-input" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder=" " data-ftb-input&gt;
+  &lt;label class="ftb__label" for="ftb-input"&gt;邮箱地址&lt;/label&gt;
+  &lt;span class="ftb__line" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;button class="ftb__clear" type="button" tabindex="-1" aria-label="清除输入" data-ftb-clear&gt;
+    &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M6 6l12 12M18 6L6 18"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <ul class="param-list"><li><code>--ftb-accent</code><span class="param-list__default">#0078d4</span><p>聚焦时强调线、浮动标签与光标的强调色。</p></li><li><code>--ftb-width</code><span class="param-list__default">280px</span><p>文本框最大宽度。</p></li><li><code>--ftb-duration</code><span class="param-list__default">180ms</span><p>标签上浮、下划线与清除按钮的出现时长。</p></li></ul>
+          <ul class="recipe__extras"><li>根容器 [data-ftb]；有内容时 data-filled=true，清除按钮显示并可 Tab 聚焦；动态插入可调用 window.FluentTextbox.init()。</li><li>聚焦时标签上浮 + 底部 2px 强调线从中心 scaleX(0→1) 展开；有内容时清除按钮以 scale(.6→1) 淡入。</li><li>多个实例时需修改 label 的 for 与 input 的 id（示例 ftb-input）保持唯一；输入事件使用委托，不依赖固定 id。</li></ul>
+          <p class="recipe__source">原创 Fluent 2 风格单行文本框，非微软官方；浮动标签、聚焦强调线与清除按钮的动效节奏参考 Fluent 2 表单控件与 Fluent UI React v9 motion tokens（durationFast–Normal，curveDecelerateMax/Mid）。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+      </div>
+    </section>
+
+    <section class="g-spec-cta" aria-labelledby="spec-cta-title">
+      <div class="g-spec-cta__copy">
+        <p class="g-eyebrow g-eyebrow--on-dark"><span class="g-eyebrow__dot"></span> SPEC SHEET</p>
+        <h2 id="spec-cta-title">动效不是玄学，是有出处的参数。</h2>
+        <p>12 组 M3 Expressive 弹簧、10 条缓动曲线、16 个时长 token，加上术语表与四条 Material 转场模式。每一条都标了来源与版本。</p>
+      </div>
+      <div class="g-spec-cta__side">
+        <a class="g-cta g-cta--light" href="material.html">
+          打开 Material 规范
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"></path></svg>
+        </a>
+        <a class="g-text-link g-text-link--light" href="AI-INDEX.md">给 AI 的速查：AI-INDEX.md →</a>
+      </div>
+    </section>
+
+    <section class="g-ai" aria-labelledby="ai-title">
+      <div class="g-ai__head">
+        <p class="g-eyebrow"><span class="g-eyebrow__dot"></span> FOR AI</p>
+        <h2 id="ai-title">AI 怎么直接用它？</h2>
+      </div>
+      <ol class="g-ai__steps">
+        <li>
+          <span class="g-ai__step">01</span>
+          <div><h3>查阅</h3><p>读 <code>registry.json</code> 或 <code>AI-INDEX.md</code>，按类别、关键词、场景找到配方 id；每个动效的文件夹里都有 <code>README.md</code>。</p></div>
+        </li>
+        <li>
+          <span class="g-ai__step">02</span>
+          <div><h3>引入</h3><p>页面引入 <code>motion/tokens.css</code> 与 <code>motion/motion.css</code>；需要交互时再加 <code>motion/motion.js</code>。</p></div>
+        </li>
+        <li>
+          <span class="g-ai__step">03</span>
+          <div><h3>粘贴</h3><p>把 <code>snippets/&lt;id&gt;.html</code> 原样放进页面，按 <code>dependencies</code> 引入文件，再用 CSS 变量微调。</p></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="g-footer">
+    <a class="g-brand g-brand--footer" href="index.html" aria-label="回到动效库首页">
+      <span class="g-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="10.5"></circle>
+          <path d="M16 5.5c5.8 0 10.5 4.7 10.5 10.5"></path>
+          <circle class="g-brand__dot" cx="16" cy="16" r="5.2"></circle>
+        </svg>
+      </span>
+      <span class="g-brand__text"><strong>动效库</strong><span>Motion Library</span></span>
+    </a>
+    <p class="g-footer__note">原创代码与配方。Material 3 参数来自 Google 开源项目（Apache-2.0），详见 <a href="docs/sources-and-licenses.md">来源与许可</a>。</p>
+    <p class="g-footer__meta">v1.1.0 · 2026-12-25</p>
+  </footer>
+
+  <div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

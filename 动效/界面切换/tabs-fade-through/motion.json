@@ -1,0 +1,37 @@
+{
+  "name": "淡出淡入切换",
+  "summary": "离场的内容先淡出并缩小,新内容再淡入放大登场。两者不同时出现,适合没有强关联的页面。",
+  "size": "md",
+  "order": 1,
+  "hint": "点标签，或按 ← → 切换",
+  "bestFor": [
+    "一级页面、底部导航的 Tab",
+    "彼此没有直接关联的内容",
+    "轮播式的内容卡片"
+  ],
+  "tags": [
+    "界面切换",
+    "transition",
+    "tabs",
+    "fade through",
+    "淡出淡入",
+    "页面切换",
+    "标签页"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ml-tabs-min-height",
+      "default": "190px",
+      "desc": "面板区域最小高度,避免切换时页面跳动。"
+    },
+    {
+      "name": "--ml-tab-panel-height",
+      "default": "170px",
+      "desc": "单个面板最小高度。"
+    }
+  ],
+  "a11y": "完整 tablist / tab / tabpanel 语义;aria-selected、roving tabindex;方向键、Home、End 补全键盘操作。",
+  "reduced": "不播放淡出、缩放动画,直接显示目标面板。",
+  "source": "原创网页实现,转场节奏参考 Material 3 的 fade through 模式(退场 100ms、入场 200ms)。"
+}

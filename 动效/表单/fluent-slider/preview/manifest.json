@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:31.248Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 605,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "125% · 默认",
+      "caption": "滑块停在中间，强调色进度条填充到 thumb。"
+    },
+    {
+      "label": "160% · 调大",
+      "caption": "数值变为 160%：进度条伸长、thumb 与数字同步。"
+    },
+    {
+      "label": "90% · 调小",
+      "caption": "向左调到 90%：轨道填充与数值一起退回。"
+    }
+  ]
+}

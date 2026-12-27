@@ -1,0 +1,221 @@
+/* Fluent 标签页 · 滑动指示条（fluent-tabs-ink）
+ * 单个 Tabs 组件直接落在舞台上：透明根容器，只有标签栏 + 短墨条 + 一块内容面板。
+ */
+.ftabs {
+  --ft-accent: #0078d4;
+  --ft-max-width: 560px;
+  --ft-indicator-duration: 300ms;
+  --ft-panel-exit: 100ms;
+  --ft-panel-enter: 250ms;
+  --ft-ease-accel-max: cubic-bezier(0.9, 0.1, 1, 0.2);
+  --ft-ease-decel-max: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ft-ease-decel-mid: cubic-bezier(0, 0, 0, 1);
+  --ft-fast: 150ms;
+  --ft-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --ft-ink: #1b1b1b;
+  --ft-ink-2: #565656;
+  --ft-hover: rgba(0, 0, 0, 0.045);
+  --ft-press: rgba(0, 0, 0, 0.07);
+  --ft-ink-bar: transparent;
+  --ft-surface: rgba(255, 255, 255, 0.74);
+  --ft-surface-line: rgba(0, 0, 0, 0.08);
+  --ft-shadow: 0 14px 32px -20px rgba(15, 30, 60, 0.34);
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: var(--ft-max-width);
+  margin: 0 auto;
+  padding: 0;
+  container-type: inline-size;
+  container-name: ftabs;
+  color: var(--ft-ink);
+  font-family: var(--ft-font);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] .ftabs,
+.ftabs[data-theme="dark"] {
+  --ft-ink: #f5f5f5;
+  --ft-ink-2: #b8b9be;
+  --ft-hover: rgba(255, 255, 255, 0.06);
+  --ft-press: rgba(255, 255, 255, 0.09);
+  --ft-surface: rgba(28, 30, 36, 0.8);
+  --ft-surface-line: rgba(255, 255, 255, 0.1);
+  --ft-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+}
+.ftabs,
+.ftabs *,
+.ftabs *::before,
+.ftabs *::after { box-sizing: border-box; }
+.ftabs h3,
+.ftabs p { margin: 0; padding: 0; }
+.ftabs [hidden] { display: none !important; }
+
+/* 等宽标签 + 底部短墨条 */
+.ftabs__list {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0 0 6px;
+  padding: 0 6px 5px;
+  border-radius: 8px;
+  background: transparent;
+}
+.ftabs__tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ft-ink-2);
+  font-family: var(--ft-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ft-fast) var(--ft-ease-decel-mid), color var(--ft-fast) var(--ft-ease-decel-mid);
+}
+.ftabs__tab:hover:not([aria-selected="true"]) { background: var(--ft-hover); color: var(--ft-ink); }
+.ftabs__tab:active,
+.ftabs__tab:hover:active { background: var(--ft-press); }
+.ftabs__tab[aria-selected="true"] { color: var(--ft-ink); font-weight: 600; }
+.ftabs__tab:focus-visible { outline: 2px solid var(--ft-accent); outline-offset: 1px; }
+.ftabs__ink {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: block;
+  width: 32px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ft-accent);
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--ft-indicator-duration) var(--ft-ease-decel-mid);
+}
+.ftabs__ink--instant { transition: none !important; }
+
+/* 一块内容面板，轻亚克力；没有外层云母托盘 */
+.ftabs__surface {
+  position: relative;
+  margin-top: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--ft-surface-line);
+  border-radius: 8px;
+  background: var(--ft-surface);
+  box-shadow: var(--ft-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+.ftabs__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 124px;
+  outline: none;
+}
+.ftabs__panel--leave {
+  pointer-events: none;
+  animation: ftabs-leave var(--ft-panel-exit) var(--ft-ease-accel-max) both;
+}
+.ftabs__panel--enter { animation: ftabs-enter var(--ft-panel-enter) var(--ft-ease-decel-max) both; }
+@keyframes ftabs-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-5px); }
+}
+@keyframes ftabs-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ftabs__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ft-ink-2);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ftabs__eyebrow::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--ft-accent);
+}
+.ftabs__title {
+  margin-top: 4px !important;
+  color: var(--ft-ink);
+  font-family: var(--ft-font);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+}
+.ftabs__body {
+  max-width: 36em;
+  margin-top: 6px !important;
+  color: var(--ft-ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ftabs__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px !important;
+  color: var(--ft-ink-2);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.ftabs__meta strong { color: var(--ft-ink); font-weight: 600; }
+.ftabs__dot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--ft-accent); }
+@container ftabs (max-width: 380px) {
+  .ftabs__tab { min-height: 40px; padding: 0 6px; font-size: 12.5px; }
+  .ftabs__surface { padding: 16px 14px; }
+  .ftabs__title { font-size: 18px; }
+  .ftabs__body { font-size: 12.5px; line-height: 1.65; }
+}
+.ftabs[data-ftabs-motion="off"],
+.ftabs[data-ftabs-motion="off"] *,
+.ftabs[data-ftabs-motion="off"] *::before,
+.ftabs[data-ftabs-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+.ftabs[data-ftabs-motion="off"] .ftabs__panel--enter,
+.ftabs[data-ftabs-motion="off"] .ftabs__panel--leave { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ftabs, .ftabs *, .ftabs *::before, .ftabs *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ftabs__panel--enter, .ftabs__panel--leave { animation: none !important; }
+}

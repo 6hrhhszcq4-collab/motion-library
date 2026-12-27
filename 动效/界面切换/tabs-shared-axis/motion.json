@@ -1,0 +1,38 @@
+{
+  "name": "共享轴切换",
+  "summary": "新页面从行进方向滑入,旧页面向相反方向退场。有前后顺序的内容,用它才不迷路。",
+  "size": "md",
+  "order": 2,
+  "hint": "点标签，或按 ← → 切换",
+  "bestFor": [
+    "向导、步骤、分页",
+    "有层级或前后关系的页面",
+    "同等级 Tab 之间的左右切换"
+  ],
+  "tags": [
+    "界面切换",
+    "transition",
+    "tabs",
+    "shared axis",
+    "共享轴",
+    "滑动",
+    "页面切换",
+    "标签页"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ml-tabs-min-height",
+      "default": "190px",
+      "desc": "面板区域最小高度。"
+    },
+    {
+      "name": "--ml-tab-panel-height",
+      "default": "170px",
+      "desc": "单个面板最小高度。"
+    }
+  ],
+  "a11y": "同淡出淡入:完整 ARIA 标签页语义与键盘支持;方向由目标 Tab 相对当前 Tab 的位置自动判断。",
+  "reduced": "不播放滑动与淡入淡出,直接切换面板。",
+  "source": "原创网页实现,转场思路参考 Material 3 的 shared axis (X) 模式;曲线与时长 token 来自 Material Web。"
+}

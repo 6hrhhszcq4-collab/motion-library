@@ -1,0 +1,47 @@
+{
+  "name": "Windows 贴靠布局 · Snap Layouts",
+  "summary": "一块 Windows 11 风格的小桌面：点右上角贴靠按钮弹出毛玻璃布局选择器，选「三栏并排」或「一主两副」，三扇小窗会平滑归位到各自分屏，选「还原叠放」回到错落叠放。",
+  "size": "md",
+  "order": 6,
+  "hint": "点右上角贴靠按钮选布局",
+  "bestFor": [
+    "Windows 11 风格的窗口整理 / 多任务布局选择",
+    "需要让平铺面板以曲线缓出归位的场景"
+  ],
+  "tags": [
+    "界面切换",
+    "snap layouts",
+    "贴靠",
+    "贴靠布局",
+    "Windows 11",
+    "窗口",
+    "多任务",
+    "分屏",
+    "Fluent",
+    "Fluent 2",
+    "布局",
+    "原创"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--wsn-accent",
+      "default": "#0078d4",
+      "desc": "保留的强调色变量（当前主要用于声明主题强调）。"
+    },
+    {
+      "name": "--wsn-max-width",
+      "default": "380px",
+      "desc": "小桌面最大宽度；窗口布局用百分比与 calc 自适应。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-wsn] 内的桌面本身就是组件；右上角贴靠按钮展开毛玻璃菜单（aria-haspopup=menu / aria-expanded / aria-controls），选项为 menuitemradio 且 aria-checked 跟随当前布局。",
+    "三种布局：tri 三栏并排、main 一主两副、stack 错落叠放（初始）；切换时三扇小窗的 left/top/width/height 以 320ms curveDecelerateMax 归位，菜单 220ms 自右上角 scale(.92)+translateY(-6px) 弹入。",
+    "键盘：Tab 到贴靠按钮后 Enter/Space 开合；菜单内 ←→↑↓ 与 Home/End 移动焦点，Enter/Space 应用并关闭；Esc 关闭并把焦点还给贴靠按钮；点外部关闭。",
+    "小窗为 aria-hidden 的视觉装饰；桌面固定的示例窗口仅用于演示布局，不控制真实应用窗口。多个实例时修改菜单 id（示例 wsn-menu）与 aria-controls。"
+  ],
+  "a11y": "贴靠按钮与每个布局选项都是原生 button，分别带 aria-label；菜单 role=menu，选项 role=menuitemradio 且 aria-checked 实时标记当前布局；aria-expanded/aria-controls 完整；键盘方向键、Home/End、Esc 可完整操作，关闭时菜单 inert；两个交互控件都有高对比白色焦点外框；窗口内容对读屏隐藏。",
+  "reduced": "prefers-reduced-motion: reduce 或 data-wsn-motion=\"off\" 时菜单弹入与三窗归位的过渡压缩到即时，布局切换和焦点 / ARIA 状态照常。",
+  "source": "原创 Windows 11 风格 Snap Layouts 小桌面交互，非微软官方、不含 Windows 壁纸或系统图标；320ms curveDecelerateMax / 220ms 菜单弹入等节奏参考 Fluent UI React v9 motion tokens 与 Windows 11 贴靠布局观感。"
+}

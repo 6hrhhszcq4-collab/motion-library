@@ -1,0 +1,25 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:19.819Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 900
+  },
+  "frames": [
+    {
+      "label": "默认",
+      "caption": "按钮右侧是一枚箭头。"
+    },
+    {
+      "label": "悬停 / 聚焦",
+      "caption": "旧箭头滑出，新箭头从另一侧滑入并停稳。"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:32:22.581Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 212
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1048
+  },
+  "frames": [
+    {
+      "label": "初始",
+      "caption": "空心爱心，计数 128。"
+    },
+    {
+      "label": "刚按下",
+      "caption": "心形填色、回弹，细环向外扩散，计数 +1。"
+    },
+    {
+      "label": "已喜欢",
+      "caption": "动画收束，爱心保持填色，计数稳定。"
+    },
+    {
+      "label": "取消喜欢",
+      "caption": "再点一下，颜色与计数一起收回。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<!-- 动效库 · fluent-slider · Fluent 滑块 · 界面缩放
+     依赖: motion/tokens.css + motion/motion.css + 动效/表单/fluent-slider/style.css + motion/motion.js + 动效/表单/fluent-slider/script.js
+     一个 Fluent 2 风格的滑块：强调色进度条随原生 range 拖动实时填充，thumb 在悬停与拖动时放大并浮出一圈柔光，数值输出同步更新。
+-->
+<div class="fsl" data-fsl style="--fsl-accent:#0078d4; --fsl-value:50%">
+  <div class="fsl__head">
+    <span class="fsl__label" aria-hidden="true">界面缩放</span>
+    <span class="fsl__value" aria-hidden="true" data-fsl-value>125%</span>
+  </div>
+  <input class="fsl__input" type="range" min="75" max="175" step="5" value="125" aria-label="界面缩放" data-fsl-input>
+  <div class="fsl__ends" aria-hidden="true"><span>75%</span><span>175%</span></div>
+</div>

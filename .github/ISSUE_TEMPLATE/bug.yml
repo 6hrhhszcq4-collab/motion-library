@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in the library, preview tooling, or DSH plugin is broken.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: Recipe id / command / tool name, expected vs actual behavior.
+    validations:
+      required: true
+  - type: input
+    id: recipe
+    attributes:
+      label: Recipe id or tool
+      placeholder: e.g. pendulum-switch, motion_preview, tools/check.mjs
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, browser + version, Node version, DSH version (if plugin), output of node tools/check.mjs
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: Exact commands or clicks; screenshots are welcome.

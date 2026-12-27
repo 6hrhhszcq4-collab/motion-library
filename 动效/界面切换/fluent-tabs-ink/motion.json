@@ -1,0 +1,74 @@
+{
+  "name": "Fluent 标签页 · 滑动指示条",
+  "summary": "一个可独立复用的 Fluent 2 风格标签页组件：短墨条平滑滑到选中标签下方，旧面板快退、新面板缓入；内置键盘操作与减弱动效。",
+  "size": "md",
+  "order": 4,
+  "hint": "点标签，或按 ← → 切换",
+  "bestFor": [
+    "同层内容的视图分区：概览 / 动态 / 文件",
+    "带 Fluent 2 / Windows 11 风格的设置页与仪表盘二级导航",
+    "需要滑动指示条与面板转场的一体化 Tabs 组件"
+  ],
+  "tags": [
+    "界面切换",
+    "tabs",
+    "tablist",
+    "tabpanel",
+    "Fluent 2",
+    "Fluent",
+    "微软",
+    "Windows 11",
+    "微软风格",
+    "滑动指示条",
+    "墨条",
+    "指示器",
+    "标签页",
+    "亚克力",
+    "云母",
+    "UI 组件"
+  ],
+  "needsJs": true,
+  "params": [
+    {
+      "name": "--ft-accent",
+      "default": "#0078d4",
+      "desc": "强调色：短墨条与面板内的小标记。"
+    },
+    {
+      "name": "--ft-max-width",
+      "default": "560px",
+      "desc": "组件最大宽度；容器不足时随宽度流式收缩。"
+    },
+    {
+      "name": "--ft-indicator-duration",
+      "default": "300ms",
+      "desc": "短墨条滑移时长（默认 durationSlow）。"
+    },
+    {
+      "name": "--ft-panel-exit",
+      "default": "100ms",
+      "desc": "旧面板退出时长；脚本按实际计算值决定新面板何时出场。"
+    },
+    {
+      "name": "--ft-panel-enter",
+      "default": "250ms",
+      "desc": "新面板进入时长；脚本按实际计算值清理动画类。"
+    },
+    {
+      "name": "data-ftabs-motion",
+      "default": "on",
+      "desc": "设为 off 时墨条瞬移、面板同步切换，不播放动效。"
+    }
+  ],
+  "extras": [
+    "根容器 [data-ftabs] 即组件的全部范围；脚本自动初始化页面内所有实例，动态插入后可调用 window.FluentTabs.init()。",
+    "指示条是 32×3px 的强调色短线，只通过 transform 水平位移；ResizeObserver 在容器宽度变化时无动画地重新居中。",
+    "切换时旧面板先以 100ms 淡出并上移 5px、期间保持隐藏，随后新面板用 250ms 从下方 8px 淡入；连点用 token 取消旧计时器。",
+    "复制多个实例时，把 ftabs-tab-* 与 ftabs-panel-* 的 id 改为唯一，并同步 aria-controls / aria-labelledby。",
+    "深色配色通过祖先或根容器的 data-theme=dark 启用；样式与脚本自包含，不依赖公共运行时。",
+    "面板最小高度 124px 是为示例文案调的：560→284px 容器宽度下三个面板同高；换成更长的内容会自动撑开。"
+  ],
+  "a11y": "标准 tablist / tab / tabpanel 语义；roving tabindex，← → ↑ ↓ 循环、Home / End 跳转，焦点随选中移动；原生 button 支持 Enter / Space；键盘焦点时显示 2px 强调色外框；非活动面板用 hidden 移出 Tab 顺序；墨条、圆点为 aria-hidden。",
+  "reduced": "prefers-reduced-motion: reduce 时不播放墨条过渡与面板进退动画，面板同步切换；运行中系统偏好改变也会立即收敛。data-ftabs-motion=\"off\" 可强制即时模式。",
+  "source": "原创 Fluent 2 风格组件实现，非微软官方；动效时长与缓动参考 Fluent UI React v9 的 motion tokens（durationSlow/Gentle/Faster/Fast 与 curveDecelerateMid/DecelerateMax/AccelerateMax）。"
+}

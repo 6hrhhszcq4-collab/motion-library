@@ -1,0 +1,29 @@
+{
+  "generator": "tools/capture-previews.mjs",
+  "generatedAt": "2026-12-27T06:34:23.713Z",
+  "poster": {
+    "file": "poster.png",
+    "frame": 2,
+    "width": 395,
+    "height": 252
+  },
+  "storyboard": {
+    "file": "storyboard.png",
+    "width": 1320,
+    "height": 1118
+  },
+  "frames": [
+    {
+      "label": "均衡器 · 第一拍",
+      "caption": "四根小柱各自呼吸。"
+    },
+    {
+      "label": "均衡器 · 第二拍",
+      "caption": "柱高错开，暗示正在播放。"
+    },
+    {
+      "label": "均衡器 · 第三拍",
+      "caption": "继续律动。"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>动效库 · Motion Library</title>
+  <meta name="description" content="一套给 AI 直接复用的网页动效库：Material 3 动效规范为底，包含加载、按钮、主题切换、界面切换与音乐播放器动画。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="motion/tokens.css">
+  <link rel="stylesheet" href="motion/motion.css">
+{{RECIPE_STYLES}}
+  <link rel="stylesheet" href="assets/gallery.css">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ml-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <script src="motion/motion.js" defer></script>
+{{RECIPE_SCRIPTS}}
+  <script src="assets/gallery.js" defer></script>
+</head>
+<body class="g-body g-home">
+  <a class="g-skip" href="#main">跳到内容</a>
+
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="index.html" aria-label="动效库首页">
+        <span class="g-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="10.5"></circle>
+            <path d="M16 5.5c5.8 0 10.5 4.7 10.5 10.5"></path>
+            <circle class="g-brand__dot" cx="16" cy="16" r="3.4"></circle>
+          </svg>
+        </span>
+        <span class="g-brand__text"><strong>动效库</strong><span>Motion Library</span></span>
+      </a>
+      <nav class="g-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">动效</a>
+        <a href="material.html">Material 规范</a>
+      </nav>
+      <div class="g-header__tools">
+        <button class="ml-theme-toggle" type="button" data-ml-theme-toggle data-ml-theme-persist aria-pressed="false" aria-label="切换深浅色主题">
+          {{SUN_ICON}}
+          {{MOON_ICON}}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="g-hero" aria-labelledby="hero-title">
+      <div class="g-hero__copy">
+        <p class="g-eyebrow"><span class="g-eyebrow__dot"></span> MOTION LIBRARY <span class="g-eyebrow__ver">v{{VERSION}}</span></p>
+        <h1 id="hero-title">让界面，<br><span class="g-hero__accent">动得恰到好处。</span></h1>
+        <p class="g-hero__lead">一份写给 AI 的网页动效说明书。Material 3 的物理动效基因，加上每天都能直接复用的加载、按钮、主题、转场、音乐播放器，以及一组不按常理出牌的「奇想」实验。</p>
+        <div class="g-hero__actions">
+          <a class="g-cta g-cta--primary" href="#catalog">
+            浏览 {{TOTAL_RECIPES}} 个动效
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"></path></svg>
+          </a>
+          <a class="g-cta" href="material.html">Material 规范与参数</a>
+        </div>
+        <dl class="g-stats">
+          <div><dt>{{TOTAL_RECIPES}}</dt><dd>可复用配方</dd></div>
+          <div><dt>{{TOTAL_CATEGORIES}}</dt><dd>分类文件夹</dd></div>
+          <div><dt>{{TOTAL_SPRINGS}}</dt><dd>组官方弹簧</dd></div>
+          <div><dt>0</dt><dd>第三方依赖</dd></div>
+        </dl>
+      </div>
+
+      <div class="g-hero__visual" aria-hidden="true">
+        <div class="g-specimen">
+          <div class="g-specimen__glow"></div>
+          <div class="g-specimen__head">
+            <span>SPRING STUDY</span>
+            <span class="g-specimen__chip"><i></i> expressive · default spatial</span>
+          </div>
+          <div class="g-specimen__stage">
+            <svg class="g-specimen__curve" viewBox="0 0 520 300" fill="none">
+              <defs>
+                <linearGradient id="curve-grad" x1="24" y1="230" x2="500" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8fa0ff"/>
+                  <stop offset=".55" stop-color="#d7c4ff"/>
+                  <stop offset="1" stop-color="#ffb08a"/>
+                </linearGradient>
+                <filter id="dot-glow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <line x1="24" y1="236" x2="500" y2="236" class="g-specimen__axis"/>
+              <line x1="24" y1="80" x2="500" y2="80" class="g-specimen__axis g-specimen__axis--target"/>
+              <text x="24" y="66" class="g-specimen__label">target · 1.0</text>
+              <path class="g-specimen__path" pathLength="1" d="M24 236 C 62 236, 86 120, 128 86 C 160 58, 184 62, 208 96 C 230 128, 246 174, 274 160 C 298 148, 312 92, 344 98 C 370 103, 388 118, 414 112 C 446 105, 462 82, 500 80"/>
+              <circle cx="24" cy="236" r="5" fill="#fff"/>
+              <circle class="g-specimen__dot" r="7" fill="#ffbe98" filter="url(#dot-glow)">
+                <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto" path="M24 236 C 62 236, 86 120, 128 86 C 160 58, 184 62, 208 96 C 230 128, 246 174, 274 160 C 298 148, 312 92, 344 98 C 370 103, 388 118, 414 112 C 446 105, 462 82, 500 80"/>
+              </circle>
+            </svg>
+            <div class="g-specimen__badge g-specimen__badge--a"><span>damping</span><strong>0.8</strong></div>
+            <div class="g-specimen__badge g-specimen__badge--b"><span>stiffness</span><strong>380</strong></div>
+            <div class="g-specimen__badge g-specimen__badge--c"><span>derived</span><strong>{{HERO_MS}}</strong></div>
+          </div>
+          <div class="g-specimen__foot">
+            <span>Material 3 Expressive</span>
+            <span>mass 1 · unit step response</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-catalog" id="catalog" aria-label="动效目录">
+      <div class="g-toolbar">
+        <div class="g-chips" role="group" aria-label="按分类筛选动效">
+          <button class="g-chip" type="button" data-filter="all" aria-pressed="true">全部 <span>{{TOTAL_RECIPES}}</span></button>
+          {{CATEGORY_CHIPS}}
+        </div>
+        <p class="g-toolbar__hint" id="filter-status" role="status" aria-live="polite">共 {{TOTAL_RECIPES}} 个配方 · 纯 CSS 与原生 JS，无依赖</p>
+      </div>
+      <div id="catalog-list">
+        {{CATALOG}}
+      </div>
+    </section>
+
+    <section class="g-spec-cta" aria-labelledby="spec-cta-title">
+      <div class="g-spec-cta__copy">
+        <p class="g-eyebrow g-eyebrow--on-dark"><span class="g-eyebrow__dot"></span> SPEC SHEET</p>
+        <h2 id="spec-cta-title">动效不是玄学，是有出处的参数。</h2>
+        <p>{{TOTAL_SPRINGS}} 组 M3 Expressive 弹簧、{{TOTAL_EASINGS}} 条缓动曲线、{{TOTAL_DURATIONS}} 个时长 token，加上术语表与四条 Material 转场模式。每一条都标了来源与版本。</p>
+      </div>
+      <div class="g-spec-cta__side">
+        <a class="g-cta g-cta--light" href="material.html">
+          打开 Material 规范
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.5M11 4.5l5.5 5.5L11 15.5"></path></svg>
+        </a>
+        <a class="g-text-link g-text-link--light" href="AI-INDEX.md">给 AI 的速查：AI-INDEX.md →</a>
+      </div>
+    </section>
+
+    <section class="g-ai" aria-labelledby="ai-title">
+      <div class="g-ai__head">
+        <p class="g-eyebrow"><span class="g-eyebrow__dot"></span> FOR AI</p>
+        <h2 id="ai-title">AI 怎么直接用它？</h2>
+      </div>
+      <ol class="g-ai__steps">
+        <li>
+          <span class="g-ai__step">01</span>
+          <div><h3>查阅</h3><p>读 <code>registry.json</code> 或 <code>AI-INDEX.md</code>，按类别、关键词、场景找到配方 id；每个动效的文件夹里都有 <code>README.md</code>。</p></div>
+        </li>
+        <li>
+          <span class="g-ai__step">02</span>
+          <div><h3>引入</h3><p>页面引入 <code>motion/tokens.css</code> 与 <code>motion/motion.css</code>；需要交互时再加 <code>motion/motion.js</code>。</p></div>
+        </li>
+        <li>
+          <span class="g-ai__step">03</span>
+          <div><h3>粘贴</h3><p>把 <code>snippets/&lt;id&gt;.html</code> 原样放进页面，按 <code>dependencies</code> 引入文件，再用 CSS 变量微调。</p></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="g-footer">
+    <a class="g-brand g-brand--footer" href="index.html" aria-label="回到动效库首页">
+      <span class="g-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="10.5"></circle>
+          <path d="M16 5.5c5.8 0 10.5 4.7 10.5 10.5"></path>
+          <circle class="g-brand__dot" cx="16" cy="16" r="5.2"></circle>
+        </svg>
+      </span>
+      <span class="g-brand__text"><strong>动效库</strong><span>Motion Library</span></span>
+    </a>
+    <p class="g-footer__note">原创代码与配方。Material 3 参数来自 Google 开源项目（Apache-2.0），详见 <a href="docs/sources-and-licenses.md">来源与许可</a>。</p>
+    <p class="g-footer__meta">v{{VERSION}} · {{UPDATED}}</p>
+  </footer>
+
+  <div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

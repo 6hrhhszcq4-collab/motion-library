@@ -1,0 +1,373 @@
+/* 奇想 · 摆锤切屏 / pendulum-switch */
+
+.ml-pswing {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--ml-color-ink);
+  font-family: var(--ml-font-sans);
+}
+
+.ml-pswing__stage {
+  position: relative;
+  width: 100%;
+  height: var(--ml-pswing-height, 330px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #101426;
+  box-shadow:
+    inset 0 0 0 1px var(--ml-color-line),
+    0 24px 52px -30px rgba(10, 12, 30, 0.62);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  isolation: isolate;
+}
+
+.ml-pswing:not([data-ml-pswing-ready]) .ml-pswing__line {
+  opacity: 0;
+}
+
+/* ------------------------------ 两个界面 ------------------------------ */
+
+.ml-pswing__screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ml-pswing__screen.is-current {
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+}
+
+.ml-pswing__screen.is-next {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+}
+
+.ml-pswing__screen--a {
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(255, 173, 107, 0.38), transparent 62%),
+    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(123, 106, 255, 0.12), transparent 65%),
+    linear-gradient(160deg, #f7f1e5, #eee5d3);
+  color: #262018;
+}
+
+.ml-pswing__screen--b {
+  background:
+    radial-gradient(ellipse 80% 100% at 0% 0%, rgba(88, 244, 196, 0.24), transparent 62%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(112, 123, 255, 0.3), transparent 65%),
+    linear-gradient(160deg, #141a30, #0a1320);
+  color: #f2f1e9;
+}
+
+.ml-pswing__ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: clamp(16px, 4.5%, 22px) clamp(16px, 4.6%, 23px) 58px;
+}
+
+.ml-pswing__kicker {
+  margin: 0 0 6px;
+  font-family: var(--ml-font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.13em;
+}
+
+.ml-pswing__screen--a .ml-pswing__kicker {
+  color: #b45d1c;
+}
+
+.ml-pswing__screen--b .ml-pswing__kicker {
+  color: #7de2c8;
+}
+
+.ml-pswing__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ml-pswing__title {
+  margin: 0;
+  font-family: var(--ml-font-display);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 790;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.ml-pswing__pill {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-family: var(--ml-font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ml-pswing__screen--a .ml-pswing__pill {
+  background: rgba(38, 32, 24, 0.08);
+  color: #5c4a36;
+}
+
+.ml-pswing__screen--b .ml-pswing__pill {
+  background: rgba(125, 226, 200, 0.14);
+  color: #9bead4;
+}
+
+.ml-pswing__sub {
+  margin: 5px 0 11px;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.ml-pswing__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.ml-pswing__metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px 8px;
+  border-radius: 11px;
+}
+
+.ml-pswing__screen--a .ml-pswing__metrics > div {
+  border: 1px solid rgba(38, 32, 24, 0.08);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.ml-pswing__screen--b .ml-pswing__metrics > div {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.ml-pswing__metrics span {
+  font-size: 8.5px;
+  line-height: 1.3;
+  opacity: 0.62;
+}
+
+.ml-pswing__metrics strong {
+  font-family: var(--ml-font-display);
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-weight: 740;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ml-pswing__list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ml-pswing__list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.ml-pswing__screen--a .ml-pswing__list li {
+  border: 1px solid rgba(38, 32, 24, 0.06);
+  background: rgba(255, 255, 255, 0.47);
+}
+
+.ml-pswing__screen--b .ml-pswing__list li {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ml-pswing__list i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cc7729;
+}
+
+.ml-pswing__screen--b .ml-pswing__list i {
+  background: #6fe0c5;
+}
+
+.ml-pswing__list span {
+  flex: none;
+  font-family: var(--ml-font-mono);
+  font-size: 8.5px;
+  opacity: 0.6;
+}
+
+.ml-pswing__list p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ml-pswing__list em {
+  flex: none;
+  font-style: normal;
+  font-size: 8.5px;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+
+/* ------------------------------ 大摆锤 ------------------------------ */
+
+/* 摆锤线：悬挂点在舞台上方(画面外)，所以只看见一条整线；圆锤挂在线的靠下位置。 */
+.ml-pswing__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  display: block;
+  width: 4px;
+  height: var(--ps-ray, 440px);
+  pointer-events: none;
+  transform-origin: 50% 0;
+  transform:
+    translateX(var(--ps-pivot-x, 50%))
+    translateY(var(--ps-pivot-y, -79px))
+    translateX(-50%)
+    rotate(var(--ps-angle, -1.2rad));
+  will-change: transform;
+}
+
+.ml-pswing__line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6f5326, #ffe8ad 48%, #b38a4d);
+  box-shadow:
+    0 0 0 1px rgba(20, 14, 4, 0.32),
+    0 0 18px rgba(255, 224, 160, 0.28);
+}
+
+.ml-pswing__bob {
+  position: absolute;
+  top: var(--ps-bob-l, 340px);
+  left: 50%;
+  display: block;
+  width: var(--ps-bob, 22px);
+  height: var(--ps-bob, 22px);
+  border: 1px solid rgba(255, 239, 190, 0.35);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff6d8 0, #ffd17d 18%, #d9943b 48%, #8a551f 78%, #5a3513 100%);
+  box-shadow:
+    inset -5px -7px 10px rgba(60, 28, 0, 0.45),
+    inset 3px 3px 5px rgba(255, 245, 210, 0.35),
+    0 16px 26px -10px rgba(20, 10, 0, 0.55),
+    0 0 0 3px rgba(25, 17, 8, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+/* ------------------------------ 按钮与无障碍文本 ------------------------------ */
+
+.ml-pswing__btn {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(12, 15, 28, 0.72);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+  transition:
+    transform var(--ml-spring-expressive-fast-spatial-duration) var(--ml-spring-expressive-fast-spatial-ease),
+    background-color 180ms var(--ml-ease-standard);
+}
+
+.ml-pswing__btn:hover {
+  background: rgba(12, 15, 28, 0.92);
+  transform: translateY(-1px);
+}
+
+.ml-pswing__btn:active {
+  transform: scale(0.96);
+}
+
+.ml-pswing__btn:focus-visible {
+  outline: 2px solid #ffd27a;
+  outline-offset: 3px;
+}
+
+.ml-pswing__btn:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.ml-pswing__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .ml-pswing__stage {
+    height: var(--ml-pswing-height-mobile, 310px);
+  }
+
+  .ml-pswing__list li {
+    font-size: 9.5px;
+  }
+
+  .ml-pswing__list em {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-pswing__btn {
+    transition-duration: 1ms !important;
+  }
+}
