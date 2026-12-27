@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026-12-27 — v1.2.0 / plugin 0.3.0
+
+### Public API layer: Node SDK / CLI / HTTP (API contract 1.0.0)
+
+- Any Node program, shell user, or HTTP client can now do the same four things
+  as the DSH plugin — **search / preview / get / add** — without DeepSeek
+  Harness. The API layer dynamically loads the same `plugin/lib/library.js` core
+  used by the plugin; it is not a second implementation.
+- **Node SDK** (`api/motion-library.mjs`): `createMotionLibrary()`,
+  `API_VERSION = '1.0.0'`, `defaultLibraryRoot`, and the service methods
+  `readRegistry`, `revision`, `getData`, `search`, `get`, `preview`,
+  `readVisualImage`, `add`. `root` defaults to the API module's parent directory
+  and can be overridden with `{ root }` or `MOTION_LIBRARY_ROOT`.
+- **CLI** (`tools/motion.mjs`, zero dependencies, Node 22+): `info`, `search`,
+  `get`, `preview`, `add` (JSON file or stdin `-`), `--json`, `--help`/`-h`;
+  errors go to stderr with a non-zero exit code.
+- **HTTP API** (`tools/serve.mjs`, default `http://127.0.0.1:8765`): read-only
+  `GET /api`, `/api/motions` (query / category / limit), `/api/motions/{id}`,
+  `/api/motions/{id}/preview`, `/api/motions/{id}/poster.png` and
+  `/storyboard.png`, with CORS `*`, OPTIONS and uniform JSON errors.
+  `POST /api/motions` is **off by default** and only enabled by `--api-write`
+  on server start (403 otherwise); it requires `application/json`, body ≤ 2 MiB,
+  and returns 201 with the add result.
+- **Docs & schema**: new Chinese guide `docs/api.md` and `api/openapi.yaml`
+  (OpenAPI 3.0.3, API version 1.0.0); README and plugin README point to them.
+- **Versions**: library `1.1.0 → 1.2.0` (`library.json`, root `package.json`;
+  package scripts add `api`, `motion`, `test:api`); DSH plugin `0.2.0 → 0.3.0`
+  (still no `engines.dsh` gate and no `@deepseek-ai/dsh*` peer dependencies).
+  The API contract version (`API_VERSION = '1.0.0'`) is versioned independently
+  from the library and plugin releases.
+- **Tests / CI**: new `tests/api.mjs` and `tests/http-api.mjs`, run via
+  `npm run test:api`; `npm test` now runs `check` → `test:plugin` → `test:api` →
+  `test:smoke`; GitHub Actions adds the API step after the plugin unit test
+  (Node 22, Playwright install retained for preview/smoke tests).
+- **AI entry point**: new repository-root `AGENTS.md` gives a fresh AI coding
+  agent the shortest CLI / SDK / HTTP path and the rules, without reading the
+  whole README. `tools/check.mjs` no longer hard-codes a library version: it
+  checks `library.json`, `package.json`, `registry.json` and
+  `motion/motion.js` agree, and now reports 982 checks.
+
 ## 2026-12-27 — first public-release snapshot
 
 - Public GitHub repository created at

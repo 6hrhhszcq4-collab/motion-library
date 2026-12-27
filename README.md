@@ -1,10 +1,10 @@
 # Motion Library · 动效库
 
-> **A local, AI-readable motion library: 35 web motion recipes in 8 categories, every one with real screenshots and a keyframe storyboard so an AI can see how it looks and moves — not just read a label.**
+> **A local, AI-readable motion library (v1.2.0): 35 web motion recipes in 8 categories, every one with real screenshots and a keyframe storyboard so an AI can see how it looks and moves — not just read a label. The same search / preview / get / add capabilities are exposed to any Node program through the public API (Node SDK / CLI / HTTP), and an optional DeepSeek Harness plugin brings them into DSH.**
 
-一套可扫描、可校验、可复现的网页动效库：原生 HTML + CSS + 少量 JS，运行时零第三方依赖。每个配方都是一个文件夹；可选附带的 DeepSeek Harness 插件让 AI 可以直接搜库、看真实预览图、取代码，并把新写的动效导入库、自动生成 UI 预览。
+一套可扫描、可校验、可复现的网页动效库：原生 HTML + CSS + 少量 JS，运行时零第三方依赖。每个配方都是一个文件夹；公开 API（Node SDK / CLI / HTTP）让任意 Node 程序搜索、查看真实预览、取代码并导入新动效；可选的 DeepSeek Harness 插件把同一套能力带进 DSH 的侧栏画廊与 Agent 工具。
 
-[![CI](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml/badge.svg)](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20previews-CC%20BY%204.0-orange.svg)](LICENSE-DOCS.md)
+[![CI](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml/badge.svg)](https://github.com/6hrhhszcq4-collab/motion-library/actions/workflows/ci.yml) [![Version: 1.2.0](https://img.shields.io/badge/version-1.2.0-blue.svg)](CHANGELOG.md) [![API: v1.0.0](https://img.shields.io/badge/API-v1.0.0-2ea44f.svg)](docs/api.md) [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20previews-CC%20BY%204.0-orange.svg)](LICENSE-DOCS.md)
 
 **GitHub:** <https://github.com/6hrhhszcq4-collab/motion-library>
 
@@ -28,6 +28,7 @@
 - **全部 35 个配方都有真实预览**：`preview/poster.png`（封面）与 `preview/storyboard.png`（2–5 帧关键帧分镜，带动作说明）。
 - 每个配方都有可复制 HTML、CSS 变量、无障碍说明、减弱动效行为、来源与 README。
 - **Material 规范**：12 组 M3 Expressive 官方弹簧（damping / stiffness）、10 条缓动、16 个时长 token、四种转场模式与术语表；入口见 [material.html](material.html) 与 [docs/material-motion.md](docs/material-motion.md)。
+- **公开 API**：Node SDK（`api/motion-library.mjs`）、CLI（`tools/motion.mjs`）与本地 HTTP（`tools/serve.mjs` 的 `/api/*`）复用同一套 DSH 插件核心，不装 DSH 也能 search / preview / get / add；详见 [docs/api.md](docs/api.md)。
 - 机器可读索引：[registry.json](registry.json)；给 AI 的速查：[AI-INDEX.md](AI-INDEX.md)。
 
 ## 给 AI 的眼睛：真实预览
@@ -87,7 +88,7 @@ node tools/check.mjs             # 静态一致性检查
 
 ### 3. （可选）接入 DeepSeek Harness 插件
 
-`plugin/` 里是 DSH 插件 `dsh-motion-library`（版本 0.2.0，无运行时依赖）。它**不声明 `engines.dsh` 上限，也不声明 `@deepseek-ai/dsh*` peerDependencies**——按 DSH 文档，无这两类声明即可在任意 DSH 版本加载；当前已在 DSH `0.4.0-rc.1` 实测。插件只用基础的 tools / slots / systemPrompt / attachments 接口，并对可选服务做了降级：
+`plugin/` 里是 DSH 插件 `dsh-motion-library`（版本 0.3.0，无运行时依赖），与公开 API 共用 `plugin/lib/library.js` 核心。它**不声明 `engines.dsh` 上限，也不声明 `@deepseek-ai/dsh*` peerDependencies**——按 DSH 文档，无这两类声明即可在任意 DSH 版本加载；当前已在 DSH `0.4.0-rc.1` 实测。插件只用基础的 tools / slots / systemPrompt / attachments 接口，并对可选服务做了降级：
 
 - 左侧新增「动效库」实时画廊（懒加载 iframe、搜索、筛选、复制代码、参数查看）。
 - **开局提示词注入**：告诉每次会话「本机有一个动效库、有哪些工具、先 search → preview → get」。
@@ -104,6 +105,36 @@ node tools/check.mjs             # 静态一致性检查
 
   详见 [plugin/README.md](plugin/README.md)。
 
+## 公开 API：Node SDK / CLI / HTTP
+
+同一套「搜索 → 看预览 → 取代码 → 导入」能力不只属于 DSH：`api/motion-library.mjs`（Node SDK）、`tools/motion.mjs`（CLI）与 `tools/serve.mjs` 的 `/api/*`（HTTP）都动态加载 `plugin/lib/library.js` 这份核心，**不需要 DeepSeek Harness，也不需要 npm install**（Node.js 22+；自动预览仍需要 Playwright + Chromium/Edge）。
+
+给 AI 编码代理的精简入口（优先 CLI、规则与安全边界）见 [AGENTS.md](AGENTS.md)。
+
+```bash
+# CLI：搜索 / 看预览 / 取完整配方
+node tools/motion.mjs search 摆锤 --category=奇想
+node tools/motion.mjs preview pendulum-switch
+node tools/motion.mjs get pendulum-switch --json
+
+# HTTP：默认只读；启动后打开 http://127.0.0.1:8765/api
+node tools/serve.mjs 8765 --no-watch
+curl "http://127.0.0.1:8765/api/motions?query=%E6%91%86%E9%94%A4&limit=5"
+```
+
+```js
+// Node SDK（ESM，从仓库根目录运行）
+import { createMotionLibrary, API_VERSION } from './api/motion-library.mjs';
+const motion = await createMotionLibrary();          // 或 { root: '/abs/path/to/motion-library' }
+const hits = motion.search({ query: '摆锤', category: '奇想', limit: 5 });
+const full = motion.get({ id: 'pendulum-switch' });  // recipe.html / dependencies / params / visual / readmeText
+const png = motion.readVisualImage(motion.preview({ id: 'pendulum-switch' }).visual.poster); // Buffer
+```
+
+- **HTTP 默认只读**：`POST /api/motions` 只有启动时加 `--api-write` 才启用；服务固定绑定 `127.0.0.1`，CORS 为 `*`、无鉴权，不要把端口暴露到局域网/公网。
+- **写操作慢但完整**：`add`（CLI / HTTP / SDK）会写内容源 → 构建 → 校验 → 自动抓真实 UI 预览 → 再构建校验；核心导入失败回滚，预览失败只警告。
+- 完整端点、错误格式、`add` 字段、回滚语义与安全说明见 **[docs/api.md](docs/api.md)**；机器可读格式见 **[api/openapi.yaml](api/openapi.yaml)**（API 合同 `API_VERSION = '1.0.0'`，与库版本 `1.2.0` 独立）。
+
 ## 文件夹就是内容源
 
 ```text
@@ -117,11 +148,12 @@ motion-library/
 ├─ tokens/                  # Material 官方弹簧 / 缓动时长源数据 + 派生曲线
 ├─ assets/                  # 画廊样式、图标（仅预览页使用）
 ├─ src/                     # 画廊与规范页模板
-├─ tools/                   # scan-library / build / check / serve / capture-previews / generate-tokens / make-tui-snapshot
+├─ tools/                   # scan-library / build / check / serve / motion(CLI) / capture-previews / generate-tokens / make-tui-snapshot
 ├─ snippets/                # 每个配方一个可粘贴 HTML（生成物）
-├─ docs/                    # 规范说明、来源与许可、验证记录、预览图
-├─ plugin/                  # DeepSeek Harness 适配：服务端工具 + React 侧栏画廊 + 技能
-├─ tests/                   # 插件工具单测 + 浏览器冒烟
+├─ docs/                    # 规范说明、公开 API 文档、来源与许可、验证记录、预览图
+├─ api/                     # 公开 API：Node SDK（motion-library.mjs）与 OpenAPI 3.0.3（openapi.yaml）
+├─ plugin/                  # DeepSeek Harness 适配：服务端工具 + React 侧栏画廊 + 技能；公开 API 复用 lib/library.js 核心
+├─ tests/                   # 插件工具单测 + SDK/HTTP API 测试 + 浏览器冒烟
 ├─ registry.json / AI-INDEX.md / index.html / material.html   # 生成物
 ├─ LICENSE (MIT) · LICENSE-DOCS.md (CC BY 4.0) · THIRD_PARTY_NOTICES.md
 └─ package.json             # 开发期依赖（Playwright）与脚本
@@ -133,7 +165,7 @@ motion-library/
 
 - `tools/serve.mjs` 用 `fs.watch({ recursive: true })` 监听 `动效/`、`src/`、`motion/`、`tokens/`、`assets/`；变化后防抖 220ms 自动 `build.mjs`，并通过 SSE 让打开的本地页面自动刷新。
 - `tools/build.mjs` 从文件夹扫描生成 `snippets/`、`registry.json`、`index.html`、`material.html`、`AI-INDEX.md`。
-- `tools/check.mjs` 校验结构、参数、计数、依赖、链接与预览（当前 35 配方 / 978 项）。
+- `tools/check.mjs` 校验结构、参数、计数、依赖、链接与预览（当前检查项以 `npm run check` 输出为准）。
 - 没有手写 catalog 数组：`动效/` 是唯一内容源。新分类只需新建文件夹，文件夹名即分类显示名；`分类.json` 只放 `id / en / order / tagline / description`。
 
 ## 生成与维护预览
@@ -158,10 +190,12 @@ node tools/check.mjs
 ```bash
 npm run check          # 静态一致性 + 预览文件存在性/PNG 签名等
 npm run test:plugin    # 插件 library/tools 的纯 Node 单测（fake attachments，验证返回图像内容块）
+npm run test:api       # 公开 API 的 Node SDK + HTTP 接口测试（纯 Node，不需要浏览器）
 npm run test:smoke     # 浏览器冒烟：file:// 打开画廊、数量、核心预览与交互
+npm test               # 依次运行 check → test:plugin → test:api → test:smoke
 ```
 
-GitHub Actions 在 Ubuntu + Node 22 + Chromium 上运行 `check`、插件单测与浏览器冒烟（见 `.github/workflows/ci.yml`）。本地主要验证环境是 Windows；跨平台靠 Chromium 路径回退与 CI 保证。
+GitHub Actions 在 Ubuntu + Node 22 + Chromium 上运行 `check`、插件单测、公开 API 测试与浏览器冒烟（见 `.github/workflows/ci.yml`）。本地主要验证环境是 Windows；跨平台靠 Chromium 路径回退与 CI 保证。
 
 ## 来源、许可与边界
 
@@ -180,6 +214,8 @@ GitHub Actions 在 Ubuntu + Node 22 + Chromium 上运行 `check`、插件单测�
 - 音乐播放器仅视觉模拟，不包含音频。
 - DSH 插件不设版本门禁（不写 `engines.dsh`、无 DSH peerDependencies），最新实测于 DSH `0.4.0-rc.1`；若未来 DSH 改动基础工具/插槽 API，画廊或某些增强功能可能需要适配（工具本身有可选降级）。
 - 预览/截图与完整浏览器测试在 Windows + Microsoft Edge / Chromium（Playwright 1.66）上验证；GitHub Actions CI 已在 Ubuntu + Node 22 + Playwright Chromium 上通过。其他平台欢迎反馈。
+- 公开 API 的 HTTP 写端点（`POST /api/motions`）默认关闭，必须在启动服务时加 `--api-write`；服务只绑定 `127.0.0.1`、无鉴权且 CORS 为 `*`，只在本机可信环境使用，不要通过反向代理或端口转发暴露。
+- 公开 API 的合同版本以 `API_VERSION`（当前 `1.0.0`）/ 响应里的 `apiVersion` 为准，与库版本独立；OpenAPI 文件是参考描述。`add` 只新增配方，不能修改或删除已有配方；跨进程不共享写队列，避免并发写入。
 
 ## 参与
 
@@ -187,4 +223,4 @@ GitHub Actions 在 Ubuntu + Node 22 + Chromium 上运行 `check`、插件单测�
 
 ---
 
-*英文简介：Motion Library is an AI-readable collection of original web motion recipes. Every recipe ships with a real keyframe storyboard; an optional DeepSeek Harness plugin lets agents search, view, and import recipes. Code is MIT-licensed; docs and preview images are CC BY 4.0. Material motion values are attributed to Google's Apache-2.0 repositories; all examples and TUI demo data are fictional.*
+*英文简介：Motion Library is an AI-readable collection of original web motion recipes. Every recipe ships with a real keyframe storyboard. A public API (Node SDK / CLI / HTTP) exposes search, preview, get and add to any Node program; an optional DeepSeek Harness plugin brings the same core into DSH. Code is MIT-licensed; docs and preview images are CC BY 4.0. Material motion values are attributed to Google's Apache-2.0 repositories; all examples and TUI demo data are fictional.*

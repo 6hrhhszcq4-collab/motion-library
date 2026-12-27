@@ -1,0 +1,971 @@
+# Motion Library 公开 HTTP API 的 OpenAPI 3.0.3 描述。
+# 行为细节与示例见仓库 docs/api.md；API 合同版本见 info.version（当前 1.0.0）。
+# 本地服务默认只监听 127.0.0.1:8765；写端点 POST /api/motions 默认关闭，需以 --api-write 启动。
+openapi: 3.0.3
+
+info:
+  title: Motion Library API
+  version: 1.0.0
+  description: |
+    本地动效库的公开 HTTP API：search / preview / get / add，与 DSH 插件的
+    motion_search / motion_preview / motion_get / motion_add 共用同一套核心
+    （plugin/lib/library.js）。
+
+    - 默认只读：GET /api、GET /api/motions、GET /api/motions/{id}、
+      GET /api/motions/{id}/preview、GET /api/motions/{id}/poster.png、
+      GET /api/motions/{id}/storyboard.png 始终可用。
+    - 写端点 POST /api/motions 只有在服务启动时带 --api-write 才启用；否则 403。
+    - 所有 /api 响应都带 Access-Control-Allow-Origin: * 与 Cache-Control: no-store。
+    - /api 与任意 /api/* 路径的 OPTIONS 请求统一返回 204（无响应体）并带 CORS 头，
+      即使路径未知或写模式关闭也如此。
+    - 写请求要求 Content-Type: application/json，请求体最大 2 MiB。
+    - 所有 JSON 错误统一为 { "ok": false, "error": "..." }。
+    - 同一端口还提供动效库的静态画廊与预览（非 /api 路径），服务只绑定 127.0.0.1，
+      没有鉴权；请只在本机可信环境使用。
+  license:
+    name: MIT
+    url: https://github.com/6hrhhszcq4-collab/motion-library/blob/main/LICENSE
+
+externalDocs:
+  description: 中文使用文档（仓库内 docs/api.md）
+  url: https://github.com/6hrhhszcq4-collab/motion-library/blob/main/docs/api.md
+
+servers:
+  - url: http://127.0.0.1:8765
+    description: 本地默认地址（仅监听回环地址；可用 node tools/serve.mjs [port] 改端口）
+
+security: []
+
+tags:
+  - name: Discovery
+    description: 服务发现与自描述
+  - name: Motions
+    description: 只读的配方检索、详情、预览与图片
+  - name: Write
+    description: 导入新配方（默认关闭，需服务以 --api-write 启动）
+
+paths:
+  /api:
+    get:
+      tags: [Discovery]
+      operationId: getApiInfo
+      summary: API 自描述与端点目录
+      description: |
+        返回 API 合同版本、库版本、registry 计数与端点路径模板；不包含服务器绝对路径。
+        counts 与 description 直接取自 registry.json；libraryVersion 是 registry.version；
+        writeEnabled 反映本次启动是否带 --api-write。
+      responses:
+        '200':
+          description: API 自描述
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiInfo'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    options:
+      tags: [Discovery]
+      operationId: optionsApi
+      summary: CORS 预检
+      description: 对 /api 与任意 /api/* 路径统一返回 204（无响应体）并带 CORS 头。
+      responses:
+        '204':
+          $ref: '#/components/responses/Preflight'
+
+  /api/motions:
+    get:
+      tags: [Motions]
+      operationId: searchMotions
+      summary: 搜索或列出配方
+      description: |
+        按关键词、分类与条数搜索，返回结构与 Node SDK 的 search 相同。
+        query 按空白拆词并 AND 匹配（在 id、name、summary、categoryLabel、tags、bestFor 中查找，不区分大小写）；
+        category 支持分类 id、中文显示名或英文名（如 playground / 奇想 / Playground）；
+        limit 缺省 10，服务端截断到 1-30，非数字视为未传（使用默认值）。
+        未命中时仍返回 200 与 { ok: true, total: 0, returned: 0, items: [] }。
+      parameters:
+        - $ref: '#/components/parameters/Query'
+        - $ref: '#/components/parameters/Q'
+        - $ref: '#/components/parameters/Category'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 搜索结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [Write]
+      operationId: addMotion
+      summary: 导入新配方（默认关闭，需 --api-write）
+      description: |
+        请求体字段与 motion.add / DSH 的 motion_add 相同（必填 category、id、name、summary、demoHtml）。
+        检查顺序：未以 --api-write 启动 -> 403；Content-Type 不是 application/json -> 415；
+        请求体超过 2 MiB -> 413；非法 JSON / 非对象 -> 400；再交给核心校验与导入。
+        核心导入成功后返回 201 与 add 结果。自动 UI 预览失败时仍是 201 且 ok: true，
+        但 preview.generated 为 false 并带 preview.error（配方保留）。
+        核心导入失败会回滚：校验 / 构建 / 校验失败通常返回 400，无法归类的内部错误返回 500。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddMotionRequest'
+      responses:
+        '201':
+          description: 导入结果（motion.add 的返回值）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddMotionResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/WriteDisabled'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    options:
+      tags: [Write]
+      operationId: optionsMotions
+      summary: CORS 预检
+      description: 返回 204 + CORS 头（写模式关闭时也返回 204）。
+      responses:
+        '204':
+          $ref: '#/components/responses/Preflight'
+
+  /api/motions/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Motions]
+      operationId: getMotion
+      summary: 获取完整配方
+      description: |
+        返回 { ok: true, recipe }，recipe 含 html、dependencies（CSS / JS 引入顺序）、params、
+        visual、a11y、reducedMotion、source、readme 与 readmeText 等。readmeText 超过 16000
+        字符时会被截断并附说明。与 SDK get() 不同，HTTP 响应不包含 libraryRoot。
+        未知或不符合 id 规则（小写英文、数字、连字符）的 id 返回 404。
+      responses:
+        '200':
+          description: 完整配方
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    options:
+      tags: [Motions]
+      operationId: optionsMotion
+      summary: CORS 预检
+      description: 返回 204 + CORS 头。
+      responses:
+        '204':
+          $ref: '#/components/responses/Preflight'
+
+  /api/motions/{id}/preview:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Motions]
+      operationId: getMotionPreview
+      summary: 获取真实预览元数据
+      description: |
+        返回配方登记的真实预览元数据（cover + keyframe storyboard 的每帧 label / caption）与固定图片 URL。
+        posterUrl / storyboardUrl 是站内绝对路径（/api/motions/<id>/...）；没有分镜时 storyboardUrl 为 null。
+        状态码：未知或非法 id -> 404；配方存在但没有真实预览（无 visual.poster）-> 409。
+      responses:
+        '200':
+          description: 预览元数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreviewResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/NoPreview'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    options:
+      tags: [Motions]
+      operationId: optionsMotionPreview
+      summary: CORS 预检
+      description: 返回 204 + CORS 头。
+      responses:
+        '204':
+          $ref: '#/components/responses/Preflight'
+
+  /api/motions/{id}/poster.png:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Motions]
+      operationId: getMotionPoster
+      summary: 下载封面 PNG
+      description: |
+        返回 registry 已登记的封面图（visual.poster）的原始 PNG 字节，Content-Type: image/png。
+        未知 / 非法 id，或配方没有封面图 / 文件为空 / 不存在 / 未登记，均返回 404。
+      responses:
+        '200':
+          description: 封面 PNG 字节
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    options:
+      tags: [Motions]
+      operationId: optionsMotionPoster
+      summary: CORS 预检
+      description: 返回 204 + CORS 头。
+      responses:
+        '204':
+          $ref: '#/components/responses/Preflight'
+
+  /api/motions/{id}/storyboard.png:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Motions]
+      operationId: getMotionStoryboard
+      summary: 下载关键帧分镜 PNG
+      description: |
+        返回 registry 已登记的关键帧分镜（visual.storyboard）的原始 PNG 字节，Content-Type: image/png。
+        未知 / 非法 id，或配方没有分镜图 / 文件为空 / 不存在 / 未登记，均返回 404。
+      responses:
+        '200':
+          description: 关键帧分镜 PNG 字节
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    options:
+      tags: [Motions]
+      operationId: optionsMotionStoryboard
+      summary: CORS 预检
+      description: 返回 204 + CORS 头。
+      responses:
+        '204':
+          $ref: '#/components/responses/Preflight'
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: 配方 id：小写英文、数字与连字符（如 pendulum-switch）。不符合规则的 id 返回 404。
+      schema:
+        type: string
+        pattern: '^[a-z0-9-]+$'
+        example: [pendulum-switch]
+    Query:
+      name: query
+      in: query
+      required: false
+      description: 关键词；按空白拆成多个词，所有词都要命中（在 id / name / summary / categoryLabel / tags / bestFor 中查找，不区分大小写）。
+      schema:
+        type: string
+    Q:
+      name: q
+      in: query
+      required: false
+      description: query 的别名；两者都传时 query 优先。
+      schema:
+        type: string
+    Category:
+      name: category
+      in: query
+      required: false
+      description: 分类 id、中文显示名或英文名（如 playground、奇想、Playground）；不区分大小写，支持子串匹配。
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: 返回条数。服务端截断到 1-30；缺省 10；非数字视为未传（使用默认值）。
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 30
+        default: 10
+
+  responses:
+    BadRequest:
+      description: 输入错误；响应为统一错误 JSON。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    WriteDisabled:
+      description: 写接口默认关闭；请以 node tools/serve.mjs 8765 --api-write 启动后再调用 POST /api/motions。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: 未知 id、没有对应图片，或未知的 /api 路径；响应为统一错误 JSON。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NoPreview:
+      description: 配方存在但尚无真实预览图（无 visual.poster）；响应为统一错误 JSON。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    MethodNotAllowed:
+      description: 该路径不支持此 HTTP 方法；响应带 Allow 头，响应体为统一错误 JSON。
+      headers:
+        Allow:
+          description: 该路径允许的方法（含 OPTIONS），例如 GET, OPTIONS。
+          schema:
+            type: string
+            example: ['GET, OPTIONS']
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    PayloadTooLarge:
+      description: POST 请求体超过 2 MiB。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    UnsupportedMediaType:
+      description: POST 的 Content-Type 不是 application/json。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalError:
+      description: 未预期的内部错误；响应为统一错误 JSON。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Preflight:
+      description: OPTIONS 预检成功，无响应体；对所有 /api 与 /api/* 路径统一返回 204（即使路径未知或写模式关闭）。
+      headers:
+        Access-Control-Allow-Origin:
+          description: 允许任意来源。
+          schema:
+            type: string
+            example: ['*']
+        Access-Control-Allow-Methods:
+          schema:
+            type: string
+            example: ['GET, POST, OPTIONS']
+        Access-Control-Allow-Headers:
+          schema:
+            type: string
+            example: ['Content-Type']
+        Access-Control-Max-Age:
+          schema:
+            type: string
+            example: ['600']
+        Cache-Control:
+          schema:
+            type: string
+            example: ['no-store']
+
+  schemas:
+    ErrorResponse:
+      type: object
+      description: 所有 JSON 错误的统一信封。
+      required: [ok, error]
+      properties:
+        ok:
+          type: boolean
+          enum: [false]
+        error:
+          type: string
+          description: 可读的中文错误信息；不要用于程序分支判断（请用 HTTP 状态码 / ok 字段）。
+      additionalProperties: true
+
+    Counts:
+      type: object
+      description: 取自 registry.json 的 counts。
+      properties:
+        recipes:
+          type: integer
+          example: [35]
+        categories:
+          type: integer
+          example: [8]
+        jsRecipes:
+          type: integer
+          description: 需要引入 JS 的配方数。
+        cssOnlyRecipes:
+          type: integer
+          description: 纯 CSS 配方数。
+        springs:
+          type: integer
+          description: Material 官方弹簧组数。
+        easings:
+          type: integer
+          description: 缓动 token 数。
+        durations:
+          type: integer
+          description: 时长 token 数。
+      additionalProperties: true
+
+    ApiInfoEndpoints:
+      type: object
+      description: 端点路径模板。
+      properties:
+        search:
+          type: string
+          example: ['/api/motions?query={q}&category={category}&limit={1-30}']
+        get:
+          type: string
+          example: ['/api/motions/{id}']
+        preview:
+          type: string
+          example: ['/api/motions/{id}/preview']
+        poster:
+          type: string
+          example: ['/api/motions/{id}/poster.png']
+        storyboard:
+          type: string
+          example: ['/api/motions/{id}/storyboard.png']
+        add:
+          type: string
+          example: ['POST /api/motions']
+      additionalProperties: true
+
+    ApiInfo:
+      type: object
+      description: GET /api 的响应；不包含服务器绝对路径。
+      required:
+        - ok
+        - name
+        - apiVersion
+        - libraryVersion
+        - description
+        - counts
+        - docs
+        - endpoints
+        - writeEnabled
+      properties:
+        ok:
+          type: boolean
+          enum: [true]
+        name:
+          type: string
+          example: [Motion Library API]
+        apiVersion:
+          type: string
+          description: API 合同版本。
+          example: ['1.0.0']
+        libraryVersion:
+          type: string
+          description: 库版本（registry.version，当前 1.2.0）。
+          example: ['1.2.0']
+        description:
+          type: string
+          description: 取自 registry.json 的库描述。
+        counts:
+          $ref: '#/components/schemas/Counts'
+        docs:
+          type: string
+          description: 文档相对路径；当前为 docs/api.md。
+          example: [docs/api.md]
+        endpoints:
+          $ref: '#/components/schemas/ApiInfoEndpoints'
+        writeEnabled:
+          type: boolean
+          description: 本次启动是否启用 POST /api/motions（--api-write）。
+      additionalProperties: true
+
+    MotionSummary:
+      type: object
+      description: 搜索结果中的配方摘要。
+      required:
+        - id
+        - name
+        - category
+        - categoryLabel
+        - en
+        - summary
+        - tags
+        - bestFor
+        - size
+        - needsJs
+        - hasVisual
+      properties:
+        id:
+          type: string
+          example: [pendulum-switch]
+        name:
+          type: string
+          example: [摆锤切屏]
+        category:
+          type: string
+          description: 分类 id。
+          example: [playground]
+        categoryLabel:
+          type: string
+          description: 分类中文显示名。
+          example: [奇想]
+        en:
+          type: string
+          description: 分类英文名。
+          example: [Playground]
+        summary:
+          type: string
+        tags:
+          type: array
+          description: 最多 8 项。
+          items:
+            type: string
+        bestFor:
+          type: array
+          description: 最多 3 项。
+          items:
+            type: string
+        size:
+          type: string
+          enum: [sm, md, lg]
+        needsJs:
+          type: boolean
+        hasVisual:
+          type: boolean
+          description: 是否有登记的真实预览（visual）。
+      additionalProperties: true
+
+    SearchResponse:
+      type: object
+      description: GET /api/motions 的响应，与 SDK search 结果相同。
+      required: [ok, total, returned, items]
+      properties:
+        ok:
+          type: boolean
+          enum: [true]
+        total:
+          type: integer
+          description: 命中总数（未截断前）。
+        returned:
+          type: integer
+          description: 本次返回条数（items 长度）。
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MotionSummary'
+      additionalProperties: true
+
+    DependencyList:
+      type: object
+      description: 页面里应按顺序引入的 CSS / JS 依赖；路径相对库根。
+      properties:
+        css:
+          type: array
+          items:
+            type: string
+        js:
+          type: array
+          items:
+            type: string
+        note:
+          type: string
+          description: 依赖说明（例如 tokens.css 会自动 @import spring-tokens.css）。
+      additionalProperties: true
+
+    RecipeParam:
+      type: object
+      description: 一个可调参数（通常是 CSS 变量或 data 属性）。
+      required: [name]
+      properties:
+        name:
+          type: string
+          example: ['--ml-pswing-height']
+        default:
+          type: string
+          example: ['330px']
+        desc:
+          type: string
+      additionalProperties: true
+
+    VisualFrame:
+      type: object
+      description: 关键帧分镜中的一帧。
+      required: [label, caption]
+      properties:
+        label:
+          type: string
+          description: 帧标题 / 阶段名。
+        caption:
+          type: string
+          description: 该帧实际动作说明。
+      additionalProperties: true
+
+    Visual:
+      type: object
+      description: registry 登记的视觉预览元数据；poster / storyboard 为相对库根的 POSIX 路径。
+      required: [poster, frames]
+      properties:
+        poster:
+          type: string
+          description: 封面 PNG 相对路径。
+          example: ['动效/奇想/pendulum-switch/preview/poster.png']
+        storyboard:
+          type: string
+          nullable: true
+          description: 关键帧分镜 PNG 相对路径；可能没有分镜。
+          example: ['动效/奇想/pendulum-switch/preview/storyboard.png']
+        posterFrame:
+          type: integer
+          nullable: true
+          description: 封面取自第几帧。
+        frames:
+          type: array
+          description: 每帧的 label / caption；通常 2-5 帧。
+          items:
+            $ref: '#/components/schemas/VisualFrame'
+      additionalProperties: true
+
+    Recipe:
+      type: object
+      description: |
+        完整配方（来自 registry.json，并附加 readmeText）。字段集合会随库版本增加；
+        客户端应容忍额外字段。readmeText 超过 16000 字符时会被截断并附说明。
+      required:
+        - id
+        - name
+        - category
+        - categoryLabel
+        - summary
+        - html
+        - dependencies
+        - params
+        - size
+        - needsJs
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+          description: 分类 id。
+        categoryLabel:
+          type: string
+          description: 分类中文显示名。
+        summary:
+          type: string
+        folder:
+          type: string
+          description: 配方目录（相对库根）。
+        readme:
+          type: string
+          description: README 相对路径。
+        style:
+          type: string
+          description: 专属 style.css 相对路径（若有）。
+        script:
+          type: string
+          description: 专属 script.js 相对路径（若有）。
+        hint:
+          type: string
+        size:
+          type: string
+          enum: [sm, md, lg]
+        bestFor:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        needsJs:
+          type: boolean
+        dependencies:
+          $ref: '#/components/schemas/DependencyList'
+        snippet:
+          type: string
+          description: snippets/*.html 相对路径。
+        preview:
+          type: string
+          description: 画廊锚点（如 index.html#pendulum-switch）。
+        html:
+          type: string
+          description: 可直接粘贴的 HTML 片段。
+        params:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeParam'
+        extras:
+          type: array
+          items:
+            type: string
+        visual:
+          $ref: '#/components/schemas/Visual'
+        a11y:
+          type: string
+          description: 无障碍说明。
+        reducedMotion:
+          type: string
+          description: '在 prefers-reduced-motion: reduce 下的行为。'
+        source:
+          type: string
+          description: 来源 / 原创说明。
+        order:
+          type: number
+          nullable: true
+          description: 同分类排序权重（若有）。
+        readmeText:
+          type: string
+          description: README 文本内容；可能被截断到约 16000 字符。
+      additionalProperties: true
+
+    MotionDetailResponse:
+      type: object
+      description: GET /api/motions/{id} 的响应；不包含 libraryRoot（不暴露服务器绝对路径）。
+      required: [ok, recipe]
+      properties:
+        ok:
+          type: boolean
+          enum: [true]
+        recipe:
+          $ref: '#/components/schemas/Recipe'
+      additionalProperties: true
+
+    PreviewResponse:
+      type: object
+      description: GET /api/motions/{id}/preview 的响应。
+      required:
+        - ok
+        - id
+        - name
+        - categoryLabel
+        - summary
+        - visual
+        - posterUrl
+        - storyboardUrl
+      properties:
+        ok:
+          type: boolean
+          enum: [true]
+        id:
+          type: string
+        name:
+          type: string
+        categoryLabel:
+          type: string
+        summary:
+          type: string
+        visual:
+          $ref: '#/components/schemas/Visual'
+        posterUrl:
+          type: string
+          description: 封面图片的站内绝对路径。
+          example: ['/api/motions/pendulum-switch/poster.png']
+        storyboardUrl:
+          type: string
+          nullable: true
+          description: 分镜图片的站内绝对路径；没有分镜时为 null。
+          example: ['/api/motions/pendulum-switch/storyboard.png']
+      additionalProperties: true
+
+    AddMotionRequest:
+      type: object
+      description: |
+        POST /api/motions 的 JSON 请求体，字段与 motion.add / DSH 的 motion_add 相同。
+        HTTP 请求体最大 2 MiB。id 必须唯一；已存在会返回 400。奇想分类必须同时提供 css 与 js。
+      required: [category, id, name, summary, demoHtml]
+      properties:
+        category:
+          type: string
+          minLength: 1
+          maxLength: 24
+          description: 已有分类可用 id / 中文名 / 英文名；不存在时按新分类名创建（不能以点或下划线开头，不能含路径分隔符）。
+          example: [加载]
+        id:
+          type: string
+          maxLength: 48
+          pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          description: 小写英文、数字与连字符组成的 slug；全库唯一（已存在会报错，不覆盖）。
+          example: [my-effect]
+        name:
+          type: string
+          maxLength: 80
+        summary:
+          type: string
+          maxLength: 400
+        demoHtml:
+          type: string
+          maxLength: 300000
+          description: 可直接粘贴的 HTML 片段。
+        css:
+          type: string
+          maxLength: 200000
+          description: 专属 CSS，写入 style.css。
+        js:
+          type: string
+          maxLength: 200000
+          description: 专属 JS，写入 script.js，并自动令 needsJs 为 true。
+        readme:
+          type: string
+          maxLength: 120000
+          description: 不传则自动生成基础 README。
+        tags:
+          type: array
+          maxItems: 24
+          items:
+            type: string
+        bestFor:
+          type: array
+          maxItems: 24
+          items:
+            type: string
+        extras:
+          type: array
+          maxItems: 24
+          items:
+            type: string
+        params:
+          type: array
+          maxItems: 24
+          items:
+            $ref: '#/components/schemas/RecipeParam'
+        hint:
+          type: string
+          maxLength: 120
+        a11y:
+          type: string
+          maxLength: 1000
+          description: 缺省时使用库的默认无障碍说明。
+        reducedMotion:
+          type: string
+          maxLength: 1000
+          description: 写入 motion.json 的 reduced 字段；缺省时使用库的默认减弱动效说明。
+        source:
+          type: string
+          maxLength: 400
+          description: 缺省时由核心写入默认来源说明；公开 API 调用建议显式传入。
+        size:
+          type: string
+          enum: [sm, md, lg]
+          default: md
+        order:
+          type: number
+          description: 同分类内的排序权重。
+        needsJs:
+          type: boolean
+          description: 提供 js 时自动为 true；也可显式传 true。
+      additionalProperties: true
+
+    AddPreview:
+      type: object
+      description: |
+        自动 UI 预览结果。成功：{ generated: true, poster, storyboard, frames, checkTotal }；
+        失败：{ generated: false, error }（配方仍已成功导入，响应仍是 201）。
+      required: [generated]
+      properties:
+        generated:
+          type: boolean
+        poster:
+          type: string
+          description: 生成的封面相对路径（generated 为 true 时存在）。
+          example: ['动效/加载/my-effect/preview/poster.png']
+        storyboard:
+          type: string
+          nullable: true
+        frames:
+          type: integer
+        checkTotal:
+          type: integer
+          description: 预览后那次校验通过的检查项数（随库变化，不要写死）。
+        error:
+          type: string
+          description: 预览失败原因（generated 为 false 时存在）。
+      additionalProperties: true
+
+    AddMotionResult:
+      type: object
+      description: |
+        motion.add 的成功返回值（POST /api/motions 以 201 返回）。自动预览失败时 ok 仍为 true，
+        preview.generated 为 false 并带 preview.error。recipeCount / checkTotal 等数字随库状态变化。
+      required:
+        - ok
+        - id
+        - name
+        - category
+        - folder
+        - files
+        - createdCategory
+        - recipeCount
+        - categoryCount
+        - preview
+        - message
+      properties:
+        ok:
+          type: boolean
+          enum: [true]
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+          description: 最终分类显示名。
+          example: [加载]
+        folder:
+          type: string
+          description: 相对库根的配方目录。
+          example: ['动效/加载/my-effect']
+        files:
+          type: array
+          items:
+            type: string
+          description: 本次写入的文件列表；预览成功时包含 preview 下三个文件。
+        createdCategory:
+          type: boolean
+        recipeCount:
+          type: integer
+        categoryCount:
+          type: integer
+        checkTotal:
+          type: integer
+        preview:
+          $ref: '#/components/schemas/AddPreview'
+        message:
+          type: string
+          description: 给人类看的中文总结。
+      additionalProperties: true

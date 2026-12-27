@@ -5,7 +5,12 @@ a live gallery to the sidebar and gives agents four tools so they can **see** a
 motion before choosing it, fetch its code, or import a new one with a generated
 UI preview.
 
-- Package name: `dsh-motion-library` (v0.2.0, MIT)
+> **Not using DSH?** The same search / preview / get / add core is available
+> without DeepSeek Harness through the **HTTP API / CLI / Node SDK**:
+> see [`../docs/api.md`](../docs/api.md) and
+> [`../api/openapi.yaml`](../api/openapi.yaml).
+
+- Package name: `dsh-motion-library` (v0.3.0, MIT)
 - DSH compatibility: **open-ended by design** — `package.json` declares no
   `engines.dsh` and no `@deepseek-ai/dsh*` peer dependencies, so DSH loads the
   plugin on any DSH version (per DSH's `dsh-version` rule). Tested on
@@ -159,6 +164,7 @@ The root `package.json` provides:
 ```bash
 npm install
 npm run test:plugin     # pure Node tests of library service + fake attachments
+npm run test:api        # pure Node tests of the public Node SDK and HTTP API
 npm run test:smoke      # browser gallery smoke; needs Chromium via Playwright
 ```
 

@@ -120,7 +120,12 @@ ok('tokens.css 引入 spring-tokens.css', tokensCss.includes('@import url("./spr
 ok('时长从 50ms 到 1000ms', easing.durations[0].ms === 50 && easing.durations[easing.durations.length - 1].ms === 1000);
 
 /* ------------------------------ registry 与生成物 ------------------------------ */
-ok('registry 版本与 library.json 一致', registry.version === library.version && registry.version === '1.1.0', `${registry.version} / ${library.version}`);
+ok('registry 版本与 library.json 一致', registry.version === library.version && /^\d+\.\d+\.\d+$/.test(registry.version), `${registry.version} / ${library.version}`);
+ok('motion.js 导出版本与 library.json 一致', read('motion/motion.js').includes(`version: '${library.version}'`), library.version);
+if (exists('package.json')) {
+  const rootPackage = readJson('package.json');
+  ok('library.json 与 package.json 版本一致', library.version === rootPackage.version, `${library.version} / ${rootPackage.version}`);
+}
 ok('registry 配方 id 与扫描一致', JSON.stringify(registry.recipes.map((r) => r.id)) === JSON.stringify(recipes.map((r) => r.id)));
 ok('registry 分类与扫描一致', JSON.stringify(registry.categories.map((c) => [c.id, c.label, c.count])) === JSON.stringify(categories.map((c) => [c.id, c.label, c.count])));
 const jsCount = recipes.filter((r) => r.needsJs).length;

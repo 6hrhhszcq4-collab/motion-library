@@ -20,14 +20,20 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
 | Check | Result |
 | --- | --- |
 | Recipes / categories | 35 / 8 |
-| Static consistency (`node tools/check.mjs`) | 978 checks passed |
+| Static consistency (`node tools/check.mjs`) | 982 checks passed |
 | Preview generation (`node tools/capture-previews.mjs`) | 35 / 35 recipes, 0 failures, 0 page / console errors |
 | Preview assets | Every recipe has `preview/poster.png`, `preview/storyboard.png`, `preview/manifest.json`; 70 PNGs, about 10.2 MB |
 | Keyframes per recipe | 2–5 real frames, each with a short action caption |
-| Plugin tools | `motion_search`, `motion_preview`, `motion_get`, `motion_add`; four tools, no runtime dependencies |
+| Plugin tools | `motion_search`, `motion_preview`, `motion_get`, `motion_add`; four tools, no runtime dependencies; 18 checks passed (`tests/plugin-tools.mjs`) |
 | Prompt injection | Observed in a real DSH session; prints current recipe / category counts dynamically and the lookup workflow |
 | AI image visibility | `motion_preview` and `motion_get` returned real `image` attachment content blocks (posters + storyboards) in a live session |
-| GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Chromium: **success** — `npm run check`, `npm run test:plugin`, `npm run test:smoke` all passed |
+| Public API layer | Node SDK (`api/motion-library.mjs`), CLI (`tools/motion.mjs`), HTTP API (`tools/serve.mjs` `/api/*`); same `library.js` core as the plugin, no DSH or npm runtime dependency; `API_VERSION = '1.0.0'` |
+| SDK / CLI tests (`node tests/api.mjs`) | 88 checks passed |
+| HTTP API tests (`node tests/http-api.mjs`) | 53 checks passed (default read-only server + opt-in `--api-write` server) |
+| OpenAPI (`api/openapi.yaml`) | Parsed as YAML; OpenAPI 3.0.3, 6 paths, 13 operations, 62 `$ref`s resolved, 16 component schemas |
+| Browser smoke (`node tests/smoke.mjs`) | 10 checks passed — 35 recipes, previews present, like interaction, no console/page errors |
+| Versions | library `1.2.0`, DSH plugin `0.3.0`, public API contract `1.0.0` |
+| GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Chromium: **success** for the initial public snapshot; the v1.2.0 commit adds the `npm run test:api` step (see Actions) |
 
 ## What was verified in detail
 
@@ -100,7 +106,8 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
   showed the orange orb before the click and the teal orb + changed button label
   after it. The temporary folder was removed, the library rebuilt and checked:
   back to 35 recipes, 35 with `visual`, checks passed, no leftovers. (The
-  public-release snapshot with extra docs/tests reports 978 checks.)
+  v1.2.0 snapshot with the public API, extra docs and tests reports 982
+  checks.)
 - Preview failure is non-fatal: the preview directory is removed, a rebuild is
   attempted for consistency, and the import still succeeds with a warning in
   `preview.error`. This failure path is covered by code review of the guarded
@@ -124,7 +131,11 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
 
 - Root layout: the library lives at the repository root; the DSH plugin is in
   `plugin/`, with `libraryRoot: '..'`. Package manifest: `dsh-motion-library`
-  v0.2.0 (MIT). No runtime dependencies.
+  v0.3.0 (MIT). No runtime dependencies.
+- Current versions: library / root `package.json` `1.2.0`, DSH plugin `0.3.0`,
+  public API contract `1.0.0`. `tools/check.mjs` now verifies that
+  `library.json`, `package.json`, `registry.json` and `motion/motion.js`
+  (`window.MotionLibrary.version`) agree instead of hard-coding a version.
 - Development dependencies are declared in root `package.json` (Playwright);
   preview capture uses Playwright's Chromium by default, optionally Edge on
   Windows or a path set with `ML_EDGE`. `ML_PLAYWRIGHT` can point to a local
@@ -133,9 +144,53 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
   context; recipes should not depend on network resources.
 - `docs/verification.md` and other public docs avoid personal machine paths;
   tooling resolves the library root from its own location or relative config.
-- `tests/plugin-tools.mjs` (Node, fake attachment saver) and `tests/smoke.mjs`
-  (browser gallery smoke) belong to this repo. They are runnable with
-  `npm run test:plugin` and `npm run test:smoke`; see the README.
+- `tests/plugin-tools.mjs` (Node, fake attachment saver), `tests/api.mjs`
+  (Node SDK + CLI), `tests/http-api.mjs` (real local HTTP server) and
+  `tests/smoke.mjs` (browser gallery smoke) belong to this repo. They are
+  runnable with `npm run test:plugin`, `npm run test:api` and
+  `npm run test:smoke`; `npm test` runs check → plugin → API → smoke. See the
+  README.
+
+### 7. Public API layer (Node SDK / CLI / HTTP)
+
+- `api/motion-library.mjs` exposes `createMotionLibrary({ root })`,
+  `API_VERSION = '1.0.0'`, `defaultLibraryRoot()` and the shared service
+  (`readRegistry`, `revision`, `getData`, `search`, `get`, `preview`,
+  `readVisualImage`, `add`). It dynamically imports the same
+  `plugin/lib/library.js` core the DSH plugin uses (candidate order:
+  `<root>/plugin`, sibling `../动效库插件`, `../plugin`); it requires no DSH
+  and no npm packages. Root priority: `options.root` → `MOTION_LIBRARY_ROOT` →
+  the repository root containing `api/`.
+- `node tests/api.mjs` — **88 checks passed**: `API_VERSION`, root resolution
+  (explicit, environment, default, wrong root), service methods and error
+  types, search/get/preview/readVisualImage with PNG signatures, error paths,
+  plus CLI `info / search / get / preview` in `--json` and human form,
+  `--help`/`help`, invalid commands and options, and invalid `add` input
+  (stdin/file) returning non-zero without changing the library.
+- Manual CLI run: `node tools/motion.mjs search 摆锤` returns
+  `pendulum-switch` with its real-preview flag; `get button-ripple` prints CSS
+  and JS dependency order, accessibility notes and the fenced HTML; `preview
+  pendulum-switch` prints numbered frame captions and absolute poster /
+  storyboard paths.
+- `node tests/http-api.mjs` — **53 checks passed**: spawns the real
+  `tools/serve.mjs` on free ports with `--no-watch` (one instance with
+  `--api-write`, one without). Covers `GET /api` (exact endpoints map,
+  `writeEnabled`), search (`query` / `q`, category, limit handling), get,
+  preview (unknown id → 404, no real preview → 409), poster/storyboard PNG
+  responses, `OPTIONS` → 204 + CORS, `405` + `Allow`, wrong `Content-Type` →
+  415, body > 2 MiB → 413, invalid JSON or `{}` → 400, write-disabled → 403,
+  and unchanged recipe counts after rejected writes. Servers are killed in
+  `finally`; no `serve.mjs` process is left behind.
+- `api/openapi.yaml` (941 lines) parses as YAML and validates as OpenAPI 3.0.3:
+  6 paths, 13 operations with unique `operationId`s, 62 `$ref`s resolved,
+  16 component schemas; `info.version` is `1.0.0`.
+- The automated API tests intentionally do not run a successful `add` against
+  the real library (it writes recipes and may launch a browser). In a
+  disposable copy, a successful add without Playwright returned `ok: true` with
+  `preview.generated: false`; `/preview` on a recipe without a real preview
+  returned 409; a duplicate id was rejected with counts unchanged. The normal
+  preview generation and the core add/rollback path are shared with the DSH
+  `motion_add` tested in section 4.
 
 ## Known limitations
 
@@ -163,3 +218,12 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
   code update.
 - Cross-platform testing beyond Ubuntu Chromium CI and Windows Edge is limited;
   please report issues on other platforms.
+- The public HTTP API is local-only by design: it binds `127.0.0.1`, has no
+  authentication, sends `Access-Control-Allow-Origin: *`, and keeps
+  `POST /api/motions` off unless the server is started with `--api-write`.
+  Never expose the port. The SDK, CLI and HTTP API are repository-path tools
+  (not a published npm package) and require Node 22+; the shared core's error
+  text may still mention DSH tool names.
+- Automated API tests cover invalid `add` input only, not a successful write to
+  the real library. Successful add without preview was checked in a disposable
+  copy; preview success/failure inside `add` shares the plugin's tested core.

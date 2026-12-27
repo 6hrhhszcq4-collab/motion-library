@@ -20,5 +20,7 @@ jobs:
         run: npm run check
       - name: Plugin tools unit test (pure Node, fake attachments)
         run: npm run test:plugin
+      - name: Public API tests (Node SDK + HTTP API)
+        run: npm run test:api
       - name: Browser smoke test (Chromium)
         run: npm run test:smoke

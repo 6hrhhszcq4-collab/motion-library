@@ -1,6 +1,6 @@
 # AI-INDEX · 动效库复用指引
 
-> 给人看的预览: [index.html](index.html)。机器可读索引: [registry.json](registry.json)。规范来源: [docs/material-motion.md](docs/material-motion.md)。版本 v1.1.0,更新于 2026-12-25。
+> 给人看的预览: [index.html](index.html)。机器可读索引: [registry.json](registry.json)。规范来源: [docs/material-motion.md](docs/material-motion.md)。版本 v1.2.0,更新于 2026-12-27。
 
 ## 内容源:扫描 动效/ 文件夹
 

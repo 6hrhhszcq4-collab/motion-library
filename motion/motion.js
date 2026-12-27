@@ -771,7 +771,7 @@
   else boot();
 
   window.MotionLibrary = {
-    version: '1.1.0',
+    version: '1.2.0',
     refresh: refresh,
     prefersReducedMotion: prefersReducedMotion,
     /**
