@@ -6,7 +6,13 @@ motion before choosing it, fetch its code, or import a new one with a generated
 UI preview.
 
 - Package name: `dsh-motion-library` (v0.2.0, MIT)
-- DSH compatibility: `^0.4.0-rc.1` (see `package.json` → `engines.dsh`)
+- DSH compatibility: **open-ended by design** — `package.json` declares no
+  `engines.dsh` and no `@deepseek-ai/dsh*` peer dependencies, so DSH loads the
+  plugin on any DSH version (per DSH's `dsh-version` rule). Tested on
+  `0.4.0-rc.1`; no version-gate edits should be needed on future upgrades. Only
+  basic documented surfaces are used (tools, slots, systemPrompt, attachments),
+  with optional-service fallbacks. A future breaking change to those core APIs
+  could still degrade the gallery/tools; the release notes will call that out.
 - No runtime dependencies. The preview generator's Playwright dependency is
   development-only and lives in the repository root `package.json`.
 - The library root is the repository root: `cordis.patch.yml` sets
@@ -187,8 +193,10 @@ you relocate the library or plugin; the default layout needs no edit.
 - The plugin's gallery panel has been exercised inside DSH during development;
   automated coverage in this public snapshot focuses on the Node tool layer and
   the library browser smoke test.
-- DSH plugin APIs may change between DSH releases; the `engines.dsh` constraint
-  documents the version this snapshot targets.
+- DSH plugin APIs may change between DSH releases. This plugin deliberately
+  omits the `engines.dsh` upper gate and uses only basic surfaces, so minor
+  releases should keep loading it; a breaking change to the core tool/slot
+  contracts may require a code update.
 
 ## License
 

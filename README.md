@@ -85,7 +85,7 @@ node tools/check.mjs             # 静态一致性检查
 
 ### 3. （可选）接入 DeepSeek Harness 插件
 
-`plugin/` 里是 DSH 插件 `dsh-motion-library`（版本 0.2.0，取决于 DSH `^0.4.0-rc.1`，无运行时依赖）：
+`plugin/` 里是 DSH 插件 `dsh-motion-library`（版本 0.2.0，无运行时依赖）。它**不声明 `engines.dsh` 上限，也不声明 `@deepseek-ai/dsh*` peerDependencies**——按 DSH 文档，无这两类声明即可在任意 DSH 版本加载；当前已在 DSH `0.4.0-rc.1` 实测。插件只用基础的 tools / slots / systemPrompt / attachments 接口，并对可选服务做了降级：
 
 - 左侧新增「动效库」实时画廊（懒加载 iframe、搜索、筛选、复制代码、参数查看）。
 - **开局提示词注入**：告诉每次会话「本机有一个动效库、有哪些工具、先 search → preview → get」。
@@ -176,7 +176,7 @@ GitHub Actions 在 Ubuntu + Node 22 + Chromium 上运行 `check`、插件单测�
 - 奇想配方里有 Canvas、拖拽和指针交互；预览分镜只反映抓到的关键帧，真正的体验请打开 `index.html` 或面板实时查看。
 - 自动预览为通用启发式：全屏 Canvas、手势或高度定制控件可能只抓到初始/普通点击帧；给 `scenarios` 补人工场景可得到更准确的分镜。
 - 音乐播放器仅视觉模拟，不包含音频。
-- DSH 插件依赖 `^0.4.0-rc.1` 的插件 API；DSH 升级后可能需要适配。
+- DSH 插件不设版本门禁（不写 `engines.dsh`、无 DSH peerDependencies），最新实测于 DSH `0.4.0-rc.1`；若未来 DSH 改动基础工具/插槽 API，画廊或某些增强功能可能需要适配（工具本身有可选降级）。
 - 预览/截图与完整浏览器测试目前主要在 Windows + Microsoft Edge / Chromium（Playwright 1.66）上验证；CI 配置为 Ubuntu Chromium，欢迎在不同平台反馈。
 
 ## 参与

@@ -153,7 +153,12 @@ not been executed on GitHub yet. Please report platform issues.
   context with external HTTP requests blocked, but this is not a full security
   boundary for hostile code. The gallery iframe is sandboxed with
   `allow-scripts` and without same-origin access.
-- DSH plugin compatibility is pinned to DSH `^0.4.0-rc.1`; API changes in future
-  DSH releases may require adjustments.
+- The DSH plugin intentionally declares **no `engines.dsh`** (and no DSH peer
+  dependencies), so it is accepted on any DSH version. Verified loading and
+  `motion_search` / `motion_preview` on DSH `0.4.0-rc.1` after removing the old
+  `engines.dsh` gate that had blocked it on that release. It uses only basic
+  tools / slots / systemPrompt / attachments surfaces with optional-service
+  fallbacks; a future breaking change to those core APIs could still require a
+  code update.
 - CI on Linux has not yet been run by the authors; the first public CI run
   should be watched and cross-platform issues reported.
