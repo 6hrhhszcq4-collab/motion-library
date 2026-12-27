@@ -153,7 +153,7 @@ not been executed on GitHub yet. Please report platform issues.
   context with external HTTP requests blocked, but this is not a full security
   boundary for hostile code. The gallery iframe is sandboxed with
   `allow-scripts` and without same-origin access.
-- DSH plugin compatibility is pinned to DSH `^0.3.0-rc.5`; API changes in future
+- DSH plugin compatibility is pinned to DSH `^0.4.0-rc.1`; API changes in future
   DSH releases may require adjustments.
 - CI on Linux has not yet been run by the authors; the first public CI run
   should be watched and cross-platform issues reported.

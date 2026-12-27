@@ -6,7 +6,7 @@ motion before choosing it, fetch its code, or import a new one with a generated
 UI preview.
 
 - Package name: `dsh-motion-library` (v0.2.0, MIT)
-- DSH compatibility: `^0.3.0-rc.5` (see `package.json` → `engines.dsh`)
+- DSH compatibility: `^0.4.0-rc.1` (see `package.json` → `engines.dsh`)
 - No runtime dependencies. The preview generator's Playwright dependency is
   development-only and lives in the repository root `package.json`.
 - The library root is the repository root: `cordis.patch.yml` sets
