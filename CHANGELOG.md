@@ -33,7 +33,9 @@
 - **Tests / CI**: new `tests/api.mjs` and `tests/http-api.mjs`, run via
   `npm run test:api`; `npm test` now runs `check` → `test:plugin` → `test:api` →
   `test:smoke`; GitHub Actions adds the API step after the plugin unit test
-  (Node 22, Playwright install retained for preview/smoke tests).
+  (Node 22, Playwright install retained for preview/smoke tests). The first
+  v1.2.0 CI run (Ubuntu + Node 22 + Chromium, run 52085012512) passed all four
+  steps, including the public API tests.
 - **AI entry point**: new repository-root `AGENTS.md` gives a fresh AI coding
   agent the shortest CLI / SDK / HTTP path and the rules, without reading the
   whole README. `tools/check.mjs` no longer hard-codes a library version: it

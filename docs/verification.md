@@ -33,7 +33,7 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
 | OpenAPI (`api/openapi.yaml`) | Parsed as YAML; OpenAPI 3.0.3, 6 paths, 13 operations, 62 `$ref`s resolved, 16 component schemas |
 | Browser smoke (`node tests/smoke.mjs`) | 10 checks passed — 35 recipes, previews present, like interaction, no console/page errors |
 | Versions | library `1.2.0`, DSH plugin `0.3.0`, public API contract `1.0.0` |
-| GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Chromium: **success** for the initial public snapshot; the v1.2.0 commit adds the `npm run test:api` step (see Actions) |
+| GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Playwright Chromium for v1.2.0 (commit `0b1ad87`): **success** — `npm run check`, `npm run test:plugin`, `npm run test:api` and `npm run test:smoke` all passed ([run 52085012512](https://github.com/6hrhhszcq4-collab/motion-library/actions/runs/52085012512)) |
 
 ## What was verified in detail
 
