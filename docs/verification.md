@@ -34,6 +34,7 @@ of the public repository (<https://github.com/6hrhhszcq4-collab/motion-library/a
 | Browser smoke (`node tests/smoke.mjs`) | 14 checks passed — 35 recipes, previews present, like interaction, music-player tonearm rest / play / pause and track-switch + center-label regressions, no console/page errors |
 | Versions | library `1.2.1`, DSH plugin `0.3.1`, public API contract `1.0.0` |
 | GitHub Actions CI | `CI` workflow on Ubuntu + Node 22 + Playwright Chromium for v1.2.0 (commit `0b1ad87`): **success** — `npm run check`, `npm run test:plugin`, `npm run test:api` and `npm run test:smoke` all passed ([run 52085012512](https://github.com/6hrhhszcq4-collab/motion-library/actions/runs/52085012512)) |
+| GitHub Actions CI (v1.2.1) | `CI` workflow on Ubuntu + Node 22 + Playwright Chromium for v1.2.1 (commit `4384412`): **success** — all four steps passed, including the 14-check browser smoke with the music-player regressions ([run 52087014156](https://github.com/6hrhhszcq4-collab/motion-library/actions/runs/52087014156)) |
 
 ## What was verified in detail
 

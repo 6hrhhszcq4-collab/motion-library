@@ -26,6 +26,9 @@
   stylus rest/play/pause geometry, track switching and center-label changes.
 - **Versions**: library `1.2.0 → 1.2.1`, DSH plugin `0.3.0 → 0.3.1`; API contract
   stays `1.0.0`.
+- **CI**: the first v1.2.1 GitHub Actions run (Ubuntu + Node 22 + Chromium,
+  run 52087014156) passed check, plugin tools, public API tests and the
+  14-check browser smoke.
 
 ## 2026-12-27 — v1.2.0 / plugin 0.3.0
 
